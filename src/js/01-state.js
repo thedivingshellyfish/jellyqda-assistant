@@ -2,7 +2,11 @@
    Saved state (localStorage only, no cookies) and the light/dark theme.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Zustand (nur localStorage, keine Cookies) ---------- */
+/* ---------- State: what the visitor chose, read and ticked ----------
+   S.sel    compass choices (zi aim, iv interview, st openness, lg logic, pr method)
+   S.step   current compass step (0-5)   S.read   basics read (by module id)
+   S.quiz   chosen quiz answers           S.tour   tour steps done (by index)
+   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark" */
 const KEY = "jellyqda-assistenz-v1";
 const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, notice: false });
 let S = DEF(), CAN_STORE = true;

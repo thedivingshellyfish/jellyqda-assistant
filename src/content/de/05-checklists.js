@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/05-checklists.js
-   Checklists on the 'More' page; ticks are saved per item id. */
+   Checklisten auf der Seite „Mehr“; Häkchen werden je Punkt gespeichert. */
 
 const CHECK = [
   { id: "vor", t: "Vor der Erhebung", em: "📝", items: ["Forschungsfrage(n) schriftlich und präzise formuliert", "Interviewform begründet gewählt (Kompass!)", "Sampling: Wer, wie viele, warum? Zugang geklärt", "Leitfaden entwickelt (SPSS-Prinzip) und im Pretest erprobt", "Einwilligungserklärung und Informationsblatt vorbereitet", "Aufnahmegerät getestet, Ersatz-Akku dabei", "Postskript-Vorlage bereit", "Vorwissen notiert (wird ein Projekt-Memo)"] },

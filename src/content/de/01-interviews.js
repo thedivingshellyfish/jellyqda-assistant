@@ -1,8 +1,8 @@
 /* jellyqda Assistant :: content/de/01-interviews.js
-   Interview types (IV) and degrees of openness (ST).
-   st = fit with a degree of openness, lg = fit with an analysis logic
-   (2 good fit, 1 possible, 0 rather not); good/ok = typical analysis methods;
-   pos = range on the open (0) ... structured (1) axis. */
+   Interviewformen (IV) und Grade der Offenheit (ST).
+   st = Passung zu einem Offenheitsgrad, lg = Passung zu einer Auswertungslogik
+   (2 passt gut, 1 möglich, 0 eher nicht); good/ok = typische Auswertungsverfahren;
+   pos = Bereich auf der Achse offen (0) … strukturiert (1). */
 
 // st = Passung zum Strukturierungsgrad (2 passt gut, 1 möglich, 0 eher nicht)
 // lg = Passung zur Auswertungslogik; good/ok = typische Auswertungsverfahren
@@ -17,7 +17,7 @@ const IV = {
     lg: { de: 1, in: 1, mix: 2, ab: 1 },
     lgNote: "Witzel beschreibt das PZI ausdrücklich als Wechselspiel von Induktion und Deduktion – deduktiv-induktiv ist der Normalfall.",
     ablauf: [["Kurzfragebogen", "Sozialdaten vorab, damit sie das Gespräch nicht stören"], ["Erzählaufforderung", "offener Einstieg ins Problemfeld"], ["Allgemeine Sondierung", "Erzählungen vertiefen: „Wie war das genau?“"], ["Spezifische Sondierung", "Zurückspiegeln, Verständnisfragen, ggf. Konfrontation"], ["Ad-hoc-Fragen", "Leitfadenthemen, die noch fehlen"], ["Postskript", "direkt danach: Eindrücke, Atmosphäre, Auffälligkeiten"]],
-    achten: ["Dein Vorwissen ist erlaubt und gewollt – aber als <b>sensibilisierendes Konzept</b>, nicht als Hypothesen, die du abfragst.", "Der Leitfaden ist eine Gedächtnisstütze, kein Fragebogen: Reihenfolge flexibel halten.", "Verständnisfragen und Zurückspiegeln nicht suggestiv formulieren („Sie meinen also, dass …?“ sparsam einsetzen).", "Postskript gleich nach dem Gespräch schreiben – es wird später ein Dokument-Memo in jellyqda."],
+    achten: ["Dein Vorwissen ist erlaubt und gewollt – aber als <b>sensibilisierendes Konzept</b>, nicht als Hypothesen, die du abfragst.", "Der Leitfaden ist eine Gedächtnisstütze, kein Fragebogen: Halte die Reihenfolge flexibel.", "Verständnisfragen und Zurückspiegeln nicht suggestiv formulieren („Sie meinen also, dass …?“ sparsam einsetzen).", "Postskript gleich nach dem Gespräch schreiben – es wird später ein Dokument-Memo in jellyqda."],
     auswertung: "Hauptkategorien kannst du aus den Leitfadenthemen ableiten, Subkategorien entstehen am Material. Typisch: inhaltlich strukturierende QIA nach Kuckartz oder eine Kombination aus Mayrings strukturierender und zusammenfassender Analyse.",
     good: ["kuckartz_s", "mayring_s", "mayring_z", "thema"], ok: ["gt", "kuckartz_t", "kuckartz_e", "flick"]
   },

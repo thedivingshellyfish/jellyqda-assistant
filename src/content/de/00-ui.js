@@ -1,6 +1,7 @@
 /* jellyqda Assistant :: content/de/00-ui.js
-   Interface texts: buttons, headings, compass questions, roadmap, home page, settings.
-   IMG is the folder of the screenshots (relative to the page). */
+   Texte der Oberfläche: Knöpfe, Überschriften, Kompass-Fragen, Fahrplan, Startseite, Einstellungen.
+   IMG ist der Ordner der Screenshots (relativ zur Seite).
+   use = Überschriften des Kastens „Wann lohnt sich das? / Was bringt dir das? / Was folgt daraus?“. */
 
 const IMG = "../img/de/";
 const UI = {
@@ -26,16 +27,16 @@ const UI = {
     ausw: "Was das für die Auswertung bedeutet", next: "Nächster Schritt", nextSt: "Wähle den Strukturierungsgrad. Für diese Form:", beispiel: "Beispielfrage",
     seg: "Segmente in jellyqda", wann: "Wann sinnvoll", risiko: "Worauf achten", tools: "Passende jellyqda-Werkzeuge", steps: "Schritte", injq: "In jellyqda" },
   plan: {
-    notAll: "Bitte erst alle Schritte auswählen.", title: "Dein Fahrplan", stimmig: "stimmig",
+    notAll: "Wähle bitte zuerst in allen Schritten etwas aus.", title: "Dein Fahrplan", stimmig: "stimmig",
     verdict: ["Hier knirscht es: Schau dir die roten Stellen am Faden an und überlege, ob eine andere Kombination besser passt.", "Grundsätzlich stimmig – an den gelben Stellen solltest du deine Wahl im Methodenteil begründen.", "Interviewform, Offenheit, Logik und Verfahren greifen gut ineinander."],
-    pdf: "Als PDF speichern (A4)", restart: "Neu starten", pdfHint: "Im Druckdialog „Als PDF speichern“ wählen. Das Layout ist für A4 vorbereitet.",
+    pdf: "Als PDF speichern (A4)", restart: "Neu starten", pdfHint: "Wähle im Druckdialog „Als PDF speichern“. Das Layout ist für A4 vorbereitet.",
     faden: "Der Faden deiner Entscheidungen", fadenLegend: 'Die Linie zwischen zwei Punkten zeigt, wie gut sie zusammenpassen: <span class="fit g">gut</span> <span class="fit o">begründen</span> <span class="fit b">überdenken</span>',
     nodes: ["Ziel", "Interviewform", "Offenheit", "Auswertungslogik", "Verfahren"], change: "ändern",
     goalOk: "Passt zu deinem Ziel.", goalNo: "Nicht die naheliegendste Form für dein Ziel – begründe die Wahl.",
     achten: "⚠️ Worauf du achten solltest", sup0: (n) => "jellyqda unterstützt " + n + " nur als Werkzeug zum Markieren und Notieren – die sequenzielle Interpretation passiert außerhalb, am besten in einer Interpretationsgruppe.",
     stepsT: "🪜 Schritte: ", jq: "🪼 Dein Weg in jellyqda", allSteps: "Alle Funktionen Schritt für Schritt mit Screenshots →",
-    method: "✍️ Baustein für den Methodenteil", methodNote: "Ein Startpunkt, kein fertiger Text. Platzhalter in [eckigen Klammern] ersetzen und mit Quellen belegen.",
-    lit: "📚 Zum Weiterlesen", litNote: "Auflagen bitte vor dem Zitieren prüfen.",
+    method: "✍️ Baustein für den Methodenteil", methodNote: "Ein Startpunkt, kein fertiger Text. Ersetze die Platzhalter in [eckigen Klammern] und beleg sie mit Quellen.",
+    lit: "📚 Zum Weiterlesen", litNote: "Prüf bitte die Auflage, bevor du zitierst.",
     printTitle: "Forschungs-Fahrplan", printMade: "Erstellt mit der jellyqda Assistenz am ", printUrl: "thedivingshellyfish.github.io/jellyqda/de/assistenz/"
   },
   home: {
@@ -43,9 +44,9 @@ const UI = {
     heroText: "Der Kompass führt dich von deiner Forschungsfrage über die Interviewform bis zum passenden Auswertungsverfahren – und zeigt, was das in jellyqda bedeutet.",
     kpi: ["Grundlagen", "jellyqda-Schritte", "Checklisten"], start: " Kompass starten", cont: " Kompass fortsetzen", seePlan: " Fahrplan ansehen",
     startWith: "Womit möchtest du anfangen?",
-    tiles: [["Forschungs-Kompass", "Interviewform, Offenheit, Logik, Verfahren – mit Passungs-Check und Fahrplan als A4-PDF."], ["Grundlagen", "Induktiv & deduktiv, Mayring, Kuckartz, Gütekriterien – mit Schaubildern und Mini-Quiz."], ["jellyqda Schritt für Schritt", "Von der Installation bis zum A4-Bericht – mit Screenshots und R-Code."], ["Checklisten", "Vor der Erhebung, Transkription, Analyse, Methodenteil."]],
+    tiles: [["Forschungs-Kompass", "Interviewform, Offenheit, Logik, Verfahren – mit Passungs-Check und Fahrplan als A4-PDF."], ["Grundlagen", "Induktiv & deduktiv, Mayring, Kuckartz, Abfragen, Grafiken, Intercoder, Gütekriterien – zum Ausprobieren und mit Mini-Quiz."], ["jellyqda Schritt für Schritt", "Von der Installation bis zum A4-Bericht – mit Screenshots und R-Code."], ["Checklisten", "Vor der Erhebung, Transkription, Analyse, Methodenteil."]],
     faq: "Beliebte Fragen",
-    faqs: [["#/basics/logik", "🔁", "Induktiv oder deduktiv – was passt zu mir?", "mit interaktivem Schaubild"], ["#/basics/interviews", "🎙️", "Offen, halboffen, leitfadengestützt – was ist der Unterschied?", "Interviewformen im Überblick"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz oder Meuser & Nagel?", "Verfahren-Landkarte"], ["#/basics/mayring", "🪜", "Wie geht Paraphrase → Generalisierung → Reduktion?", "zum Durchklicken"], ["#/more/glossar", "🔤", "Was heißt eigentlich …?", " Begriffe im Glossar"]]
+    faqs: [["#/basics/intercoder", "🤝", "Intercoder-Übereinstimmung – brauche ich das?", "mit Kappa-Rechner zum Ausprobieren"], ["#/basics/logik", "🔁", "Induktiv oder deduktiv – was passt zu mir?", "mit interaktivem Schaubild"], ["#/basics/interviews", "🎙️", "Offen, halboffen, leitfadengestützt – was ist der Unterschied?", "Interviewformen im Überblick"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz oder Meuser & Nagel?", "Verfahren-Landkarte"], ["#/basics/mayring", "🪜", "Wie geht Paraphrase → Generalisierung → Reduktion?", "zum Durchklicken"], ["#/more/glossar", "🔤", "Was heißt eigentlich …?", " Begriffe im Glossar"]]
   },
   foot: 'jellyqda ist frei (MIT) und läuft komplett offline · <a href="https://thedivingshellyfish.github.io/jellyqda/de/">Projektseite</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="#/more/set">Datenschutz</a>',
   basics: { title: "Grundlagen", read: (a, b) => a + " von " + b + " gelesen", quiz: "Quiz", quizT: "🎯 Kurz geprüft", right: "Richtig! ", wrong: "Nicht ganz. ", mark: " Als gelesen markieren", isRead: " Gelesen", good: "Gut gemacht ✓", crumb: "Grundlagen" },
@@ -53,7 +54,7 @@ const UI = {
     more: 'Ausführlich mit allen Details: <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda/dev/reference/">R-Referenz</a>',
     tags: { start: ["n", "Grundlagen"], beide: ["mix", "induktiv & deduktiv"], de: ["de", "eher deduktiv"], in: ["in", "eher induktiv"] } },
   more: { title: "Mehr", sub: "Checklisten, Glossar, Literatur, Datenschutz & Einstellungen", tabs: [["check", "Checklisten"], ["glossar", "Glossar"], ["lit", "Literatur"], ["set", "Daten & Einstellungen"]],
-    search: "Begriff suchen …", noHit: "Kein Treffer.", litHint: "Eine Auswahl zum Einstieg. Auflagen bitte vor dem Zitieren prüfen.",
+    search: "Begriff suchen …", noHit: "Kein Treffer.", litHint: "Eine Auswahl zum Einstieg. Prüf bitte die Auflage, bevor du zitierst.",
     theme: "Darstellung", themeSub: "Hell, dunkel oder wie dein System", themes: [["auto", "Auto"], ["light", "Hell"], ["dark", "Dunkel"]],
     wipe: "Gespeicherte Daten löschen", wipeSub: "Kompass-Auswahl, Quiz, Checklisten und erledigte Schritte aus diesem Browser entfernen", wipeBtn: " Löschen",
     wipeQ: "Wirklich alle gespeicherten Daten dieser Seite aus deinem Browser löschen?", wiped: "Gelöscht",
@@ -62,5 +63,6 @@ const UI = {
     noStore: "Dein Browser erlaubt gerade keinen lokalen Speicher (z. B. privates Fenster). Die Seite funktioniert trotzdem, vergisst den Fortschritt aber beim Schließen."
   },
   notice: { t: "Keine Cookies, kein Tracking.", d: "Dein Fortschritt wird nur lokal in deinem Browser gespeichert.", ok: "Verstanden", more: "Mehr dazu" },
+  use: { when: "Wann lohnt sich das?", gain: "Was bringt dir das?", next: "Was folgt daraus?" }, toTour: "In jellyqda",
   check: { tot: "Checklisten" }
 };

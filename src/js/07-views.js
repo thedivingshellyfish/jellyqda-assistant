@@ -2,7 +2,7 @@
    Home, basics, jellyqda tour and 'More' pages.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Weitere Ansichten ---------- */
+/* ---------- Pages ---------- */
 function progress() {
   const mods = MOD.filter((m) => S.read[m.id]).length, tour = TOUR.filter((t, i) => S.tour[i]).length;
   const ckTot = CHECK.reduce((a, c) => a + c.items.length, 0), ck = CHECK.reduce((a, c) => a + c.items.filter((x, i) => S.check[c.id + i]).length, 0);

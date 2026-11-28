@@ -54,7 +54,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
    Page head, cards, tiles and lists.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Kopf */
+/* Page head */
 .top { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
 .top .logo { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 6px 14px rgba(139,124,246,.45)); }
 .top h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800; }
@@ -66,7 +66,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .pagehead h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
 .pagehead .sub { color: var(--muted); font-size: 13px; }
 
-/* Karten */
+/* Cards */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
 .panel h3 { margin: 0 0 8px; font-size: 16px; }
 .panel > p:first-child { margin-top: 0; }
@@ -110,7 +110,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .sectiontitle h3 { margin: 0; font-size: 15px; }
 .sectiontitle span { color: var(--muted); font-size: 12.5px; }
 
-/* Kacheln */
+/* Tiles */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .tile { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; cursor: pointer;
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
@@ -124,7 +124,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .tile .done { position: absolute; top: 12px; right: 12px; color: var(--good); width: 20px; height: 20px; }
 .tile .done svg { width: 20px; height: 20px; }
 
-/* Listen */
+/* Lists */
 .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .li { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; width: 100%; background: none; color: var(--text); }
 .li:last-child { border-bottom: 0; }
@@ -157,7 +157,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .fit.b { color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, transparent); }
 .fit.r { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 
-/* Kompass */
+/* Compass */
 .stepper { display: flex; gap: 4px; margin: 0 0 14px; }
 .stepper button { flex: 1; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--muted); font-size: 10.5px; font-weight: 700; min-width: 0; }
 .stepper button i { display: block; height: 6px; border-radius: 999px; background: var(--line); margin-bottom: 5px; transition: background .3s; }
@@ -187,7 +187,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
   background: linear-gradient(180deg, transparent, var(--bg) 35%); }
 .wnav .btn { flex: 1; }
 
-/* Faden (wie der Codebaum in jellyqda) */
+/* Decision thread (looks like the code tree in jellyqda) */
 .faden { list-style: none; margin: 0; padding: 0; }
 .faden li { position: relative; padding: 0 0 14px 30px; }
 .faden li:last-child { padding-bottom: 0; }
@@ -202,7 +202,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .gauge .meter { flex: 1; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--bad), var(--warn), var(--good)); position: relative; }
 .gauge .meter i { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 3px solid var(--text); transform: translate(-50%, -50%); box-shadow: var(--shadow); transition: left .5s; }
 
-/* Inhalte */
+/* Text content */
 .md { font-size: 15px; }
 .md p { margin: 0 0 10px; }
 .md p:last-child { margin-bottom: 0; }
@@ -256,7 +256,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
    Interactive diagrams (basics) and the mini quizzes.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Visualisierungen */
+/* Diagrams */
 .vis { background: var(--card2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 12px 0; }
 .vis svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; height: auto; }
 .vis .cap { font-size: 12.5px; color: var(--text2); margin-top: 8px; }
@@ -304,11 +304,115 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .verdict { margin-top: 10px; font-size: 14px; }
 .verdict b.ok { color: var(--good); } .verdict b.no { color: var(--bad); }
 
-/* jellyqda Assistant :: css/05-chrome.css
+/* jellyqda Assistant :: css/05-diagrams-analysis.css
+   The newer interactive diagrams (js/05-diagrams-analysis.js) and the
+   "when / what it gives you / what follows" panel of the basics modules.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+/* When / gain / next */
+.use { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 12px 0; }
+.use-part { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.use-part h4 { margin: 0 0 6px; font-size: 13.5px; }
+.use-part ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+.use-part li { margin: 3px 0; }
+.box .btn.small { margin-top: 8px; }
+.vh { margin: 12px 0 6px; font-size: 13px; color: var(--text2); }
+
+/* Shared example: code chips and segments */
+.cchip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 750; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--text); background: color-mix(in srgb, var(--cc) 26%, transparent); border: 1.5px solid var(--cc); }
+.tsegs { display: grid; gap: 6px; margin-top: 8px; }
+.tseg, .tdoc { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); opacity: .45; transition: opacity .2s; }
+.tseg.on, .tdoc.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tdoc { flex-direction: column; gap: 6px; }
+.tsrc { flex: none; font-size: 11px; font-weight: 800; color: var(--muted); min-width: 34px; }
+.tchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+/* Research process */
+.phases { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; position: relative; }
+.phases button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 1px solid transparent; background: none; color: var(--text); border-radius: 12px; padding: 6px 8px; cursor: pointer; }
+.phases button:hover { background: var(--card); }
+.phases li.on button { background: var(--card); border-color: var(--accent); }
+.phases .pn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 2px solid var(--accent); }
+.phases li.on .pn { background: var(--accent); color: #fff; }
+.phases b { display: block; font-size: 13.5px; }
+.phases small { display: block; color: var(--muted); font-size: 12px; }
+.phases.circ li.loop { border-left: 3px solid var(--ab); padding-left: 6px; margin-left: 6px; }
+.phases.circ li.loop .pn { border-color: var(--ab); }
+.loopcap { color: var(--ab) !important; }
+
+/* Word frequencies + KWIC */
+.tog { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
+.bars { display: grid; gap: 4px; }
+.bar { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 26px; gap: 8px; align-items: center; border: 1px solid transparent; background: none; color: var(--text); padding: 4px 6px; border-radius: 9px; cursor: pointer; font-size: 13px; text-align: left; }
+.bar:hover, .bar.on { background: var(--card); border-color: var(--line2); }
+.bar.on { border-color: var(--accent); }
+.bar .bt { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar .bt i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; }
+.bar .bn { font-weight: 800; color: var(--text2); text-align: right; }
+.kwic { font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; overflow-x: auto; }
+.kw { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; white-space: nowrap; }
+.kw .kl { text-align: right; overflow: hidden; color: var(--text2); }
+.kw .kr { overflow: hidden; color: var(--text2); }
+.kw b { color: var(--warn); }
+
+/* Query */
+.qcodes { display: flex; flex-wrap: wrap; gap: 8px; }
+.qc { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 12px; border-radius: 12px; cursor: pointer; color: var(--text);
+  background: var(--card); border: 2px dashed color-mix(in srgb, var(--cc) 70%, transparent); font-weight: 750; font-size: 13px; min-width: 92px; }
+.qc small { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
+.qc.s1 { border-style: solid; background: color-mix(in srgb, var(--cc) 28%, var(--card)); }
+.qc.s1 small { color: var(--good); }
+.qc.s2 { border-style: solid; background: color-mix(in srgb, var(--cc) 14%, var(--card)); }
+.qc.s2 small { color: var(--accent2); }
+.qc.s3 { border-style: solid; border-color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+.qc.s3 small { color: var(--bad); text-decoration: none; }
+.qopts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.qsay { font-size: 13.5px; padding: 8px 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.qres { font-size: 13px; margin-top: 8px; color: var(--accent); }
+
+/* Graphics */
+table.heat { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+table.heat th { font-weight: 600; text-align: center; padding: 0 2px; }
+table.heat th .cchip { font-size: 10.5px; }
+.hc { width: 46px; height: 40px; border-radius: 9px; border: 1.5px solid var(--line); cursor: pointer; font-weight: 800; font-size: 13px;
+  color: var(--text); background: color-mix(in srgb, var(--accent2) calc(var(--h) * 70%), var(--card)); }
+.hc.dia { background: var(--card2); color: var(--muted); border-style: dashed; }
+.hc.on { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+.ports { display: grid; gap: 10px; margin-top: 10px; }
+.port b { display: block; font-size: 13px; margin-bottom: 4px; }
+.strip { display: flex; gap: 3px; height: 30px; }
+.blk { flex: 1; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.blk i { flex: 1; }
+.blk i.none { background: var(--card); }
+
+/* Intercoder calculator */
+.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(20px, 1fr)); gap: 4px; align-items: center; margin-top: 10px; }
+.ich { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: center; }
+.icr { font-size: 12px; font-weight: 750; padding-right: 4px; white-space: nowrap; }
+.icc { height: 30px; border-radius: 7px; border: 1.5px solid var(--line2); background: var(--card); color: #04261a; font-weight: 900; cursor: pointer; padding: 0; }
+.icc.on { background: var(--good); border-color: var(--good); }
+.icc.diff { outline: 2px solid var(--bad); outline-offset: 1px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.met { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 4px; }
+.met span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.met b { font-size: 20px; }
+.mbar { display: block; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.mbar i { display: block; height: 100%; border-radius: 999px; }
+
+/* Quality criteria */
+.crit { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.crit button { display: flex; gap: 8px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+.crit button.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.crit button span { font-size: 18px; }
+
+@media print { .use { grid-template-columns: 1fr; } .qc, .hc, .icc, .bar, .crit button, .phases button { cursor: default; } }
+
+/* jellyqda Assistant :: css/06-chrome.css
    Checklists, search, settings, tab bar, reduced motion, storage notice.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Checklisten, Suche, Einstellungen */
+/* Checklists, search, settings */
 .ck { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .ck:last-child { border-bottom: 0; }
 .ck input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 1px 0 0; }
@@ -334,7 +438,7 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 .setrow .t b { display: block; font-size: 14px; }
 .setrow .t small { color: var(--muted); font-size: 12px; }
 
-/* Tabbar */
+/* Tab bar */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
   background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line); padding: 6px 6px calc(6px + var(--safe-b)); }
@@ -351,7 +455,7 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
 .foot a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-/* Hinweis lokale Speicherung */
+/* Notice about local storage */
 .notice { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: color-mix(in srgb, var(--accent2) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent2) 35%, var(--line));
   border-radius: 16px; padding: 12px 14px; margin: 0 0 16px; font-size: 13.5px; }
 .notice .t { flex: 1 1 220px; }
@@ -360,11 +464,11 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 .langbtn { font-weight: 800; font-size: 13px; text-decoration: none; }
 .printhead, .printfoot { display: none; }
 
-/* jellyqda Assistant :: css/06-print.css
+/* jellyqda Assistant :: css/07-print.css
    Print / PDF: A4, always light colours, content only.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Druck / PDF: A4, immer helle Farben, nur der Inhalt */
+/* Print / PDF */
 @page { size: A4; margin: 15mm 14mm 16mm; }
 @media print {
   :root, :root[data-theme] {
@@ -414,7 +518,8 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 "use strict";
 /* jellyqda Assistant :: content/en/00-ui.js
    Interface texts: buttons, headings, compass questions, roadmap, home page, settings.
-   IMG is the folder of the screenshots (relative to the page). */
+   IMG is the folder of the screenshots (relative to the page).
+   use = headings of the panel "When is it worth it? / What does it give you? / What follows?". */
 
 const IMG = "img/";
 const UI = {
@@ -457,9 +562,9 @@ const UI = {
     heroText: "The compass guides you from your research question via the interview type to a fitting analysis method – and shows what that means in jellyqda.",
     kpi: ["Basics", "jellyqda steps", "Checklists"], start: " Start the compass", cont: " Continue the compass", seePlan: " View roadmap",
     startWith: "Where would you like to start?",
-    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, quality criteria – with diagrams and mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."]],
+    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, queries, graphics, intercoder, quality criteria – to try out, with mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."]],
     faq: "Popular questions",
-    faqs: [["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
+    faqs: [["#/basics/intercoder", "🤝", "Intercoder agreement – do I need it?", "with a kappa calculator to try out"], ["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
   },
   foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="#/more/set">Privacy</a>',
   basics: { title: "Basics", read: (a, b) => a + " of " + b + " read", quiz: "Quiz", quizT: "🎯 Quick check", right: "Correct! ", wrong: "Not quite. ", mark: " Mark as read", isRead: " Read", good: "Well done ✓", crumb: "Basics" },
@@ -476,6 +581,7 @@ const UI = {
     noStore: "Your browser currently doesn’t allow local storage (e.g. private window). The page still works, but forgets your progress when you close it."
   },
   notice: { t: "No cookies, no tracking.", d: "Your progress is only stored locally in your browser.", ok: "Got it", more: "Learn more" },
+  use: { when: "When is it worth it?", gain: "What does it give you?", next: "What follows?" }, toTour: "In jellyqda",
   check: { tot: "Checklists" }
 };
 
@@ -749,47 +855,47 @@ const ZI = {
    img = [[file in IMG, caption], ...], txt = text, r = the same as R code, tips. */
 
 const TOUR = [
-  { t: "Install", tag: "start", img: [], txt: "You need R 4.0 or later, ideally with RStudio (both free). Then one single line in the R console – the script installs everything, checks the installation and tells you what to do next.",
+  { id: "install", t: "Install", tag: "start", img: [], txt: "You need R 4.0 or later, ideally with RStudio (both free). Then one single line in the R console – the script installs everything, checks the installation and tells you what to do next.",
     r: 'source("https://raw.githubusercontent.com/thedivingshellyfish/jellyqda/main/install_jellyqda.R")',
     tips: ["On Linux, PDF/Word import needs system libraries once – the script names the right command."] },
-  { t: "Create a project & start the app", tag: "start", img: [["01-uebersicht.png", "The interface: documents, code system, document browser, memos"]], txt: "A project is one single file (<code>*.jellyqda</code>). Every action is saved immediately.",
+  { id: "project", t: "Create a project & start the app", tag: "start", img: [["01-uebersicht.png", "The interface: documents, code system, document browser, memos"]], txt: "A project is one single file (<code>*.jellyqda</code>). Every action is saved immediately.",
     r: 'library(jellyqda)\nqda_open("my-thesis.jellyqda")  # create or reopen\nqda_app(lang = "en")              # start the app in the browser',
     tips: ["To try it without your own data: the example interview in the package or the fictitious transcripts in the <code>demo/</code> folder."] },
-  { t: "Import transcripts & variables", tag: "beide", img: [["03-dokumente-import.png", "Import by dialog or drag and drop"]], txt: "Import on the left under <b>Documents</b> (.txt, .md, .docx, .pdf). The text is “frozen” at import – markings never drift. You need variables such as role, sector or age group later for case comparison.",
+  { id: "import", t: "Import transcripts & variables", tag: "beide", img: [["03-dokumente-import.png", "Import by dialog or drag and drop"]], txt: "Import on the left under <b>Documents</b> (.txt, .md, .docx, .pdf). The text is “frozen” at import – markings never drift. You need variables such as role, sector or age group later for case comparison.",
     r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "speaker")\nqda_source_set_var(1, "Role", "Project lead")',
     tips: ["Set variables right at import – adding them later for 20 interviews is tedious.", "Pseudonymise <b>before</b> importing: the text is deliberately unchangeable afterwards."] },
-  { t: "Import open survey answers", tag: "beide", img: [["45-fragebogen-import.png", "Survey import: column roles are suggested, with a preview"]], txt: "Open answers from an online survey (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) as CSV or Excel: <b>Import a survey</b> in the documents panel. Each respondent becomes a document, each open answer a segment, chosen columns (age, programme …) become variables. Optionally every answer is pre-coded with its question.",
+  { id: "survey", t: "Import open survey answers", tag: "beide", img: [["45-fragebogen-import.png", "Survey import: column roles are suggested, with a preview"]], txt: "Open answers from an online survey (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) as CSV or Excel: <b>Import a survey</b> in the documents panel. Each respondent becomes a document, each open answer a segment, chosen columns (age, programme …) become variables. Optionally every answer is pre-coded with its question.",
     r: 'qda_survey_columns("survey.csv")             # which column is what?\nqda_import_survey("survey.csv", code_questions = TRUE)',
     tips: ["Short answers suit content analysis (structuring, evaluative) – less so reconstructive methods.", "Re-importing skips respondents who are already there, so you can add late answers."] },
-  { t: "Check segments", tag: "beide", img: [["09-segmentleiste.png", "Split and merge segments"]], txt: "Segments are the basic units of your text: by paragraphs or by speaker turns (<code>[00:01:12] R: …</code>). Splitting and merging takes one click into the text.",
+  { id: "segments", t: "Check segments", tag: "beide", img: [["09-segmentleiste.png", "Split and merge segments"]], txt: "Segments are the basic units of your text: by paragraphs or by speaker turns (<code>[00:01:12] R: …</code>). Splitting and merging takes one click into the text.",
     r: 'qda_segments_set(1, "speaker")   # change the rule for document 1', tips: ["Open interviews: rather paragraphs. Semi-structured interviews: speaker turns."] },
-  { t: "Build the code system", tag: "de", img: [["05-codesystem.png", "Code tree with codes, subcodes and thread"]], txt: "In the <b>Code System</b>, create main categories with “+ Code” and below them “+ Subcode”. Double-click renames, the colour dot colours the whole family. With a deductive approach this is where your category system from theory or guide takes shape.",
+  { id: "codesystem", t: "Build the code system", tag: "de", img: [["05-codesystem.png", "Code tree with codes, subcodes and thread"]], txt: "In the <b>Code System</b>, create main categories with “+ Code” and below them “+ Subcode”. Double-click renames, the colour dot colours the whole family. With a deductive approach this is where your category system from theory or guide takes shape.",
     r: 'qda_code_add("Team climate")\nqda_code_add("Support", parent = "Team climate")\nqda_code_set_color("Team climate", "#009E73")', tips: ["With an inductive approach you start almost empty – codes emerge while reading."] },
-  { t: "Code", tag: "beide", img: [["06-markieren-aktionsleiste.png", "Mark text → coding bar"], ["08-coding-leiste.png", "Click a coding: recode, comment, Mayring fields"]], txt: "Mark text, click a code, done. With the keyboard: <b>Ctrl+1…9</b> picks the code, then <b>1…9</b> the subcode. Clicking an existing coding opens the coding bar: recode, comment, paraphrase, anchor example.",
+  { id: "code", t: "Code", tag: "beide", img: [["06-markieren-aktionsleiste.png", "Mark text → coding bar"], ["08-coding-leiste.png", "Click a coding: recode, comment, Mayring fields"]], txt: "Mark text, click a code, done. With the keyboard: <b>Ctrl+1…9</b> picks the code, then <b>1…9</b> the subcode. Clicking an existing coding opens the coding bar: recode, comment, paraphrase, anchor example.",
     r: 'qda_code(source = 1, segment = 3, code = "Support")             # whole segment\nqda_code(source = 1, start = 120, end = 340, code = "Team climate") # character range', tips: ["Overlapping codings are grey with a number – hovering shows all of them."] },
-  { t: "Write memos", tag: "beide", img: [["10-memos.png", "Four kinds of memos, with filter and search"]], txt: "Four kinds: passage (<b>Ctrl+M</b>), document (e.g. your postscript), code (definition, coding rule) and project (e.g. “My prior knowledge”, method decisions).",
+  { id: "memos", t: "Write memos", tag: "beide", img: [["10-memos.png", "Four kinds of memos, with filter and search"]], txt: "Four kinds: passage (<b>Ctrl+M</b>), document (e.g. your postscript), code (definition, coding rule) and project (e.g. “My prior knowledge”, method decisions).",
     r: 'qda_memo_add("Postscript: relaxed atmosphere, R3 seemed pressed for time", source = 1, title = "Postscript")\nqda_memo_add("Only code explicit statements", code = "Support", title = "Coding rule")', tips: ["Memos are your research diary – gold for the methods section later."] },
-  { t: "Coding guideline", tag: "de", img: [["26-kodierleitfaden.png", "Definition, anchor examples, coding rule"]], txt: "Hover over a code → <b>book icon</b>. Definition, anchor examples (one per line) and coding rule. Take anchor examples straight from the text: click a coding → “As anchor example for …”.",
+  { id: "guide", t: "Coding guideline", tag: "de", img: [["26-kodierleitfaden.png", "Definition, anchor examples, coding rule"]], txt: "Hover over a code → <b>book icon</b>. Definition, anchor examples (one per line) and coding rule. Take anchor examples straight from the text: click a coding → “As anchor example for …”.",
     r: 'qda_code_guide("Support",\n  definition = "Concrete help from colleagues, actually experienced",\n  rule = "Only experienced help; wishes -> Need for support")', tips: ["After the trial run (10–50 % of the material), revise the guideline – the audit trail documents the change."] },
-  { t: "Condense inductively", tag: "in", img: [["27-codes-zusammenfuehren.png", "Merge codes"]], txt: "<b>In vivo</b> in the coding bar turns the marked text itself into a code. Later: rename, move under another code as a subcode, merge similar codes (arrow icon). Everything reversible with Ctrl+Z.",
+  { id: "condense", t: "Condense inductively", tag: "in", img: [["27-codes-zusammenfuehren.png", "Merge codes"]], txt: "<b>In vivo</b> in the coding bar turns the marked text itself into a code. Later: rename, move under another code as a subcode, merge similar codes (arrow icon). Everything reversible with Ctrl+Z.",
     r: 'qda_code_move("missing mentor", parent = "Need for support")\nqda_code_merge("nobody to ask", into = "missing mentor")', tips: ["Condense regularly – tidy up after every second or third interview."] },
-  { t: "Code search hits", tag: "de", img: [["28-auto-codieren.png", "Code all hits at once"]], txt: "Search at the bottom centre, then “Code all N hits with …” – just the word or the whole segment. One Ctrl+Z takes them all back.",
+  { id: "autocode", t: "Code search hits", tag: "de", img: [["28-auto-codieren.png", "Code all hits at once"]], txt: "Search at the bottom centre, then “Code all N hits with …” – just the word or the whole segment. One Ctrl+Z takes them all back.",
     r: 'qda_autocode("colleague", code = "Team climate", scope = "segment")', tips: ["Don’t trust it blindly: review the hits via the code afterwards and delete what doesn’t fit. Auto-coding doesn’t replace reading."] },
-  { t: "Mayring table", tag: "in", img: [["32-mayring.png", "Paraphrase and generalisation for all codings"]], txt: "<b>Analysis → Summary (Mayring)</b>: all codings with their passage and one field each for paraphrase and generalisation. Saved when you leave a field; exportable as CSV for Excel.",
+  { id: "mayring", t: "Mayring table", tag: "in", img: [["32-mayring.png", "Paraphrase and generalisation for all codings"]], txt: "<b>Analysis → Summary (Mayring)</b>: all codings with their passage and one field each for paraphrase and generalisation. Saved when you leave a field; exportable as CSV for Excel.",
     r: 'qda_coding_set_summary(12, paraphrase = "Would quit without her colleagues",\n                       generalization = "Team as a reason to stay")', tips: ["Paraphrases also appear in the report’s margin column next to the interview."] },
-  { t: "Compare & summarise cases", tag: "beide", img: [["29-fallvergleich.png", "Case comparison in the code matrix"], ["16-summary-grid.png", "Summary grid: one summary per code and document"]], txt: "<b>Code matrix</b> (codes × documents); under “Columns” a case comparison by variable, e.g. role. The <b>summary grid</b> holds thematic summaries per code and case – ideal for Kuckartz and Flick.",
+  { id: "compare", t: "Compare & summarise cases", tag: "beide", img: [["29-fallvergleich.png", "Case comparison in the code matrix"], ["16-summary-grid.png", "Summary grid: one summary per code and document"]], txt: "<b>Code matrix</b> (codes × documents); under “Columns” a case comparison by variable, e.g. role. The <b>summary grid</b> holds thematic summaries per code and case – ideal for Kuckartz and Flick.",
     r: 'qda_matrix()\nqda_case_matrix("Role")\nqda_summary_set("Team climate", 1, "R1 experiences the team as a key resource …")', tips: ["Matrix numbers show where to read more closely – not what “holds true”."] },
-  { t: "Queries: codes with AND / OR / NOT", tag: "beide", img: [["44-abfrage.png", "Query: all of these codes, at least one, none – by group"]], txt: "<b>Analysis → Query</b>: which passages contain <i>all</i> of some codes, <i>at least one</i> of others and <i>none</i> of a third group – in the same segment or document, optionally only for documents with certain variables (“Workload AND Leadership, but NOT Family, only nurses”). Hits jump to the text, can be saved as a code and downloaded as CSV.",
+  { id: "query", t: "Queries: codes with AND / OR / NOT", tag: "beide", img: [["44-abfrage.png", "Query: all of these codes, at least one, none – by group"]], txt: "<b>Analysis → Query</b>: which passages contain <i>all</i> of some codes, <i>at least one</i> of others and <i>none</i> of a third group – in the same segment or document, optionally only for documents with certain variables (“Workload AND Leadership, but NOT Family, only nurses”). Hits jump to the text, can be saved as a code and downloaded as CSV.",
     r: 'qda_query(all = c("Workload", "Leadership"), none = "Family",\n          vars = list(role = "nurse"))\nhits <- qda_query(any = c("Support", "Conflicts"))\nqda_query_to_code(hits, "Team experiences")', tips: ["Ideal for Kuckartz’s “complex analyses” and for comparing subgroups.", "A hit list is a reading list: read the passages before you interpret the combination."] },
-  { t: "Graphics: co-occurrence, network, portraits", tag: "beide", img: [["38-grafiken-heatmap.png", "Code co-occurrence as a heatmap – click a cell for the passages"], ["39-grafiken-netzwerk.png", "Code network: lines = codes that occur together"], ["40-grafiken-portraits.png", "Document portraits: each interview as a coloured strip"]], txt: "<b>Graphics</b> in the toolbar: a <b>heatmap</b> of which codes occur together (same segment, same document or overlapping), a <b>code network</b> and <b>document portraits</b> – every interview as a strip in the colours of its codes. Clicks lead to the passages; all graphics are SVG and also appear in the report.",
+  { id: "graphics", t: "Graphics: co-occurrence, network, portraits", tag: "beide", img: [["38-grafiken-heatmap.png", "Code co-occurrence as a heatmap – click a cell for the passages"], ["39-grafiken-netzwerk.png", "Code network: lines = codes that occur together"], ["40-grafiken-portraits.png", "Document portraits: each interview as a coloured strip"]], txt: "<b>Graphics</b> in the toolbar: a <b>heatmap</b> of which codes occur together (same segment, same document or overlapping), a <b>code network</b> and <b>document portraits</b> – every interview as a strip in the colours of its codes. Clicks lead to the passages; all graphics are SVG and also appear in the report.",
     r: 'qda_cooccurrence()                       # the numbers behind it\nqda_plot_cooccurrence(file = "heatmap.svg")\nqda_plot_network(min_n = 2)\nqda_plot_portrait()', tips: ["Co-occurrence is not a causal relation – it shows where to read closely.", "Portraits make the course of an interview visible: where does a topic come up, where does it disappear?"] },
-  { t: "Word frequencies & keyword in context", tag: "in", img: [["30-worthaeufigkeiten.png", "Most frequent words, without filler words"], ["31-stichwort-im-kontext.png", "Keyword in context (KWIC)"]], txt: "<b>Analysis → Word frequencies</b> (also within one code only) and <b>Keyword in context</b>: every occurrence of a term with the text to its left and right. One click jumps to the passage.",
+  { id: "words", t: "Word frequencies & keyword in context", tag: "in", img: [["30-worthaeufigkeiten.png", "Most frequent words, without filler words"], ["31-stichwort-im-kontext.png", "Keyword in context (KWIC)"]], txt: "<b>Analysis → Word frequencies</b> (also within one code only) and <b>Keyword in context</b>: every occurrence of a term with the text to its left and right. One click jumps to the passage.",
     r: 'qda_words(n = 30, code = "Motivation")\nqda_kwic("family")', tips: ["Good for discovering field terms and cross-checking – not a substitute for coding."] },
-  { t: "Intercoder agreement", tag: "de", img: [["34-intercoder.png", "Agreement per code: percent, Cohen’s kappa, Krippendorff’s alpha"], ["35-intercoder-abweichungen.png", "Disagreements side by side – take over or discuss"]], txt: "<b>Analysis → Intercoder</b>: <b>Download blind copy</b> gives a second person the same documents and code system with the coding guideline, but without your codings. They code independently, you load their file back: jellyqda shows agreement per code and overall (percent, Cohen’s kappa, Brennan & Prediger, Krippendorff’s alpha) and lists every disagreement with “Show” and “Take over” for the consensus.",
+  { id: "intercoder", t: "Intercoder agreement", tag: "de", img: [["34-intercoder.png", "Agreement per code: percent, Cohen’s kappa, Krippendorff’s alpha"], ["35-intercoder-abweichungen.png", "Disagreements side by side – take over or discuss"]], txt: "<b>Analysis → Intercoder</b>: <b>Download blind copy</b> gives a second person the same documents and code system with the coding guideline, but without your codings. They code independently, you load their file back: jellyqda shows agreement per code and overall (percent, Cohen’s kappa, Brennan & Prediger, Krippendorff’s alpha) and lists every disagreement with “Show” and “Take over” for the consensus.",
     r: 'b <- qda_intercoder_copy("coder_b.jellyqda")  # blind copy for person B\n# … B codes in their own copy …\nqda_intercoder(b)                               # coefficients per code\nqda_intercoder_diff(b)                          # the disagreements', tips: ["Make the copy once code system and guideline are ready – after the trial run is a good moment.", "The discussion of disagreements sharpens the coding rules; the coefficient alone doesn’t."] },
-  { t: "Report & export", tag: "beide", img: [["41-bericht-dialog.png", "Report dialog: overview or complete"], ["33-bericht-randspalte-a4.png", "Report with margin column, print-ready on A4"]], txt: "<b>Report</b> opens a small dialog: an <b>overview</b> (code system with frequencies, codebook, memos, coded passages, graphics, intercoder results) or the <b>complete</b> report with all interviews and a margin column – print-ready on A4, with a progress bar for large projects. The <b>Export</b> menu gives CSV, Excel, Word and <b>REFI-QDA (.qdpx)</b> for MAXQDA, ATLAS.ti, NVivo and QualCoder.",
+  { id: "report", t: "Report & export", tag: "beide", img: [["41-bericht-dialog.png", "Report dialog: overview or complete"], ["33-bericht-randspalte-a4.png", "Report with margin column, print-ready on A4"]], txt: "<b>Report</b> opens a small dialog: an <b>overview</b> (code system with frequencies, codebook, memos, coded passages, graphics, intercoder results) or the <b>complete</b> report with all interviews and a margin column – print-ready on A4, with a progress bar for large projects. The <b>Export</b> menu gives CSV, Excel, Word and <b>REFI-QDA (.qdpx)</b> for MAXQDA, ATLAS.ti, NVivo and QualCoder.",
     r: 'qda_export("all")       # CSV/Excel/Word/HTML into exports/\nqda_export("codebook")  # codebook for the appendix\nqda_export("report", report_documents = FALSE)  # overview only\nqda_export_qdpx()       # exchange file for other QDA software', tips: ["The .qdpx file is also a good long-term archive of your analysis – an open standard, not tied to jellyqda.", "Codebook and coding guideline in the appendix – that ticks several quality criteria at once."] },
-  { t: "Undo, backup & audit trail", tag: "start", img: [["17-rueckgaengig.png", "Undo and redo for everything"]], txt: "<b>Ctrl+Z / Ctrl+Y</b> for everything. Backups automatically every 25 actions and on click, as a ZIP outside the project folder. The audit trail records every action with a timestamp.",
+  { id: "undo", t: "Undo, backup & audit trail", tag: "start", img: [["17-rueckgaengig.png", "Undo and redo for everything"]], txt: "<b>Ctrl+Z / Ctrl+Y</b> for everything. Backups automatically every 25 actions and on click, as a ZIP outside the project folder. The audit trail records every action with a timestamp.",
     r: 'qda_backup()\nqda_export("audit")   # audit trail for the methods section', tips: ["Before big changes (merging, auto-coding) quickly press Ctrl+S – it creates a restore point."] }
 ];
 
@@ -882,7 +988,8 @@ const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogn
 
 /* jellyqda Assistant :: content/en/08-diagram-texts.js
    Texts of the interactive diagrams in the basics (VISTX.<diagram>).
-   The drawing code is in js/04-diagrams.js and js/05-diagrams-analysis.js. */
+   The drawing code is in js/04-diagrams.js; the newer diagrams are in
+   11-diagram-texts-analysis.js and js/05-diagrams-analysis.js. */
 
 const VISTX = {
   quali: { head: ["", "qualitative", "quantitative"], rows: [["Aim", "understand, reconstruct", "measure, explain, test"], ["Data", "texts, images, observations", "numbers, standardised answers"], ["Sample", "small, purposively chosen", "large, ideally random"], ["Procedure", "open, circular", "standardised, linear"], ["Generalisation", "to theory / types", "to a population"]] },
@@ -892,10 +999,6 @@ const VISTX = {
     txt: { de: "<b>Deductive:</b> theory provides the categories, you apply them to the material with a coding guideline.", in: "<b>Inductive:</b> passages become codes, codes become categories, categories become concepts.", mix: "<b>Deductive-inductive:</b> main categories come from theory or the guide (blue), subcategories emerge from the material (violet).", ab: "<b>Abductive:</b> a surprising finding calls for a new explanation, which you check against the material – a cycle." } },
   spek: { axis: ["open", "semi-open", "structured"], cap: "Dot = typical degree of structure, dashed = usual range.", wissen: "Knowledge:", take: " Use in the compass" },
   karte: { aria: "Map of analysis methods", x: ["◀ deductive", "inductive ▶"], y: ["descriptive ▶", "◀ reconstructive"], cap: "Tap a dot to see the method." },
-  prozess: { P: [["Research question & prior knowledge", "sharpen the question, disclose prior knowledge", "Project memo"], ["Sampling & access", "who, how many, why?", ""], ["Guide & pilot", "SPSS principle, test interview", ""], ["Data collection", "interview + postscript", "Document memo"],
-      ["Transcription", "rules, pseudonymisation, timestamps", ""], ["Import & segments", "freeze text, variables", "Import"], ["Coding & categories", "deductive / inductive", "Code tree, coding guideline"], ["Interpreting", "memos, summaries", "Memos, Mayring, summary grid"],
-      ["Cross-case analysis", "comparisons, patterns, types", "Matrix, query, graphics"], ["Report & methods section", "evidence, documentation", "Report, audit trail, REFI-QDA"]],
-    loop: "↻ In grounded theory, data collection and analysis alternate (theoretical sampling)." },
   baum: { T: [["#E69F00", "Career path", 12, [["SME", 7], ["Corporation", 4]]], ["#009E73", "Team climate", 18, [["Support", 11], ["Conflicts", 5]]], ["#CC79A7", "Motivation", 9, [["intrinsic", 6], ["extrinsic", 3]]]],
     cap: "This is how the code tree looks in jellyqda: main code fully coloured, subcodes framed on the coloured thread. Σ counts codings including subcodes." },
   mayring: { D: [["“Well, I spent five years in this small firm, you just had to do everything, from bookkeeping to talking to clients.”", "Five years in a small firm, had to take on every task", "Broad range of tasks in an SME", 0],
@@ -979,13 +1082,168 @@ function METHOD(sel) {
     "Coding guideline, memos and a complete audit trail of the analysis are documented in the appendix.";
 }
 
+/* jellyqda Assistant :: content/en/10-example.js
+   The shared example of the diagrams on word frequencies, queries and
+   graphics (js/05-diagrams-analysis.js): two short, made-up interviews with
+   five segments (speaker turns) each and four codes.
+     codes  [key, name, colour]  (colours: colour-blind friendly, as in jellyqda)
+     roles  values of the document variable "role" (for the group filter)
+     docs   name (long), short (label in lists), role, segs: [text, [code keys]]
+   The German version (content/de/10-example.js) has the same structure and the
+   same distribution of codes, so the numbers are the same in both languages. */
+
+VISTX.toy = {
+  codes: [["bel", "Workload", "#E69F00"], ["fue", "Leadership", "#56B4E9"], ["fam", "Family", "#009E73"], ["team", "Team", "#CC79A7"]],
+  roles: ["nurse", "doctor"],
+  docs: [
+    { name: "Interview A (nurse)", short: "A", role: "nurse", segs: [
+      ["After three night shifts in a row I am just tired.", ["bel"]],
+      ["The manager plans the shifts without talking to us.", ["fue", "bel"]],
+      ["My family hardly sees me during the week.", ["fam", "bel"]],
+      ["Luckily the team catches a lot.", ["team"]],
+      ["When the manager says thank you, it helps the whole team.", ["fue", "team"]]] },
+    { name: "Interview B (doctor)", short: "B", role: "doctor", segs: [
+      ["The rota is actually fine.", []],
+      ["What stresses me is all the paperwork.", ["bel"]],
+      ["I can talk openly with my manager about anything.", ["fue"]],
+      ["After long shifts I am too tired for my family.", ["fam", "bel"]],
+      ["In the team we share the hard cases.", ["team", "bel"]]] }
+  ]
+};
+
+/* jellyqda Assistant :: content/en/11-diagram-texts-analysis.js
+   Texts of the newer diagrams (drawing: js/05-diagrams-analysis.js):
+     prozess   research process: P = phases { t title, s short text, what, tip, jq },
+               loop = first and last phase of the loop in the circular mode
+     woerter   word frequencies + keyword in context; stop = filler words
+     abfrage   query with AND / OR / NOT; say() builds the sentence for the query
+     grafiken  heatmap, network, portraits; read = "how to read this" per tab
+     kappa     intercoder calculator; rate = levels after Landis & Koch (1977)
+     guete     quality criteria after Steinke: C = { em, t, what, how, jq }
+   Functions (e.g. hits, say) get numbers or names and return text. */
+
+Object.assign(VISTX, {
+  prozess: {
+    modes: ["Planned as a line", "Circular (e.g. grounded theory)"], tipL: "Tip", loop: [1, 8],
+    loopTxt: "In grounded theory – and often elsewhere too – you go through these steps several times: collect, analyse, then choose new cases on purpose (theoretical sampling), until new interviews bring nothing new (saturation).",
+    P: [
+      { t: "Question & prior knowledge", s: "What do you want to know – and what do you know already?",
+        what: "Phrase your research question so precisely that at the end you can tell whether you have answered it. Write down what you already suspect – not to confirm it, but to keep an eye on it.",
+        tip: "How-questions suit qualitative research well: “How do … experience …?”, “How do … deal with …?”", jq: "Project memo “My prior knowledge”" },
+      { t: "Sampling & access", s: "Whom do you ask, how many, why?",
+        what: "Think about which people give you different angles on your question. In qualitative research it is not the number that counts but the variety of cases.",
+        tip: "Plan time for access – requests, replies and appointments often take longer than the interviews themselves.", jq: "Document variables (e.g. role) for comparing cases later" },
+      { t: "Guide & pilot", s: "Collect questions, sort them, try them out",
+        what: "Collect every question that comes to mind, check and sort them (SPSS principle after Helfferich). Then try the guide in a pilot interview.",
+        tip: "Listen to the pilot: where do you talk too much, where do you only get short answers?", jq: "" },
+      { t: "Data collection", s: "Conduct interviews, write a postscript",
+        what: "Conduct the interviews, record them and write a postscript right afterwards: atmosphere, anything striking, everything that is not on the recording.",
+        tip: "Start analysing after the first interviews – you will notice early whether your guide works.", jq: "Postscript as a document memo" },
+      { t: "Transcription", s: "Speech becomes text",
+        what: "Fix transcription rules, transcribe the recordings and pseudonymise names, places and organisations.",
+        tip: "Expect several times the length of the interview. Speech recognition on your own computer can help, but it doesn’t replace proofreading against the audio.", jq: "Timestamps and speaker labels → one segment per speaker turn" },
+      { t: "Import & segments", s: "The transcripts go into jellyqda",
+        what: "Import the transcripts. jellyqda freezes the text so that markings never drift, and splits it into segments – by paragraphs or speaker turns.",
+        tip: "Pseudonymise before importing – afterwards the text is deliberately unchangeable.", jq: "Import, variables, segments" },
+      { t: "Coding & categories", s: "Passages get codes",
+        what: "Assign codes to passages – deductively from theory or the guide, inductively from the material, or both. Record in a coding guideline what each category means.",
+        tip: "Do a trial run with 10–50 % of the material, then revise the categories.", jq: "Code tree, coding guideline, intercoder" },
+      { t: "Interpreting", s: "What does it mean for your question?",
+        what: "Summarise, paraphrase, write memos: what does a passage say about your question? This is where the actual insight emerges.",
+        tip: "Write a memo as soon as something strikes you – later the idea is gone.", jq: "Memos, Mayring table, summary grid" },
+      { t: "Cross-case analysis", s: "Patterns across all cases",
+        what: "Compare cases and groups, look for patterns and relations between categories. Numbers and graphics show you where to read more closely.",
+        tip: "Go back from every pattern to the passages – a finding needs evidence.", jq: "Code matrix, query, graphics, word frequencies" },
+      { t: "Report & methods section", s: "Show results, disclose the procedure",
+        what: "Present your results with quotes and describe step by step how you proceeded – so others can follow your analysis.",
+        tip: "Codebook, coding guideline and audit trail belong in the appendix – that ticks several quality criteria at once.", jq: "Report, codebook, audit trail, REFI-QDA" }
+    ]
+  },
+
+  woerter: {
+    stopLbl: "Hide filler words", top: "Most frequent words in the example", kwic: "Keyword in context", pick: "Tap a word to see all its passages.",
+    capOn: "Without filler words, the words that say something about the content remain.",
+    capOff: "With filler words, “the”, “i” and “am” come first – that says little about the content.",
+    kwicCap: "Every occurrence with its surroundings. Watch out for word forms: “talk” and “talking” count separately, and “rota” means much the same as “shifts”.",
+    stop: ["the", "a", "an", "i", "am", "is", "in", "of", "to", "my", "me", "we", "us", "it", "at", "for", "with", "without", "after", "about", "when", "what", "all", "too", "just",
+      "can", "says", "during", "sees", "hardly", "lot", "actually", "row", "three", "whole", "anything", "that", "and", "on", "are", "you"]
+  },
+
+  abfrage: {
+    short: ["any", "AND", "OR", "NOT"],
+    how: "Tap a code several times: any → <b>AND</b> (must occur) → <b>OR</b> (at least one of these) → <b>NOT</b> (must not occur).",
+    unit: ["in the same segment", "in the same interview"], allRoles: "all roles",
+    empty: "Choose at least one code with AND or OR.",
+    say: (all, any, none, unit, role) => "Passages " + (unit === "doc" ? "(whole interviews) " : "") + "with " +
+      [all.length ? all.join(" AND ") : "", any.length ? (all.length ? "and at least one of " : "at least one of ") + any.join(" / ") : ""].filter(Boolean).join(" ") +
+      (none.length ? ", but WITHOUT " + none.join(" / ") : "") + (role ? " – only " + role + "s" : "") + ".",
+    hits: (n, of, unit) => n + " of " + of + (unit === "doc" ? " interviews" : " segments") + " match"
+  },
+
+  grafiken: {
+    tabs: ["Heatmap", "Network", "Portraits"],
+    heatCap: "Each cell counts the segments in which both codes occur. The darker, the more often. Tap a cell.",
+    cellTwo: (a, b, n) => a + " + " + b + ": " + n + (n === 1 ? " segment" : " segments"),
+    cellOne: (a, n) => a + " occurs in " + n + (n === 1 ? " segment" : " segments"),
+    netCap: "Dots = codes (bigger = more frequent), lines = codes that occur in the same segment (thicker = more often).",
+    min: (m) => m === 1 ? "all lines" : "only from " + m + " times",
+    portCap: "Each interview as a strip, one field per segment in the colours of its codes – from start to end.",
+    readT: "How to read this",
+    read: {
+      heat: "Workload and Family share a segment twice: in A the family hardly sees the person, in B the person is too tired for the family after a shift. Only the passages show this meaning – the number tells you where to read, not what it means.",
+      net: "Workload sits in the middle of many connections. That is a pointer for your interpretation (“workload as a cross-cutting theme?”) which you check against the passages – not a result in itself.",
+      port: "In A, workload runs through the first half and team topics only come at the end. B is more mixed. Portraits help you find typical and atypical cases and see how a conversation unfolds."
+    }
+  },
+
+  kappa: {
+    rows: ["Person A", "Person B"], dec: ".",
+    presets: [["good", "Good agreement"], ["chance", "Like guessing"], ["rare", "Rare code"]],
+    how: "Both coded the same 12 segments with the code “Support in the team” (✓) or not. Tap fields and watch the values change. Red outline = disagreement.",
+    m: { p: "Percent agreement", k: "Cohen’s kappa", bp: "Brennan & Prediger", a: "Krippendorff’s alpha" },
+    rating: "Kappa rated after Landis & Koch:",
+    rate: ["poor", "slight", "fair", "moderate", "substantial", "almost perfect"],
+    diffs: (d) => d + (d === 1 ? " disagreement" : " disagreements"),
+    nextT: "What follows?",
+    next: {
+      hi: "You both understand the category the same way. You can go on with the main run – and report the value in your methods section.",
+      mid: "Usable, but not yet solid. Go through the disagreements together: where is the coding rule unclear? Add an anchor example for the borderline cases.",
+      lo: "You understand the category differently. Revise definition and coding rule, discuss examples and do a new trial run before you code on.",
+      rare: "Almost always the same – and still a low kappa? With rare codes, kappa expects a lot of agreement by chance alone. Look at percent agreement and Brennan & Prediger, report all values and discuss the few disagreements.",
+      none: "Kappa can’t be computed when both never (or always) code – then there is nothing to compare."
+    }
+  },
+
+  guete: {
+    howL: "How you show it",
+    C: [
+      { em: "🔍", t: "Intersubjective comprehensibility", what: "Others should be able to understand how you got from the interviews to your results.",
+        how: "Describe your procedure step by step, disclose coding guideline and codebook, and interpret key passages in a group.", jq: "Audit trail, codebook, report" },
+      { em: "🧩", t: "Indication", what: "Do question, interview type and analysis method fit together?",
+        how: "Justify every decision in the methods section – exactly what the compass of this assistant checks.", jq: "Roadmap from the compass" },
+      { em: "📌", t: "Empirical grounding", what: "Your claims rest on the material, not on assumptions.",
+        how: "Back up every claim with quotes and their location; check patterns from numbers and graphics against the passages.", jq: "Codings, query, report with locations" },
+      { em: "📏", t: "Limitation", what: "For whom and under which conditions do your results hold?",
+        how: "Name the limits: whom didn’t you interview? What might be different in another field?", jq: "Document variables show who is in the sample" },
+      { em: "🧵", t: "Coherence", what: "Your results form a consistent picture – contradictions are not smoothed over.",
+        how: "Show contradictions openly and work with them: that is often where something interesting lies.", jq: "Memos, case comparison, portraits" },
+      { em: "💡", t: "Relevance", what: "What does your work contribute – to research or practice?",
+        how: "Say clearly at the end what is now better understood and who can use it.", jq: "Project memo on your contribution" },
+      { em: "🪞", t: "Reflected subjectivity", what: "You are part of the research process – your prior knowledge and your role shape what you see.",
+        how: "Record your prior knowledge, note irritations and think about how your role influenced the conversation.", jq: "Project memo “My prior knowledge”, postscripts" }
+    ]
+  }
+});
+
 /* jellyqda Assistant :: content/en/basics/00-list.js
    The basics: one file per module, shown in file-name order.
    Each file adds one module with MOD.push({...}):
      id     stable name, used in the address (#/basics/<id>) and to remember 'read'
      icon, color, title, blurb   tile on the basics page
      body   () => HTML; vis('<name>') inserts an interactive diagram,
-            box(kind, emoji, title, text) a hint box (tip | warn | jq)
+            box(kind, emoji, title, text) a hint box (tip | warn | jq),
+            usePanel({ when, gain, next }) the "when? / what for? / what follows?" panel,
+            tourLink('<id>') a button to the matching step of the jellyqda tour
      quiz   [{ q, o: [options], a: index of the right one, ex: explanation }] */
 
 const MOD = [];
@@ -1033,17 +1291,20 @@ ${box("jq", "🪼", "In jellyqda", "Deductive: set up codes in advance + coding 
 );
 
 /* jellyqda Assistant :: content/en/basics/030-prozess.js
-   Basics module 'The research process'. Fields: see basics/00-list.js. */
+   Basics module "The research process". Fields: see basics/00-list.js.
+   Diagram: vis("prozess") – phases to tap, linear or circular
+   (texts: content/en/11-diagram-texts-analysis.js, VISTX.prozess). */
 
 MOD.push(
-  { id: "prozess", icon: "🗺️", color: "#34d399", title: "The research process", blurb: "From the question to the methods section – and where jellyqda helps.",
+  { id: "prozess", icon: "🗺️", color: "#34d399", title: "The research process", blurb: "From the question to the methods section – to click through, with what jellyqda takes off your hands.",
     body: () => `
-<div class="md"><p>Qualitative research rarely runs in a strictly linear way. A plan still helps – above all to start analysing in time.</p></div>
+<div class="md"><p>A research project has ten stages. You don’t have to work through them strictly one after the other – but it helps to know where you are and what comes next. <b>Tap a stage</b> to see what you do there, and switch to “circular” at the top to see how the steps can repeat.</p></div>
 ${vis("prozess")}
 ${box("tip", "💡", "Start analysing early", "Code the first interview before you have conducted them all. You will see whether your guide works, and your postscript is still fresh.")}
-${box("warn", "⚠️", "Time planning", "A rule of thumb from practice: transcription takes several times the length of the interview, and analysis almost always takes longer than planned. Build in buffers.")}`,
+${box("warn", "⚠️", "Plan your time", "A rule of thumb from practice: transcription takes several times the length of the interview, and analysis almost always takes longer than you think. Build in buffers – especially before the deadline.")}`,
     quiz: [
-      { q: "When is a good time to start coding?", o: ["Only when all interviews are transcribed", "After the first interviews", "After writing up the results", "Before developing the guide"], a: 1, ex: "Early coding improves guide and sampling – in grounded theory it is even required." }
+      { q: "When is a good time to start coding?", o: ["Only when all interviews are transcribed", "After the first interviews", "After writing up the results", "Before developing the guide"], a: 1, ex: "Early coding improves guide and sampling – in grounded theory it is even required." },
+      { q: "Why should you pseudonymise before importing into jellyqda?", o: ["Otherwise jellyqda won’t start", "Because the text is deliberately unchangeable after the import", "Because names distort the word frequencies", "You don’t have to"], a: 1, ex: "The text is frozen so that markings never drift – changes afterwards only work through a new import." }
     ] }
 );
 
@@ -1133,54 +1394,126 @@ ${box("jq", "🪼", "Complex analyses", "Phase 6 asks for relations between cate
     ] }
 );
 
-/* jellyqda Assistant :: content/en/basics/090-beziehungen.js
-   Basics module 'Relations: queries & graphics'. Fields: see basics/00-list.js. */
+/* jellyqda Assistant :: content/en/basics/090-woerter.js
+   Basics module "Word frequencies & keyword in context". Fields: see basics/00-list.js.
+   Diagram: vis("woerter") on the example in content/en/10-example.js. */
 
 MOD.push(
-  { id: "beziehungen", icon: "🕸️", color: "#60a5fa", title: "Relations: queries & graphics", blurb: "Which codes occur together – and what that does (not) tell you.",
+  { id: "woerter", icon: "🔤", color: "#f59e0b", title: "Word frequencies & keyword in context", blurb: "Which words come up often – and how are they used? To try out.",
     body: () => `
-<div class="md"><p>Once the material is coded, the questions change: <b>Where do two topics meet?</b> Do nurses talk about workload differently from doctors? How does an interview unfold? jellyqda answers these with a query and three graphics – all built from your codings, all with a click back to the passages.</p></div>
-<div class="tblwrap"><table class="tbl"><tr><th>Tool</th><th>Question</th><th>Good for</th></tr>
-<tr><td><b>Query</b> (AND / OR / NOT)</td><td>Which passages contain A and B, but not C – only in group X?</td><td>Kuckartz’s complex analyses, comparing subgroups, finding cases for types</td></tr>
-<tr><td><b>Co-occurrence heatmap</b></td><td>Which codes appear together how often (same segment, document or overlapping)?</td><td>Overview of relations, checking whether categories are distinct</td></tr>
-<tr><td><b>Code network</b></td><td>Which codes form clusters?</td><td>Axial coding (grounded theory), a first thematic map (Braun & Clarke)</td></tr>
-<tr><td><b>Document portraits</b></td><td>How is each interview structured by codes?</td><td>Case comparison, course of a conversation, typical vs. atypical cases</td></tr></table></div>
-${box("tip", "💡", "Define “together”", "Same speaker turn (segment) is the usual choice: close enough for a real connection. Same document is broad – almost everything co-occurs in a long interview. Note your choice in the methods section.")}
-${box("warn", "⚠️", "Co-occurrence is not causality", "If “Workload” and “Leadership” often appear together, that says nothing about cause and effect – maybe the interviewer simply asked about both in one question. Numbers show you where to read; the interpretation comes from the passages.")}
-${box("jq", "🪼", "In jellyqda", "<b>Analysis → Query</b> and <b>Graphics</b> in the toolbar. Hits can be saved as a new code (one undo step), every graphic is an SVG and appears in the report.")}`,
+<div class="md"><p>Two simple tools that help you look at your material from the outside: <b>word frequencies</b> show which words occur often. <b>Keyword in context</b> (KWIC) shows every place where a word is used – with the text before and after it. Try it on the example: tap a word and switch the filler words on and off.</p></div>
+${vis("woerter")}
+${usePanel({
+  when: ["At the start, to get a feel for the material", "When coding inductively, to find terms from the field (candidates for in-vivo codes)", "As a check: have you caught every passage on a topic?"],
+  gain: ["You discover how the interviewees themselves talk – their words, not yours", "You find passages you missed while reading", "Within one code, the frequent words show you what it is really about"],
+  next: ["A striking word is a reason to read, not a result: look at the passages in context", "If a term keeps coming up, check whether it should become a code of its own", "Missing codings? “Code search hits” adds them – and you check every passage"]
+})}
+${box("warn", "⚠️", "Frequent doesn’t mean important", "A word can come up often because you asked about it – or because it is simply common in a field. And important things are sometimes said only once. Word forms (“talk”, “talking”) are also counted separately.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analysis → Word frequencies</b> (optionally within one code only, without numbers and filler words) and <b>Keyword in context</b>. Clicking a word jumps to the passages.<br>" + tourLink("words"))}`,
     quiz: [
-      { q: "“Workload” and “Leadership” co-occur in 14 segments. What can you conclude?", o: ["Poor leadership causes workload", "The two topics often come up together – read those passages", "14 is significant", "The codes should be merged"], a: 1, ex: "Co-occurrence is a pointer, not a finding. Click the cell, read the passages, then interpret." },
-      { q: "You want all passages on “Support” but not “Conflicts”, only from nurses. What do you use?", o: ["Word frequencies", "Query with any = Support, none = Conflicts, variable role = nurse", "Code network", "Keyword in context"], a: 1, ex: "That is exactly the combination of OR/NOT and a variable filter in the query." }
+      { q: "“Stress” is the most frequent word in your interviews. What follows?", o: ["Stress is the most important finding", "You look at the passages in context: how and why do people talk about stress?", "You no longer need a code for stress", "You should remove the word from the transcripts"], a: 1, ex: "Frequency is a pointer. What the word means only shows in context – that is what keyword in context is for." },
+      { q: "Why does jellyqda hide filler words?", o: ["Because they are misspelled", "Because “and”, “the” and “I” would otherwise top the list and say little about the content", "To save storage", "Because they must not be coded"], a: 1, ex: "Filler words are the most frequent in every text – without them, the words about the content become visible." }
     ] }
 );
 
-/* jellyqda Assistant :: content/en/basics/100-guete.js
-   Basics module 'Quality criteria & reflexivity'. Fields: see basics/00-list.js. */
+/* jellyqda Assistant :: content/en/basics/100-beziehungen.js
+   Basics module "Finding relations: queries". Fields: see basics/00-list.js.
+   Diagram: vis("abfrage") on the example in content/en/10-example.js.
+   (The id stays "beziehungen" so that "read" from earlier visits is kept.) */
 
 MOD.push(
-  { id: "guete", icon: "✅", color: "#4ade80", title: "Quality criteria & reflexivity", blurb: "How qualitative research convinces – without fetishising reliability coefficients.",
+  { id: "beziehungen", icon: "🕸️", color: "#60a5fa", title: "Finding relations: queries", blurb: "Where do two topics come up together – and where don’t they? AND, OR, NOT to try out.",
     body: () => `
-<div class="md"><p>Qualitative research has its own quality criteria. Frequently cited are the core criteria after <b>Steinke</b>:</p><ul>
-<li><b>Intersubjective comprehensibility</b> – document the process, disclose rules, interpret in groups.</li>
-<li><b>Indication</b> – do question, method and analysis fit together? (exactly what the compass checks)</li>
-<li><b>Empirical grounding</b> – back up claims with passages.</li>
-<li><b>Limitation</b> – name the limits of generalisability.</li>
-<li><b>Coherence</b> – don’t smooth over contradictions, work with them.</li>
-<li><b>Relevance</b> – what does the study contribute?</li>
-<li><b>Reflected subjectivity</b> – your role in the research process.</li></ul></div>
-${box("tip", "💡", "Consensual coding", "Two people code the same interviews, discuss the differences and sharpen the coding rules. The conversation about disagreements is often worth more than an agreement score.")}
-<div class="md"><p><b>Intercoder agreement</b> – do two people code the same material in the same way? Common measures:</p></div>
-<div class="tblwrap"><table class="tbl"><tr><th>Measure</th><th>What it does</th><th>Rough guide</th></tr>
-<tr><td><b>Percent agreement</b></td><td>share of units both coded the same way</td><td>easy to read, but ignores chance</td></tr>
-<tr><td><b>Cohen’s kappa</b></td><td>agreement corrected for chance (two coders)</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
-<tr><td><b>Brennan & Prediger</b></td><td>kappa with uniform chance – robust when a code is rare</td><td>as kappa</td></tr>
-<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, works with missing data</td><td>≥ .80 reliable, ≥ .667 tentative (Krippendorff)</td></tr></table></div>
-${box("warn", "⚠️", "Rare codes, low kappa", "If a code is very rare, kappa can be low although the two coders almost always agree. Look at percent agreement and Brennan & Prediger as well – and report all of them.")}
-${box("jq", "🪼", "In jellyqda", "<b>Analysis → Intercoder</b>: hand over a blind copy, load the second person’s file back, see all four measures per code and overall, and go through the disagreements with “Show” and “Take over”. The results also go into the report.")}
-${box("jq", "🪼", "Documentation for free", "Every action is in the audit trail with a timestamp: <code>qda_export(\"audit\")</code>. Codebook, coding guideline and memos go into the report – ideal for appendix and methods section.")}`,
+<div class="md"><p>Once your material is coded, the questions change. No longer “What do people say about workload?”, but: <b>Where is workload connected to leadership?</b> Do nurses talk about it differently from doctors? That is what <b>queries</b> are for: you combine codes like in a search engine.</p>
+<ul><li><b>AND</b> – all of these codes must occur</li><li><b>OR</b> – at least one of them</li><li><b>NOT</b> – this code must not occur</li></ul>
+<p>Try it on the example of two short interviews. Tap <i>Workload</i> once (AND) and <i>Family</i> three times (NOT), for instance.</p></div>
+${vis("abfrage")}
+${box("tip", "💡", "What does “together” mean?", "Switch between “in the same segment” and “in the same interview” at the top. The same speaker turn is usually the better choice: close enough for a real connection. In a whole interview, almost everything comes up together at some point. Note your choice in the methods section.")}
+${usePanel({
+  when: ["When the material is (largely) coded", "For Kuckartz’s “complex analyses”: relations between categories", "To compare groups, e.g. by role, age or site"],
+  gain: ["You find every passage for a combination directly – instead of searching for it", "You see differences between groups", "With NOT you discover the exceptions: who talks about workload but never about the team?"],
+  next: ["The hit list is a reading list: read the passages before you interpret the combination", "A stable pattern can become a code of its own – in jellyqda you save the hits as a code with one click", "You describe differences between groups with quotes, not only with numbers"]
+})}
+${box("warn", "⚠️", "Together is not causal", "If workload and leadership often occur together, that says nothing about cause and effect – maybe the interviewer simply asked about both in one question. The query shows you where to read; the interpretation comes from the passages.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analysis → Query</b>: three fields (AND, OR, NOT), a filter by document variables, hits with “Show”, save as a code or download as CSV. How often codes occur together at all is shown by the graphics (next module).<br>" + tourLink("query"))}`,
     quiz: [
-      { q: "Which criterion checks whether research question, method and analysis fit together?", o: ["Relevance", "Indication", "Limitation", "Coherence"], a: 1, ex: "Indication of the research process: is the approach appropriate to the subject?" },
-      { q: "Two coders agree on 96 % of the segments, but kappa for a rare code is only .45. Why?", o: ["The software miscalculated", "Kappa corrects for chance – with rare codes the expected agreement is very high", "96 % is too low", "Kappa only works with three coders"], a: 1, ex: "With a rare code, “both didn’t code it” is the normal case. Report percent agreement, kappa and Brennan & Prediger together and look at the disagreements." }
+      { q: "You want all passages on “Team” but without “Workload”, only from nurses. What do you set?", o: ["Team = AND, Workload = AND", "Team = AND, Workload = NOT, role = nurse", "Team = OR, Workload = OR", "Word frequencies for “team”"], a: 1, ex: "AND for what must occur, NOT for what must be missing – and the group filter for the role." },
+      { q: "The query “Workload AND Leadership” finds 14 segments. What follows?", o: ["Poor leadership causes workload", "The two topics often come up together – now you read the passages", "14 is significant", "The codes should be merged"], a: 1, ex: "Co-occurrence is a pointer, not a finding. Only the passages show how the topics are connected." }
+    ] }
+);
+
+/* jellyqda Assistant :: content/en/basics/110-grafiken.js
+   Basics module "Graphics: co-occurrence, network, portraits". Fields: see basics/00-list.js.
+   Diagram: vis("grafiken") – three tabs on the example in content/en/10-example.js. */
+
+MOD.push(
+  { id: "grafiken", icon: "📊", color: "#38bdf8", title: "Graphics: co-occurrence, network, portraits", blurb: "Three pictures of your codings – what they show, when they help and what follows.",
+    body: () => `
+<div class="md"><p>Graphics make visible what gets lost in tables. jellyqda draws three of them – all from your codings, all with one click back to the passages:</p>
+<ul><li><b>Heatmap</b> – which codes occur together how often</li><li><b>Code network</b> – the same numbers as dots and lines: which codes form groups?</li><li><b>Document portraits</b> – every interview as a coloured strip: where does a topic come up?</li></ul>
+<p>Look at the three on the example of two short interviews and tap a cell in the heatmap.</p></div>
+${vis("grafiken")}
+${usePanel({
+  when: ["When a large part of the material is coded – before that, the pictures mostly show gaps", "When moving from single-case analysis to cross-case analysis", "To check your category system: two codes that almost always occur together may not be distinct"],
+  gain: ["An overview of relations that you don’t see in the text like this", "Heatmap and network: ideas for relations between categories (e.g. for axial coding or a thematic map)", "Portraits: typical and atypical cases, the course of a conversation, comparing groups"],
+  next: ["From every striking cell or line back to the passages: what does the connection mean?", "Record a hunch (“workload as a cross-cutting theme”) as a memo and check it with a query", "For your thesis: save graphics as SVG and explain in the text what “together” means"]
+})}
+${box("warn", "⚠️", "Pictures convince quickly", "A thick line looks like a result. But it only counts how often two codes sit side by side – it says nothing about cause, effect or importance. Only the passages show how the topics are connected.")}
+${box("jq", "🪼", "In jellyqda", "<b>Graphics</b> in the toolbar: heatmap, code network and document portraits, with a choice of what “together” means (segment, document, overlapping). Clicks lead to the passages, every graphic can be saved as SVG and appears in the report.<br>" + tourLink("graphics"))}`,
+    quiz: [
+      { q: "Two codes almost always occur together in the heatmap. What do you check?", o: ["Nothing, that is a clear result", "Whether the two codes are distinct – or actually mean the same", "Whether the colour is right", "Whether the interviews are too long"], a: 1, ex: "Very high co-occurrence can point to a real connection – or to two codes that aren’t cleanly separated. The passages tell you which." },
+      { q: "What are document portraits particularly good for?", o: ["Significance tests", "Seeing where in a conversation a topic comes up, and comparing cases", "Correcting transcripts", "Renaming codes"], a: 1, ex: "A portrait shows the course of an interview in the colours of its codes – so typical and atypical cases stand out." }
+    ] }
+);
+
+/* jellyqda Assistant :: content/en/basics/120-intercoder.js
+   Basics module "Intercoder agreement". Fields: see basics/00-list.js.
+   Diagram: vis("kappa") – a small calculator for two people and twelve segments. */
+
+MOD.push(
+  { id: "intercoder", icon: "🤝", color: "#22c55e", title: "Intercoder agreement", blurb: "Do two people code the same way? Kappa & co. to try out – and what you do with the result.",
+    body: () => `
+<div class="md"><p>If your categories are well described, a second person should code the same passages in a similar way. <b>Intercoder agreement</b> measures exactly that: two people code the same material independently, then the codings are compared.</p>
+<p>Play with the calculator: tap fields as if you or the second person had coded a segment. Also try “Rare code” – something surprising happens there.</p></div>
+${vis("kappa")}
+<div class="tblwrap"><table class="tbl"><tr><th>Measure</th><th>What it does</th><th>Rough guide</th></tr>
+<tr><td><b>Percent agreement</b></td><td>share of segments both coded the same way</td><td>easy to understand, but ignores chance</td></tr>
+<tr><td><b>Cohen’s kappa</b></td><td>agreement, corrected for what would match by chance anyway</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
+<tr><td><b>Brennan & Prediger</b></td><td>like kappa, but with uniform chance – robust with rare codes</td><td>as kappa</td></tr>
+<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, also for more people and missing values</td><td>≥ .80 reliable, ≥ .667 tentative (Krippendorff)</td></tr></table></div>
+${usePanel({
+  when: ["With a deductive approach and a coding guideline – above all after the trial run", "When your supervisor or a journal asks for a value", "When several people split the material and should code the same way"],
+  gain: ["You find out whether your categories are understandable for others – not just for you", "The disagreements show you exactly where definition or coding rule are unclear", "A reported value strengthens the comprehensibility of your work"],
+  next: ["From about .80: go on with the main run, report the value in the methods section", "Between .60 and .80: go through the disagreements together, sharpen the coding rule, add anchor examples", "Below that: revise the category and do a new trial run"]
+})}
+${box("tip", "💡", "Consensual coding as an alternative", "With inductive and reconstructive methods a coefficient often makes little sense – the categories only emerge as you go. Then you code in pairs, discuss every disagreement and agree on one version. The conversation about disagreements is often worth more than any number.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analysis → Intercoder</b>: <b>Download blind copy</b> and hand it over, load the second person’s file back, see all four measures per code and overall, and go through the disagreements with “Show” and “Take over”. The results also go into the report.<br>" + tourLink("intercoder"))}`,
+    quiz: [
+      { q: "You agree on 96 % of the segments, but kappa for a rare code is only .45. Why?", o: ["The software miscalculated", "Kappa corrects for chance – with rare codes, agreement by chance alone is already very high", "96 % is too low", "Kappa only works with three coders"], a: 1, ex: "With a rare code, “neither of us coded it” is the normal case. Report percent agreement, kappa and Brennan & Prediger together and look at the disagreements." },
+      { q: "Kappa is .55. What is the best next step?", o: ["Code on and keep quiet about the value", "Discuss the disagreements together, revise coding rule and anchor examples, new trial run", "Create more codes", "Replace the second coder"], a: 1, ex: "A low value shows that you understand the category differently – you settle that on the material and in the coding guideline." }
+    ] }
+);
+
+/* jellyqda Assistant :: content/en/basics/130-guete.js
+   Basics module "Quality criteria & reflexivity". Fields: see basics/00-list.js.
+   Diagram: vis("guete") – Steinke's seven core criteria to tap. */
+
+MOD.push(
+  { id: "guete", icon: "✅", color: "#4ade80", title: "Quality criteria & reflexivity", blurb: "How to recognise good qualitative research – and how you show it in your work.",
+    body: () => `
+<div class="md"><p>Qualitative research isn’t checked with significance tests but with its own <b>quality criteria</b>. Most often cited are the seven core criteria after <b>Steinke</b>. At heart they all ask the same thing: <i>can someone else follow and trust what you found out?</i></p>
+<p>Tap a criterion – you’ll see what it means, how you show it in your work and what jellyqda brings for it.</p></div>
+${vis("guete")}
+${usePanel({
+  when: ["Already when planning – several criteria are decided before the first interview (indication, sampling)", "During the analysis – memos and the audit trail grow along the way", "When writing the methods section and the discussion"],
+  gain: ["An outline for your methods section", "Answers to the typical questions in assessments and the defence", "More confidence in your own results"],
+  next: ["Start a project memo “My prior knowledge” early – it is the basis for reflected subjectivity", "Put codebook, coding guideline and audit trail in the appendix", "Say in the discussion for whom your results hold – and for whom not"]
+})}
+${box("tip", "💡", "Two are better than one", "Whether as an intercoder check with kappa or as consensual coding with a conversation: a second perspective is the quickest way to more comprehensibility. The module “Intercoder agreement” shows how.")}
+${box("jq", "🪼", "Documentation for free", "Every action is in the audit trail with a timestamp (<code>qda_export(\"audit\")</code>). Codebook, coding guideline, memos and intercoder results go into the report – ideal for the appendix and the methods section.<br>" + tourLink("report"))}`,
+    quiz: [
+      { q: "Which criterion checks whether research question, method and analysis fit together?", o: ["Relevance", "Indication", "Limitation", "Coherence"], a: 1, ex: "Indication of the research process: is the approach appropriate to the subject? Exactly what the compass checks." },
+      { q: "Two groups in your interviews clearly contradict each other. What is right in terms of coherence?", o: ["Leave out the smaller group", "Show the contradiction and interpret it – it is often the most interesting finding", "Take an average", "Do more interviews until the contradiction disappears"], a: 1, ex: "Coherence doesn’t mean harmony: contradictions are disclosed and explained, not smoothed over." }
     ] }
 );
 
@@ -1207,7 +1540,11 @@ ${box("jq", "🪼", "Why jellyqda helps here", "Fully offline: no cloud, no uplo
    Saved state (localStorage only, no cookies) and the light/dark theme.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Zustand (nur localStorage, keine Cookies) ---------- */
+/* ---------- State: what the visitor chose, read and ticked ----------
+   S.sel    compass choices (zi aim, iv interview, st openness, lg logic, pr method)
+   S.step   current compass step (0-5)   S.read   basics read (by module id)
+   S.quiz   chosen quiz answers           S.tour   tour steps done (by index)
+   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark" */
 const KEY = "jellyqda-assistenz-v1";
 const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, notice: false });
 let S = DEF(), CAN_STORE = true;
@@ -1226,7 +1563,7 @@ function applyTheme() {
    Small HTML helpers: escaping, icons, logo, boxes, code boxes, screenshots, toast.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Helfer ---------- */
+/* ---------- Helpers ---------- */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const I = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
 const ICON = {
@@ -1277,7 +1614,7 @@ function toast(msg) { const t = document.getElementById("toast"); t.textContent 
    How well aim, interview type, openness, logic and method fit together.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Passung ---------- */
+/* ---------- Fit: 2 good, 1 justify, 0 reconsider ---------- */
 function fitSt(sel, s) { return sel.iv ? IV[sel.iv].st[s] : null; }
 function fitLg(sel, l) {
   const f = [];
@@ -1310,7 +1647,10 @@ function score(sel) {
    Interactive diagrams of the basics. Texts: content/<lang>/08-diagram-texts.js.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Visualisierungen ---------- */
+/* ---------- Diagrams ----------
+   VS keeps what is selected in each diagram (not saved). vis(name) inserts a
+   diagram, rerenderVis(name) redraws it after a click (js/09-router.js).
+   Every diagram reads its texts from VISTX.<name> (content/<lang>/08-diagram-texts.js). */
 const VS = { logik: "mix", spek: null, karte: null, may: 0, kreis: 0, gq: "" };
 function vis(name) { return '<div class="vis" id="vis-' + name + '">' + VIS[name]() + "</div>"; }
 function rerenderVis(name) { const el = document.getElementById("vis-" + name); if (el) el.innerHTML = VIS[name](); }
@@ -1369,11 +1709,6 @@ const VIS = {
     const k = VS.karte || sel;
     return s + (k ? prCard(k, true) : '<div class="cap">' + X.cap + "</div>");
   },
-  prozess: () => {
-    const X = VISTX.prozess;
-    return '<ul class="steps">' + X.P.map((p, i) => "<li><b>" + p[0] + "</b><small>" + p[1] + "</small>" + (p[2] ? '<span class="tag n" style="margin-top:4px">🪼 ' + p[2] + "</span>" : "") +
-      (i === 3 ? '<div class="small" style="color:var(--ab);margin-top:6px">' + X.loop + "</div>" : "") + "</li>").join("") + "</ul>";
-  },
   baum: () => {
     const X = VISTX.baum;
     return '<ul class="tree">' + X.T.map((c) => '<li style="--fc:' + c[0] + '"><span class="cf">' + c[1] + '</span><span class="n">Σ ' + c[2] + "</span><ul>" + c[3].map((s) => "<li><span>" + s[0] + '</span><span class="n">' + s[1] + "</span></li>").join("") + "</ul></li>").join("") + "</ul>" +
@@ -1407,6 +1742,15 @@ const VIS = {
   transkript: () => VISTX.transkript
 };
 
+// data-act="vis-<key>" -> change VS, return the name of the diagram to redraw
+const VIS_ACT = {
+  logik: (k) => { VS.logik = k; return "logik"; },
+  spek: (k) => { VS.spek = VS.spek === k ? null : k; return "spektrum"; },
+  karte: (k) => { VS.karte = k; return "karte"; },
+  may: (k) => { VS.may = +k; return "mayring"; },
+  kreis: (k) => { VS.kreis = +k; return "kreis"; }
+};
+
 function prCard(k, inVis) {
   const p = PR[k];
   return '<div class="panel detail" style="margin:' + (inVis ? "10px 0 0" : "0") + '"><h3>' + p.name + '</h3><p class="small muted" style="margin:0 0 8px">' + p.by + "</p>" +
@@ -1414,11 +1758,228 @@ function prCard(k, inVis) {
     "<h4>" + UI.det.steps + '</h4><ol class="steps">' + p.steps.map((s) => "<li><small>" + s + "</small></li>").join("") + "</ol>" + box("jq", "🪼", UI.det.injq, p.jq) + "</div>";
 }
 
+/* jellyqda Assistant :: js/05-diagrams-analysis.js
+   Interactive diagrams of the newer basics modules:
+     prozess    the research process: phases to click, linear or circular
+     woerter    word frequencies and keyword in context on a tiny example
+     abfrage    a query (AND / OR / NOT, by group) on the same example
+     grafiken   heatmap, code network and document portraits of the example
+     kappa      intercoder calculator: two coders, twelve segments
+     guete      quality criteria to click
+   plus two helpers for the module texts: usePanel() and tourLink().
+   Texts: VISTX.<name> in content/<lang>/08-diagram-texts.js; the shared
+   example (two short fictional interviews) is VISTX.toy.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+/* ---------- Helpers for the module texts ---------- */
+
+// "When is it worth it? / What does it give you? / What follows?" -- three short lists
+function usePanel(U) {
+  const L = UI.use, part = (k, em) => U[k] && U[k].length
+    ? '<div class="use-part"><h4>' + em + " " + L[k] + "</h4><ul>" + U[k].map((x) => "<li>" + x + "</li>").join("") + "</ul></div>" : "";
+  return '<div class="use">' + part("when", "⏱️") + part("gain", "🎁") + part("next", "➡️") + "</div>";
+}
+
+// link to a step of the jellyqda tour by its id (content/<lang>/04-tour.js)
+function tourLink(id) {
+  const i = TOUR.findIndex((t) => t.id === id);
+  return i < 0 ? "" : '<a class="btn small" href="#/tool/' + (i + 1) + '">' + ICON.jelly + " " + UI.toTour + ": " + TOUR[i].t + "</a>";
+}
+
+/* ---------- State of the diagrams (not saved) ---------- */
+Object.assign(VS, {
+  pz: 0, pzMode: "lin",                                   // prozess: phase, linear | circular
+  w: { stop: true, word: null },                          // woerter
+  q: { st: {}, unit: "seg", role: "" },                   // abfrage: state per code (0-3), unit, role filter
+  g: { tab: "heat", cell: null, min: 1 },                 // grafiken
+  ic: { a: [1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], b: [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0] },  // kappa
+  gu: 0                                                   // guete: selected criterion
+});
+
+/* ---------- The shared example: units and codes ---------- */
+const TOYC = () => VISTX.toy.codes;                        // [[key, name, colour], ...]
+const codeName = (k) => (TOYC().find((c) => c[0] === k) || [k, k])[1];
+const codeCol = (k) => (TOYC().find((c) => c[0] === k) || [k, k, "#999"])[2];
+// every segment: { d: document index, i: segment number, txt, codes }
+function toySegs() {
+  const out = [];
+  VISTX.toy.docs.forEach((d, di) => d.segs.forEach((s, si) => out.push({ d: di, i: si + 1, txt: s[0], codes: s[1] })));
+  return out;
+}
+// units for "together": one per segment, or one per document (all its codes)
+function toyUnits(unit) {
+  const segs = toySegs();
+  if (unit === "seg") return segs.map((s) => ({ d: s.d, segs: [s], codes: s.codes }));
+  return VISTX.toy.docs.map((d, di) => {
+    const ss = segs.filter((s) => s.d === di);
+    return { d: di, segs: ss, codes: [...new Set([].concat(...ss.map((s) => s.codes)))] };
+  });
+}
+const chip = (k, extra) => '<span class="cchip" style="--cc:' + codeCol(k) + '">' + codeName(k) + (extra || "") + "</span>";
+const segLine = (s, on) => '<div class="tseg' + (on ? " on" : "") + '"><span class="tsrc">' + VISTX.toy.docs[s.d].short + " · " + s.i + "</span><span>" + s.txt +
+  '<span class="tchips">' + s.codes.map((k) => chip(k)).join("") + "</span></span></div>";
+
+/* ---------- Diagrams ---------- */
+Object.assign(VIS, {
+  // the research process: click a phase; linear plan or circular (grounded theory)
+  prozess: () => {
+    const X = VISTX.prozess, P = X.P, sel = VS.pz, circ = VS.pzMode === "circ";
+    let h = '<div class="seg">' + X.modes.map((m, i) => '<button data-act="vis-pzmode" data-k="' + ["lin", "circ"][i] + '" class="' + (VS.pzMode === ["lin", "circ"][i] ? "on" : "") + '">' + m + "</button>").join("") + "</div>";
+    h += '<ol class="phases' + (circ ? " circ" : "") + '">' + P.map((p, i) => {
+      const inLoop = circ && i >= X.loop[0] && i <= X.loop[1];
+      return '<li class="' + (i === sel ? "on " : "") + (inLoop ? "loop" : "") + '"><button data-act="vis-pz" data-k="' + i + '"><span class="pn">' + (i + 1) + "</span><span><b>" + p.t + "</b><small>" + p.s + "</small></span></button></li>";
+    }).join("") + "</ol>";
+    if (circ) h += '<div class="cap loopcap">↻ ' + X.loopTxt + "</div>";
+    const p = P[sel];
+    return h + '<div class="panel detail" style="margin:10px 0 0"><h3>' + (sel + 1) + ". " + p.t + "</h3><p>" + p.what + "</p>" +
+      (p.tip ? box("tip", "💡", X.tipL, p.tip) : "") + (p.jq ? '<span class="tag n">🪼 ' + p.jq + "</span>" : "") + "</div>";
+  },
+
+  // word frequencies + keyword in context
+  woerter: () => {
+    const X = VISTX.woerter, stop = new Set(X.stop), segs = toySegs(), cnt = {};
+    segs.forEach((s) => (s.txt.toLowerCase().match(/[\p{L}-]+/gu) || []).forEach((w) => {
+      if (w.length < 2 || (VS.w.stop && stop.has(w))) return;
+      cnt[w] = (cnt[w] || 0) + 1;
+    }));
+    const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b)).slice(0, 8), max = cnt[top[0]] || 1;
+    let h = '<label class="tog"><input type="checkbox" data-act="vis-wstop"' + (VS.w.stop ? " checked" : "") + "> " + X.stopLbl + "</label>";
+    h += '<h4 class="vh">' + X.top + '</h4><div class="bars">' + top.map((w) => '<button class="bar' + (VS.w.word === w ? " on" : "") + '" data-act="vis-wword" data-k="' + esc(w) + '"><span class="bw">' + esc(w) +
+      '</span><span class="bt"><i style="width:' + (100 * cnt[w] / max) + '%"></i></span><span class="bn">' + cnt[w] + "</span></button>").join("") + "</div>";
+    if (!VS.w.word) return h + '<div class="cap">' + (VS.w.stop ? X.capOn : X.capOff) + " " + X.pick + "</div>";
+    const re = new RegExp("(^|[^\\p{L}])(" + VS.w.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=[^\\p{L}]|$)", "iu");
+    const lines = segs.filter((s) => re.test(s.txt)).map((s) => {
+      const m = s.txt.match(re), at = m.index + m[1].length, w = m[2];
+      return '<div class="kw"><span class="kl">' + esc(s.txt.slice(Math.max(0, at - 38), at)) + '</span><b>' + esc(w) + '</b><span class="kr">' + esc(s.txt.slice(at + w.length, at + w.length + 38)) +
+        '</span><span class="tsrc">' + VISTX.toy.docs[s.d].short + " · " + s.i + "</span></div>";
+    });
+    return h + '<h4 class="vh">' + X.kwic + ": „" + esc(VS.w.word) + "“</h4>" + '<div class="kwic">' + lines.join("") + "</div>" + '<div class="cap">' + X.kwicCap + "</div>";
+  },
+
+  // query: each code cycles through ignore / AND / OR / NOT; unit and group filter
+  abfrage: () => {
+    const X = VISTX.abfrage, st = VS.q.st, codes = TOYC().map((c) => c[0]);
+    const all = codes.filter((k) => st[k] === 1), any = codes.filter((k) => st[k] === 2), none = codes.filter((k) => st[k] === 3);
+    let h = '<div class="qcodes">' + codes.map((k) => '<button class="qc s' + (st[k] || 0) + '" data-act="vis-qcode" data-k="' + k + '" style="--cc:' + codeCol(k) + '"><span>' + codeName(k) +
+      "</span><small>" + X.short[st[k] || 0] + "</small></button>").join("") + "</div>";
+    h += '<div class="cap" style="margin-top:4px">' + X.how + "</div>";
+    h += '<div class="qopts"><div class="seg">' + X.unit.map((u, i) => '<button data-act="vis-qunit" data-k="' + ["seg", "doc"][i] + '" class="' + (VS.q.unit === ["seg", "doc"][i] ? "on" : "") + '">' + u + "</button>").join("") + "</div>" +
+      '<div class="seg">' + [""].concat(VISTX.toy.roles).map((r) => '<button data-act="vis-qrole" data-k="' + esc(r) + '" class="' + (VS.q.role === r ? "on" : "") + '">' + (r || X.allRoles) + "</button>").join("") + "</div></div>";
+    if (!all.length && !any.length) return h + '<div class="qsay muted">' + X.empty + "</div>";
+    const units = toyUnits(VS.q.unit).filter((u) => !VS.q.role || VISTX.toy.docs[u.d].role === VS.q.role);
+    const hit = (u) => all.every((k) => u.codes.includes(k)) && (!any.length || any.some((k) => u.codes.includes(k))) && !none.some((k) => u.codes.includes(k));
+    const hits = units.filter(hit);
+    h += '<div class="qsay">🔎 ' + X.say(all.map(codeName), any.map(codeName), none.map(codeName), VS.q.unit, VS.q.role) + "</div>";
+    h += '<div class="qres"><b>' + X.hits(hits.length, units.length, VS.q.unit) + "</b></div>";
+    h += '<div class="tsegs">' + units.map((u) => VS.q.unit === "seg" ? segLine(u.segs[0], hit(u))
+      : '<div class="tdoc' + (hit(u) ? " on" : "") + '"><b>' + VISTX.toy.docs[u.d].name + '</b><div class="tchips">' + u.codes.map((k) => chip(k)).join("") + "</div></div>").join("") + "</div>";
+    return h;
+  },
+
+  // graphics: heatmap / network / portraits of the example (segment = "together")
+  grafiken: () => {
+    const X = VISTX.grafiken, codes = TOYC().map((c) => c[0]), segs = toySegs(), tab = VS.g.tab;
+    const n = (a, b) => segs.filter((s) => s.codes.includes(a) && s.codes.includes(b)).length;
+    let h = '<div class="seg">' + X.tabs.map((t, i) => '<button data-act="vis-gtab" data-k="' + ["heat", "net", "port"][i] + '" class="' + (tab === ["heat", "net", "port"][i] ? "on" : "") + '">' + t + "</button>").join("") + "</div>";
+    if (tab === "heat") {
+      const max = Math.max(...codes.map((a) => Math.max(...codes.filter((b) => b !== a).map((b) => n(a, b)))), 1);
+      h += '<div class="tblwrap mt"><table class="heat"><tr><th></th>' + codes.map((k) => "<th>" + chip(k) + "</th>").join("") + "</tr>" +
+        codes.map((a) => "<tr><th>" + chip(a) + "</th>" + codes.map((b) => {
+          const v = n(a, b), dia = a === b, on = VS.g.cell === a + "|" + b || VS.g.cell === b + "|" + a;
+          return '<td><button class="hc' + (dia ? " dia" : "") + (on ? " on" : "") + '" data-act="vis-gcell" data-k="' + a + "|" + b + '" style="--h:' + (dia ? 0 : v / max) + '">' + v + "</button></td>";
+        }).join("") + "</tr>").join("") + "</table></div>";
+      if (VS.g.cell) {
+        const [a, b] = VS.g.cell.split("|"), ss = segs.filter((s) => s.codes.includes(a) && s.codes.includes(b));
+        h += '<h4 class="vh">' + (a === b ? X.cellOne(codeName(a), ss.length) : X.cellTwo(codeName(a), codeName(b), ss.length)) + "</h4>" + '<div class="tsegs">' + ss.map((s) => segLine(s, true)).join("") + "</div>";
+      } else h += '<div class="cap">' + X.heatCap + "</div>";
+    } else if (tab === "net") {
+      const R = 95, cx = 170, cy = 120, pos = {};
+      codes.forEach((k, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / codes.length; pos[k] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+      let s = '<svg viewBox="0 0 340 240" role="img" aria-label="' + X.tabs[1] + '">';
+      codes.forEach((a, i) => codes.slice(i + 1).forEach((b) => {
+        const v = n(a, b);
+        if (v >= VS.g.min) s += '<line x1="' + pos[a][0] + '" y1="' + pos[a][1] + '" x2="' + pos[b][0] + '" y2="' + pos[b][1] + '" stroke="var(--line2)" stroke-width="' + (1.5 + v * 2.5) + '" stroke-linecap="round"/>' +
+          '<text class="svgs" x="' + ((pos[a][0] + pos[b][0]) / 2) + '" y="' + ((pos[a][1] + pos[b][1]) / 2 - 4) + '" text-anchor="middle">' + v + "</text>";
+      }));
+      codes.forEach((k) => {
+        const tot = segs.filter((x) => x.codes.includes(k)).length, [x, y] = pos[k];
+        s += '<circle cx="' + x + '" cy="' + y + '" r="' + (9 + tot * 2.2) + '" fill="' + codeCol(k) + '" stroke="var(--card)" stroke-width="2"/>' +
+          '<text class="svgt" x="' + x + '" y="' + (y + (y < cy ? -22 : 30)) + '" text-anchor="middle">' + codeName(k) + "</text>";
+      });
+      h += s + "</svg>" + '<div class="seg">' + [1, 2].map((m) => '<button data-act="vis-gmin" data-k="' + m + '" class="' + (VS.g.min === m ? "on" : "") + '">' + X.min(m) + "</button>").join("") + "</div>" +
+        '<div class="cap">' + X.netCap + "</div>";
+    } else {
+      h += '<div class="ports">' + VISTX.toy.docs.map((d, di) => '<div class="port"><b>' + d.name + '</b><div class="strip">' +
+        segs.filter((s) => s.d === di).map((s) => '<span class="blk" title="' + esc(s.i + ": " + s.txt) + '">' + (s.codes.length ? s.codes.map((k) => '<i style="background:' + codeCol(k) + '"></i>').join("") : '<i class="none"></i>') + "</span>").join("") +
+        '</div></div>').join("") + '</div><div class="chips small mt">' + codes.map((k) => chip(k)).join("") + '</div><div class="cap">' + X.portCap + "</div>";
+    }
+    return h + box("tip", "👀", X.readT, X.read[tab]);
+  },
+
+  // intercoder calculator
+  kappa: () => {
+    const X = VISTX.kappa, A = VS.ic.a, B = VS.ic.b, m = kappaStats(A, B);
+    let h = '<div class="seg">' + X.presets.map((p) => '<button data-act="vis-icpre" data-k="' + p[0] + '">' + p[1] + "</button>").join("") + "</div>";
+    h += '<div class="icgrid" style="--n:' + A.length + '"><span></span>' + A.map((_, i) => '<span class="ich">' + (i + 1) + "</span>").join("") +
+      [["a", A], ["b", B]].map(([r, row], ri) => '<span class="icr">' + X.rows[ri] + "</span>" + row.map((v, i) => '<button class="icc' + (v ? " on" : "") + (A[i] !== B[i] ? " diff" : "") + '" data-act="vis-iccell" data-k="' + r + i + '" aria-label="' + X.rows[ri] + " " + (i + 1) + '">' + (v ? "✓" : "") + "</button>").join("")).join("") + "</div>";
+    h += '<div class="cap">' + X.how + "</div>";
+    const f = (v) => v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2).replace(".", X.dec);
+    const bar = (v) => '<span class="mbar"><i style="width:' + Math.max(0, (v == null ? 0 : v)) * 100 + "%;background:" + (v == null ? "var(--line)" : v >= .8 ? "var(--good)" : v >= .6 ? "var(--warn)" : "var(--bad)") + '"></i></span>';
+    h += '<div class="metrics">' + [["p", m.p], ["k", m.k], ["bp", m.bp], ["a", m.a]].map(([key, v]) => '<div class="met"><span>' + X.m[key] + "</span><b>" + (key === "p" ? Math.round(v * 100) + " %" : f(v)) + "</b>" + bar(v) + "</div>").join("") + "</div>";
+    h += '<p class="small" style="margin:8px 0 0">' + X.rating + " <b>" + (m.k == null ? "–" : X.rate[landisKoch(m.k)]) + "</b> · " + X.diffs(m.d) + "</p>";
+    const next = m.k == null ? X.next.none : m.p >= .8 && m.k < .6 ? X.next.rare : m.k >= .8 ? X.next.hi : m.k >= .6 ? X.next.mid : X.next.lo;
+    return h + box(m.k != null && m.k >= .8 ? "tip" : "warn", "➡️", X.nextT, next);
+  },
+
+  // quality criteria after Steinke
+  guete: () => {
+    const X = VISTX.guete, C = X.C, c = C[VS.gu];
+    return '<div class="crit">' + C.map((x, i) => '<button class="' + (i === VS.gu ? "on" : "") + '" data-act="vis-gu" data-k="' + i + '"><span>' + x.em + "</span>" + x.t + "</button>").join("") + "</div>" +
+      '<div class="panel detail" style="margin:10px 0 0"><h3>' + c.em + " " + c.t + "</h3><p>" + c.what + '</p><h4>' + X.howL + "</h4><p>" + c.how + "</p>" + '<span class="tag n">🪼 ' + c.jq + "</span></div>";
+  }
+});
+
+/* ---------- Agreement measures for two coders, one code, yes/no per segment ---------- */
+function kappaStats(A, B) {
+  const N = A.length, d = A.filter((v, i) => v !== B[i]).length, p = (N - d) / N;
+  const a1 = A.filter(Boolean).length / N, b1 = B.filter(Boolean).length / N;
+  const pe = a1 * b1 + (1 - a1) * (1 - b1);
+  const k = pe >= 1 ? null : (p - pe) / (1 - pe);                    // Cohen (1960)
+  const bp = (p - 0.5) / 0.5;                                        // Brennan & Prediger (1981), two categories
+  const n1 = A.filter(Boolean).length + B.filter(Boolean).length, n0 = 2 * N - n1, n = 2 * N;
+  const a = n0 * n1 === 0 ? null : 1 - (n - 1) * d / (n0 * n1);       // Krippendorff's alpha, nominal, two coders
+  return { p, k, bp, a, d };
+}
+// verbal rating after Landis & Koch (1977): index into VISTX.kappa.rate
+const landisKoch = (k) => k < 0 ? 0 : k <= .2 ? 1 : k <= .4 ? 2 : k <= .6 ? 3 : k <= .8 ? 4 : 5;
+const IC_PRESETS = {
+  good: [[1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]],
+  chance: [[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]],
+  rare: [[0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]]
+};
+
+/* ---------- Clicks ---------- */
+Object.assign(VIS_ACT, {
+  pz: (k) => { VS.pz = +k; return "prozess"; },
+  pzmode: (k) => { VS.pzMode = k; return "prozess"; },
+  wstop: () => { VS.w.stop = !VS.w.stop; VS.w.word = null; return "woerter"; },
+  wword: (k) => { VS.w.word = VS.w.word === k ? null : k; return "woerter"; },
+  qcode: (k) => { VS.q.st[k] = ((VS.q.st[k] || 0) + 1) % 4; return "abfrage"; },
+  qunit: (k) => { VS.q.unit = k; return "abfrage"; },
+  qrole: (k) => { VS.q.role = k; return "abfrage"; },
+  gtab: (k) => { VS.g.tab = k; return "grafiken"; },
+  gcell: (k) => { VS.g.cell = VS.g.cell === k ? null : k; return "grafiken"; },
+  gmin: (k) => { VS.g.min = +k; return "grafiken"; },
+  icpre: (k) => { VS.ic.a = IC_PRESETS[k][0].slice(); VS.ic.b = IC_PRESETS[k][1].slice(); return "kappa"; },
+  iccell: (k) => { const row = k[0] === "a" ? VS.ic.a : VS.ic.b, i = +k.slice(1); row[i] = row[i] ? 0 : 1; return "kappa"; },
+  gu: (k) => { VS.gu = +k; return "guete"; }
+});
+
 /* jellyqda Assistant :: js/06-compass.js
    The research compass (five steps) and the roadmap page.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Kompass ---------- */
+/* ---------- Compass ---------- */
 function vKompass() {
   const sel = S.sel, k = Math.min(S.step, 5), id = STEPS[k], K = UI.komp;
   let h = head(K.title, K.sub);
@@ -1512,7 +2073,7 @@ function vPlan() {
    Home, basics, jellyqda tour and 'More' pages.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Weitere Ansichten ---------- */
+/* ---------- Pages ---------- */
 function progress() {
   const mods = MOD.filter((m) => S.read[m.id]).length, tour = TOUR.filter((t, i) => S.tour[i]).length;
   const ckTot = CHECK.reduce((a, c) => a + c.items.length, 0), ck = CHECK.reduce((a, c) => a + c.items.filter((x, i) => S.check[c.id + i]).length, 0);
@@ -1623,7 +2184,9 @@ function glossList(q) {
    Router (#/...), click / change / input handlers, start-up.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Router & Events ---------- */
+/* ---------- Router & events ----------
+   Clicks are handled in one place: elements carry data-act="<action>" and
+   data-k="<key>"; "vis-<name>" actions change a diagram (see VIS_ACT below). */
 const TABS = [["home", "#/", ICON.home], ["compass", "#/compass", ICON.compass], ["basics", "#/basics", ICON.book], ["tool", "#/tool", ICON.jelly], ["more", "#/more", ICON.more]];
 function render(keepScroll) {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
@@ -1679,13 +2242,8 @@ document.addEventListener("click", (e) => {
   } else if (a === "pick-iv") {
     S.sel.iv = k; S.step = 2; save();
   } else if (a.startsWith("vis-")) {
-    const n = a.slice(4);
-    if (n === "logik") VS.logik = k;
-    if (n === "spek") VS.spek = VS.spek === k ? null : k;
-    if (n === "karte") VS.karte = k;
-    if (n === "may") VS.may = +k;
-    if (n === "kreis") VS.kreis = +k;
-    rerenderVis({ logik: "logik", spek: "spektrum", karte: "karte", may: "mayring", kreis: "kreis" }[n]);
+    const f = VIS_ACT[a.slice(4)];            // js/04-diagrams.js, js/05-diagrams-analysis.js
+    if (f) rerenderVis(f(k, el));
   }
 });
 document.addEventListener("change", (e) => {

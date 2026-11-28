@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/040-interviews.js
-   Basics module 'Interviewformen & Offenheit'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Interviewformen & Offenheit“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "interviews", icon: "🎙️", color: "#f472b6", title: "Interviewformen & Offenheit", blurb: "Von narrativ bis strukturiert: welche Form für welche Frage – und was „leitfadengestützt“ eigentlich heißt.",

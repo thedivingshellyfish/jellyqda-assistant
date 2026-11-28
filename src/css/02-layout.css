@@ -2,7 +2,7 @@
    Page head, cards, tiles and lists.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Kopf */
+/* Page head */
 .top { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
 .top .logo { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 6px 14px rgba(139,124,246,.45)); }
 .top h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800; }
@@ -14,7 +14,7 @@
 .pagehead h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
 .pagehead .sub { color: var(--muted); font-size: 13px; }
 
-/* Karten */
+/* Cards */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
 .panel h3 { margin: 0 0 8px; font-size: 16px; }
 .panel > p:first-child { margin-top: 0; }
@@ -58,7 +58,7 @@
 .sectiontitle h3 { margin: 0; font-size: 15px; }
 .sectiontitle span { color: var(--muted); font-size: 12.5px; }
 
-/* Kacheln */
+/* Tiles */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .tile { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; cursor: pointer;
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
@@ -72,7 +72,7 @@
 .tile .done { position: absolute; top: 12px; right: 12px; color: var(--good); width: 20px; height: 20px; }
 .tile .done svg { width: 20px; height: 20px; }
 
-/* Listen */
+/* Lists */
 .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .li { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; width: 100%; background: none; color: var(--text); }
 .li:last-child { border-bottom: 0; }

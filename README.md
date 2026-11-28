@@ -9,17 +9,54 @@ Each page is a single, self-contained HTML file. It runs entirely in the browser
 
 ## Structure
 
+Small files, one topic each. `build.py` joins them into one self-contained page per language.
+
 ```
 src/
-  shell-head.html   HTML head + CSS (placeholders @LANG@, @TITLE@, @DESC@, @ICON@)
-  content.en.js     all English texts and content
-  content.de.js     all German texts and content
-  app.js            app logic (router, wizard, PDF roadmap, tour)
-img/                screenshots used in the tour (EN), img/de/ (DE)
-build.py            builds index.html (EN) and de/index.html (DE)
-index.html          generated – do not edit by hand
-de/index.html       generated – do not edit by hand
+  shell.html                 page skeleton (head, placeholders @CSS@, @JS@, @LANG@, @TITLE@, @DESC@, @ICON@)
+  css/                       styles, joined in file-name order
+    01-tokens.css              colours (dark / light), base elements
+    02-layout.css              page head, cards, tiles, lists
+    03-components.css          chips, compass, decision thread, text, code boxes, screenshots
+    04-visuals.css             diagrams of the basics, quizzes
+    05-diagrams-analysis.css   newer diagrams (process, words, query, graphics, kappa, criteria)
+    06-chrome.css              checklists, settings, tab bar, notices
+    07-print.css               print / PDF (A4)
+  js/                        app logic, shared by both languages
+    01-state.js                saved progress (localStorage only), theme
+    02-helpers.js              small HTML helpers
+    03-fit.js                  how well the compass choices fit together
+    04-diagrams.js             diagrams: logic, interview spectrum, map of methods, Mayring, Kuckartz …
+    05-diagrams-analysis.js    diagrams: research process, word frequencies + KWIC, query,
+                               graphics, intercoder calculator, quality criteria
+    06-compass.js              research compass and roadmap
+    07-views.js                home, basics, tour, "More"
+    09-router.js               router and click handling
+  content/en/  content/de/   all texts of one language – same file names in both
+    00-ui.js                   interface texts
+    01-interviews.js           interview types, openness
+    02-logic-methods.js        analysis logics, methods, research aims
+    04-tour.js                 jellyqda step by step (one entry per step, with id)
+    05-checklists.js  06-glossary.js  07-literature.js
+    08-diagram-texts.js        texts of the older diagrams
+    09-roadmap.js              roadmap steps and the methods-section text
+    10-example.js              the made-up example used by the newer diagrams
+    11-diagram-texts-analysis.js  texts of the newer diagrams
+    basics/                    one file per basics module (order = file name)
+img/                         screenshots used in the tour (EN), img/de/ (DE)
+build.py                     builds index.html (EN) and de/index.html (DE)
+index.html, de/index.html    generated – do not edit by hand
 ```
+
+Every file starts with a comment on what it contains; the German content files
+are commented in German, everything else in English.
+
+**Typical changes**
+
+- *Change a text:* the file in `src/content/en/` **and** the one with the same name in `src/content/de/`.
+- *New basics module:* a new file in `src/content/<lang>/basics/` (both languages), fields as described in `basics/00-list.js`.
+- *New tour step:* an entry in `src/content/<lang>/04-tour.js` with a new `id`; basics link to it with `tourLink("<id>")`.
+- *New diagram:* drawing code and click handling in `src/js/05-diagrams-analysis.js` (`VIS`, `VIS_ACT`), texts in `11-diagram-texts-analysis.js` of both languages, styles in `src/css/05-diagrams-analysis.css`.
 
 ## Develop
 

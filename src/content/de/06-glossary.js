@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/06-glossary.js
-   Glossary: [term, explanation]; sorted alphabetically on display. */
+   Glossar: [Begriff, Erklärung]; wird beim Anzeigen alphabetisch sortiert. */
 
 const GLOSS = [
   ["Abduktion", "Schluss von einem überraschenden Befund auf eine neue erklärende Hypothese, die dann am Material geprüft wird."],

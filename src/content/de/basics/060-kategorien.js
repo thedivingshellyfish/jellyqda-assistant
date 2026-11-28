@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/060-kategorien.js
-   Basics module 'Codes, Kategorien & Kodierleitfaden'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Codes, Kategorien & Kodierleitfaden“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "kategorien", icon: "🌳", color: "#fb923c", title: "Codes, Kategorien & Kodierleitfaden", blurb: "Wie ein gutes Kategoriensystem aussieht – und warum Ankerbeispiele Gold wert sind.",

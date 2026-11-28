@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/070-mayring.js
-   Basics module 'Zusammenfassen nach Mayring'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Zusammenfassen nach Mayring“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "mayring", icon: "🪜", color: "#c084fc", title: "Zusammenfassen nach Mayring", blurb: "Paraphrase → Generalisierung → Reduktion – zum Durchklicken an einem Beispiel.",

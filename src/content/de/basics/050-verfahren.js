@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/050-verfahren.js
-   Basics module 'Verfahren-Landkarte'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Verfahren-Landkarte“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "verfahren", icon: "🧭", color: "#fbbf24", title: "Verfahren-Landkarte", blurb: "Mayring, Kuckartz, Meuser & Nagel, Grounded Theory … wo steht was?",

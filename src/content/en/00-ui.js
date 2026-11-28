@@ -1,6 +1,7 @@
 /* jellyqda Assistant :: content/en/00-ui.js
    Interface texts: buttons, headings, compass questions, roadmap, home page, settings.
-   IMG is the folder of the screenshots (relative to the page). */
+   IMG is the folder of the screenshots (relative to the page).
+   use = headings of the panel "When is it worth it? / What does it give you? / What follows?". */
 
 const IMG = "img/";
 const UI = {
@@ -43,9 +44,9 @@ const UI = {
     heroText: "The compass guides you from your research question via the interview type to a fitting analysis method – and shows what that means in jellyqda.",
     kpi: ["Basics", "jellyqda steps", "Checklists"], start: " Start the compass", cont: " Continue the compass", seePlan: " View roadmap",
     startWith: "Where would you like to start?",
-    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, quality criteria – with diagrams and mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."]],
+    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, queries, graphics, intercoder, quality criteria – to try out, with mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."]],
     faq: "Popular questions",
-    faqs: [["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
+    faqs: [["#/basics/intercoder", "🤝", "Intercoder agreement – do I need it?", "with a kappa calculator to try out"], ["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
   },
   foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="#/more/set">Privacy</a>',
   basics: { title: "Basics", read: (a, b) => a + " of " + b + " read", quiz: "Quiz", quizT: "🎯 Quick check", right: "Correct! ", wrong: "Not quite. ", mark: " Mark as read", isRead: " Read", good: "Well done ✓", crumb: "Basics" },
@@ -62,5 +63,6 @@ const UI = {
     noStore: "Your browser currently doesn’t allow local storage (e.g. private window). The page still works, but forgets your progress when you close it."
   },
   notice: { t: "No cookies, no tracking.", d: "Your progress is only stored locally in your browser.", ok: "Got it", more: "Learn more" },
+  use: { when: "When is it worth it?", gain: "What does it give you?", next: "What follows?" }, toTour: "In jellyqda",
   check: { tot: "Checklists" }
 };

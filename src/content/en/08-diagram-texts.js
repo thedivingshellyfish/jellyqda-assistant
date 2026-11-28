@@ -1,6 +1,7 @@
 /* jellyqda Assistant :: content/en/08-diagram-texts.js
    Texts of the interactive diagrams in the basics (VISTX.<diagram>).
-   The drawing code is in js/04-diagrams.js and js/05-diagrams-analysis.js. */
+   The drawing code is in js/04-diagrams.js; the newer diagrams are in
+   11-diagram-texts-analysis.js and js/05-diagrams-analysis.js. */
 
 const VISTX = {
   quali: { head: ["", "qualitative", "quantitative"], rows: [["Aim", "understand, reconstruct", "measure, explain, test"], ["Data", "texts, images, observations", "numbers, standardised answers"], ["Sample", "small, purposively chosen", "large, ideally random"], ["Procedure", "open, circular", "standardised, linear"], ["Generalisation", "to theory / types", "to a population"]] },
@@ -10,10 +11,6 @@ const VISTX = {
     txt: { de: "<b>Deductive:</b> theory provides the categories, you apply them to the material with a coding guideline.", in: "<b>Inductive:</b> passages become codes, codes become categories, categories become concepts.", mix: "<b>Deductive-inductive:</b> main categories come from theory or the guide (blue), subcategories emerge from the material (violet).", ab: "<b>Abductive:</b> a surprising finding calls for a new explanation, which you check against the material – a cycle." } },
   spek: { axis: ["open", "semi-open", "structured"], cap: "Dot = typical degree of structure, dashed = usual range.", wissen: "Knowledge:", take: " Use in the compass" },
   karte: { aria: "Map of analysis methods", x: ["◀ deductive", "inductive ▶"], y: ["descriptive ▶", "◀ reconstructive"], cap: "Tap a dot to see the method." },
-  prozess: { P: [["Research question & prior knowledge", "sharpen the question, disclose prior knowledge", "Project memo"], ["Sampling & access", "who, how many, why?", ""], ["Guide & pilot", "SPSS principle, test interview", ""], ["Data collection", "interview + postscript", "Document memo"],
-      ["Transcription", "rules, pseudonymisation, timestamps", ""], ["Import & segments", "freeze text, variables", "Import"], ["Coding & categories", "deductive / inductive", "Code tree, coding guideline"], ["Interpreting", "memos, summaries", "Memos, Mayring, summary grid"],
-      ["Cross-case analysis", "comparisons, patterns, types", "Matrix, query, graphics"], ["Report & methods section", "evidence, documentation", "Report, audit trail, REFI-QDA"]],
-    loop: "↻ In grounded theory, data collection and analysis alternate (theoretical sampling)." },
   baum: { T: [["#E69F00", "Career path", 12, [["SME", 7], ["Corporation", 4]]], ["#009E73", "Team climate", 18, [["Support", 11], ["Conflicts", 5]]], ["#CC79A7", "Motivation", 9, [["intrinsic", 6], ["extrinsic", 3]]]],
     cap: "This is how the code tree looks in jellyqda: main code fully coloured, subcodes framed on the coloured thread. Σ counts codings including subcodes." },
   mayring: { D: [["“Well, I spent five years in this small firm, you just had to do everything, from bookkeeping to talking to clients.”", "Five years in a small firm, had to take on every task", "Broad range of tasks in an SME", 0],

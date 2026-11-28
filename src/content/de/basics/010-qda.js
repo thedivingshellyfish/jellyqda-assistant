@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/010-qda.js
-   Basics module 'Was ist qualitative Datenanalyse?'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Was ist qualitative Datenanalyse?“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "qda", icon: "🔎", color: "#38bdf8", title: "Was ist qualitative Datenanalyse?", blurb: "Verstehen statt messen: Prinzipien, Ziele und was sie von Statistik unterscheidet.",

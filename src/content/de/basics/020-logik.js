@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/020-logik.js
-   Basics module 'Induktiv, deduktiv, abduktiv'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Induktiv, deduktiv, abduktiv“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "logik", icon: "🔁", color: "#a78bfa", title: "Induktiv, deduktiv, abduktiv", blurb: "Woher kommen die Kategorien? Die wichtigste Weichenstellung – mit interaktivem Schaubild.",

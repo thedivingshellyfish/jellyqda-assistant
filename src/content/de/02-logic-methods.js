@@ -1,8 +1,8 @@
 /* jellyqda Assistant :: content/de/02-logic-methods.js
-   Analysis logics (LG), analysis methods (PR) and research aims (ZI).
-   PR: x 0 deductive ... 1 inductive, y 0 descriptive ... 1 reconstructive,
-   sup = jellyqda support (2 good, 1 partly, 0 only as a tool), jq = what
-   jellyqda offers for the method, lit = keys of LIT (07-literature.js). */
+   Auswertungslogiken (LG), Auswertungsverfahren (PR) und Forschungsziele (ZI).
+   PR: x 0 deduktiv … 1 induktiv, y 0 beschreibend … 1 rekonstruktiv,
+   sup = Unterstützung durch jellyqda (2 gut, 1 teilweise, 0 nur als Werkzeug),
+   jq = was jellyqda für das Verfahren bietet, lit = Schlüssel aus LIT (07-literature.js). */
 
 const LG = {
   de: { em: "⬇️", name: "Deduktiv", cls: "de", short: "Kategorien vorab aus Theorie, Forschungsstand oder Leitfaden – dann am Material anwenden.",

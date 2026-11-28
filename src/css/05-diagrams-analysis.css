@@ -1,0 +1,103 @@
+/* jellyqda Assistant :: css/05-diagrams-analysis.css
+   The newer interactive diagrams (js/05-diagrams-analysis.js) and the
+   "when / what it gives you / what follows" panel of the basics modules.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+/* When / gain / next */
+.use { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 12px 0; }
+.use-part { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.use-part h4 { margin: 0 0 6px; font-size: 13.5px; }
+.use-part ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+.use-part li { margin: 3px 0; }
+.box .btn.small { margin-top: 8px; }
+.vh { margin: 12px 0 6px; font-size: 13px; color: var(--text2); }
+
+/* Shared example: code chips and segments */
+.cchip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 750; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--text); background: color-mix(in srgb, var(--cc) 26%, transparent); border: 1.5px solid var(--cc); }
+.tsegs { display: grid; gap: 6px; margin-top: 8px; }
+.tseg, .tdoc { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); opacity: .45; transition: opacity .2s; }
+.tseg.on, .tdoc.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tdoc { flex-direction: column; gap: 6px; }
+.tsrc { flex: none; font-size: 11px; font-weight: 800; color: var(--muted); min-width: 34px; }
+.tchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+/* Research process */
+.phases { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; position: relative; }
+.phases button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: 1px solid transparent; background: none; color: var(--text); border-radius: 12px; padding: 6px 8px; cursor: pointer; }
+.phases button:hover { background: var(--card); }
+.phases li.on button { background: var(--card); border-color: var(--accent); }
+.phases .pn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 2px solid var(--accent); }
+.phases li.on .pn { background: var(--accent); color: #fff; }
+.phases b { display: block; font-size: 13.5px; }
+.phases small { display: block; color: var(--muted); font-size: 12px; }
+.phases.circ li.loop { border-left: 3px solid var(--ab); padding-left: 6px; margin-left: 6px; }
+.phases.circ li.loop .pn { border-color: var(--ab); }
+.loopcap { color: var(--ab) !important; }
+
+/* Word frequencies + KWIC */
+.tog { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; cursor: pointer; }
+.bars { display: grid; gap: 4px; }
+.bar { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 26px; gap: 8px; align-items: center; border: 1px solid transparent; background: none; color: var(--text); padding: 4px 6px; border-radius: 9px; cursor: pointer; font-size: 13px; text-align: left; }
+.bar:hover, .bar.on { background: var(--card); border-color: var(--line2); }
+.bar.on { border-color: var(--accent); }
+.bar .bt { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar .bt i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; }
+.bar .bn { font-weight: 800; color: var(--text2); text-align: right; }
+.kwic { font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; overflow-x: auto; }
+.kw { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; white-space: nowrap; }
+.kw .kl { text-align: right; overflow: hidden; color: var(--text2); }
+.kw .kr { overflow: hidden; color: var(--text2); }
+.kw b { color: var(--warn); }
+
+/* Query */
+.qcodes { display: flex; flex-wrap: wrap; gap: 8px; }
+.qc { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 12px; border-radius: 12px; cursor: pointer; color: var(--text);
+  background: var(--card); border: 2px dashed color-mix(in srgb, var(--cc) 70%, transparent); font-weight: 750; font-size: 13px; min-width: 92px; }
+.qc small { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
+.qc.s1 { border-style: solid; background: color-mix(in srgb, var(--cc) 28%, var(--card)); }
+.qc.s1 small { color: var(--good); }
+.qc.s2 { border-style: solid; background: color-mix(in srgb, var(--cc) 14%, var(--card)); }
+.qc.s2 small { color: var(--accent2); }
+.qc.s3 { border-style: solid; border-color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+.qc.s3 small { color: var(--bad); text-decoration: none; }
+.qopts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.qsay { font-size: 13.5px; padding: 8px 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.qres { font-size: 13px; margin-top: 8px; color: var(--accent); }
+
+/* Graphics */
+table.heat { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+table.heat th { font-weight: 600; text-align: center; padding: 0 2px; }
+table.heat th .cchip { font-size: 10.5px; }
+.hc { width: 46px; height: 40px; border-radius: 9px; border: 1.5px solid var(--line); cursor: pointer; font-weight: 800; font-size: 13px;
+  color: var(--text); background: color-mix(in srgb, var(--accent2) calc(var(--h) * 70%), var(--card)); }
+.hc.dia { background: var(--card2); color: var(--muted); border-style: dashed; }
+.hc.on { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+.ports { display: grid; gap: 10px; margin-top: 10px; }
+.port b { display: block; font-size: 13px; margin-bottom: 4px; }
+.strip { display: flex; gap: 3px; height: 30px; }
+.blk { flex: 1; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.blk i { flex: 1; }
+.blk i.none { background: var(--card); }
+
+/* Intercoder calculator */
+.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(20px, 1fr)); gap: 4px; align-items: center; margin-top: 10px; }
+.ich { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: center; }
+.icr { font-size: 12px; font-weight: 750; padding-right: 4px; white-space: nowrap; }
+.icc { height: 30px; border-radius: 7px; border: 1.5px solid var(--line2); background: var(--card); color: #04261a; font-weight: 900; cursor: pointer; padding: 0; }
+.icc.on { background: var(--good); border-color: var(--good); }
+.icc.diff { outline: 2px solid var(--bad); outline-offset: 1px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.met { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 4px; }
+.met span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.met b { font-size: 20px; }
+.mbar { display: block; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.mbar i { display: block; height: 100%; border-radius: 999px; }
+
+/* Quality criteria */
+.crit { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.crit button { display: flex; gap: 8px; align-items: center; text-align: left; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+.crit button.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.crit button span { font-size: 18px; }
+
+@media print { .use { grid-template-columns: 1fr; } .qc, .hc, .icc, .bar, .crit button, .phases button { cursor: default; } }

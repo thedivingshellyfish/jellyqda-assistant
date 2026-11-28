@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/080-kuckartz.js
-   Basics module 'Kuckartz: 7 Phasen'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Kuckartz: 7 Phasen“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "kuckartz", icon: "⭕", color: "#22d3ee", title: "Kuckartz: 7 Phasen", blurb: "Die inhaltlich strukturierende QIA – rund um die Forschungsfrage.",

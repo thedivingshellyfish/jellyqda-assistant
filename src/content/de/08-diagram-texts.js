@@ -1,6 +1,7 @@
 /* jellyqda Assistant :: content/de/08-diagram-texts.js
-   Texts of the interactive diagrams in the basics (VISTX.<diagram>).
-   The drawing code is in js/04-diagrams.js and js/05-diagrams-analysis.js. */
+   Texte der interaktiven Schaubilder in den Grundlagen (VISTX.<Schaubild>).
+   Gezeichnet werden sie in js/04-diagrams.js; die neueren Schaubilder stehen in
+   11-diagram-texts-analysis.js und js/05-diagrams-analysis.js. */
 
 const VISTX = {
   quali: { head: ["", "qualitativ", "quantitativ"], rows: [["Ziel", "verstehen, rekonstruieren", "messen, erklären, prüfen"], ["Daten", "Texte, Bilder, Beobachtungen", "Zahlen, standardisierte Antworten"], ["Stichprobe", "klein, gezielt ausgewählt", "groß, möglichst zufällig"], ["Vorgehen", "offen, zirkulär", "standardisiert, linear"], ["Verallgemeinerung", "auf Theorie / Typen", "auf eine Population"]] },
@@ -10,10 +11,6 @@ const VISTX = {
     txt: { de: "<b>Deduktiv:</b> Die Theorie gibt Kategorien vor, du wendest sie mit einem Kodierleitfaden auf das Material an.", in: "<b>Induktiv:</b> Aus Textstellen werden Codes, aus Codes Kategorien, aus Kategorien Konzepte.", mix: "<b>Deduktiv-induktiv:</b> Hauptkategorien kommen aus Theorie oder Leitfaden (blau), Subkategorien entstehen am Material (violett).", ab: "<b>Abduktiv:</b> Ein überraschender Befund verlangt eine neue Erklärung, die du am Material prüfst – ein Kreislauf." } },
   spek: { axis: ["offen", "halboffen", "strukturiert"], cap: "Punkt = typischer Strukturierungsgrad, gestrichelt = üblicher Spielraum.", wissen: "Wissen:", take: " Im Kompass übernehmen" },
   karte: { aria: "Landkarte der Auswertungsverfahren", x: ["◀ deduktiv", "induktiv ▶"], y: ["beschreibend ▶", "◀ rekonstruktiv"], cap: "Tippe auf einen Punkt, um das Verfahren zu sehen." },
-  prozess: { P: [["Fragestellung & Vorwissen", "Frage präzisieren, Vorwissen offenlegen", "Projekt-Memo"], ["Sampling & Feldzugang", "Wer, wie viele, warum?", ""], ["Leitfaden & Pretest", "SPSS-Prinzip, Probeinterview", ""], ["Erhebung", "Interview + Postskript", "Dokument-Memo"],
-      ["Transkription", "Regeln, Pseudonymisierung, Zeitmarken", ""], ["Import & Segmente", "Text einfrieren, Variablen", "Import"], ["Kodieren & Kategorien", "deduktiv / induktiv", "Codebaum, Kodierleitfaden"], ["Interpretieren", "Memos, Zusammenfassungen", "Memos, Mayring, Summary Grid"],
-      ["Fallübergreifend analysieren", "Vergleiche, Muster, Typen", "Matrix, Abfrage, Grafiken"], ["Bericht & Methodenteil", "belegen, dokumentieren", "Bericht, Protokoll, REFI-QDA"]],
-    loop: "↻ Bei Grounded Theory wechseln sich Erhebung und Auswertung ab (theoretisches Sampling)." },
   baum: { T: [["#E69F00", "Berufsweg", 12, [["KMU", 7], ["Konzern", 4]]], ["#009E73", "Teamklima", 18, [["Unterstützung", 11], ["Konflikte", 5]]], ["#CC79A7", "Motivation", 9, [["intrinsisch", 6], ["extrinsisch", 3]]]],
     cap: "So sieht der Codebaum in jellyqda aus: Hauptcode voll gefärbt, Subcodes mit Rahmen am farbigen Faden. Σ zählt die Codings inklusive Subcodes." },
   mayring: { D: [["„Also ich war fünf Jahre in so ’nem kleinen Betrieb, da musste man halt alles machen, von Buchhaltung bis Kundengespräch.“", "Fünf Jahre im Kleinbetrieb, musste alle Aufgaben übernehmen", "Breites Aufgabenspektrum im KMU", 0],

@@ -2,7 +2,7 @@
    The research compass (five steps) and the roadmap page.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Kompass ---------- */
+/* ---------- Compass ---------- */
 function vKompass() {
   const sel = S.sel, k = Math.min(S.step, 5), id = STEPS[k], K = UI.komp;
   let h = head(K.title, K.sub);

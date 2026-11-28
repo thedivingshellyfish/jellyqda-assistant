@@ -20,7 +20,7 @@
 .fit.b { color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, transparent); }
 .fit.r { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 
-/* Kompass */
+/* Compass */
 .stepper { display: flex; gap: 4px; margin: 0 0 14px; }
 .stepper button { flex: 1; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--muted); font-size: 10.5px; font-weight: 700; min-width: 0; }
 .stepper button i { display: block; height: 6px; border-radius: 999px; background: var(--line); margin-bottom: 5px; transition: background .3s; }
@@ -50,7 +50,7 @@
   background: linear-gradient(180deg, transparent, var(--bg) 35%); }
 .wnav .btn { flex: 1; }
 
-/* Faden (wie der Codebaum in jellyqda) */
+/* Decision thread (looks like the code tree in jellyqda) */
 .faden { list-style: none; margin: 0; padding: 0; }
 .faden li { position: relative; padding: 0 0 14px 30px; }
 .faden li:last-child { padding-bottom: 0; }
@@ -65,7 +65,7 @@
 .gauge .meter { flex: 1; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--bad), var(--warn), var(--good)); position: relative; }
 .gauge .meter i { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 3px solid var(--text); transform: translate(-50%, -50%); box-shadow: var(--shadow); transition: left .5s; }
 
-/* Inhalte */
+/* Text content */
 .md { font-size: 15px; }
 .md p { margin: 0 0 10px; }
 .md p:last-child { margin-bottom: 0; }

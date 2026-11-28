@@ -2,7 +2,7 @@
    Interactive diagrams (basics) and the mini quizzes.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Visualisierungen */
+/* Diagrams */
 .vis { background: var(--card2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 12px 0; }
 .vis svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; height: auto; }
 .vis .cap { font-size: 12.5px; color: var(--text2); margin-top: 8px; }

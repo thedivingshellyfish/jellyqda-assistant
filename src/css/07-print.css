@@ -1,8 +1,8 @@
-/* jellyqda Assistant :: css/06-print.css
+/* jellyqda Assistant :: css/07-print.css
    Print / PDF: A4, always light colours, content only.
    Joined in file-name order by build.py into the <style> of each page. */
 
-/* Druck / PDF: A4, immer helle Farben, nur der Inhalt */
+/* Print / PDF */
 @page { size: A4; margin: 15mm 14mm 16mm; }
 @media print {
   :root, :root[data-theme] {

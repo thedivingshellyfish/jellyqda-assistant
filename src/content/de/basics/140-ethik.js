@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/basics/110-ethik.js
-   Basics module 'Transkription, Datenschutz & Ethik'. Fields: see basics/00-list.js. */
+   Grundlagen-Modul „Transkription, Datenschutz & Ethik“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
   { id: "ethik", icon: "🔒", color: "#f87171", title: "Transkription, Datenschutz & Ethik", blurb: "Einwilligung, Pseudonymisierung und ein Transkriptformat, das jellyqda versteht.",

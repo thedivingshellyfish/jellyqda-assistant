@@ -2,7 +2,10 @@
    Interactive diagrams of the basics. Texts: content/<lang>/08-diagram-texts.js.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Visualisierungen ---------- */
+/* ---------- Diagrams ----------
+   VS keeps what is selected in each diagram (not saved). vis(name) inserts a
+   diagram, rerenderVis(name) redraws it after a click (js/09-router.js).
+   Every diagram reads its texts from VISTX.<name> (content/<lang>/08-diagram-texts.js). */
 const VS = { logik: "mix", spek: null, karte: null, may: 0, kreis: 0, gq: "" };
 function vis(name) { return '<div class="vis" id="vis-' + name + '">' + VIS[name]() + "</div>"; }
 function rerenderVis(name) { const el = document.getElementById("vis-" + name); if (el) el.innerHTML = VIS[name](); }
@@ -61,11 +64,6 @@ const VIS = {
     const k = VS.karte || sel;
     return s + (k ? prCard(k, true) : '<div class="cap">' + X.cap + "</div>");
   },
-  prozess: () => {
-    const X = VISTX.prozess;
-    return '<ul class="steps">' + X.P.map((p, i) => "<li><b>" + p[0] + "</b><small>" + p[1] + "</small>" + (p[2] ? '<span class="tag n" style="margin-top:4px">🪼 ' + p[2] + "</span>" : "") +
-      (i === 3 ? '<div class="small" style="color:var(--ab);margin-top:6px">' + X.loop + "</div>" : "") + "</li>").join("") + "</ul>";
-  },
   baum: () => {
     const X = VISTX.baum;
     return '<ul class="tree">' + X.T.map((c) => '<li style="--fc:' + c[0] + '"><span class="cf">' + c[1] + '</span><span class="n">Σ ' + c[2] + "</span><ul>" + c[3].map((s) => "<li><span>" + s[0] + '</span><span class="n">' + s[1] + "</span></li>").join("") + "</ul></li>").join("") + "</ul>" +
@@ -97,6 +95,15 @@ const VIS = {
     return s + '</svg><div class="panel detail" style="margin:6px 0 0"><h3>' + X.phase + (sel + 1) + ": " + p[0] + '</h3><p style="margin:0 0 8px">' + p[1] + '</p><span class="tag n">🪼 ' + p[2] + "</span></div>";
   },
   transkript: () => VISTX.transkript
+};
+
+// data-act="vis-<key>" -> change VS, return the name of the diagram to redraw
+const VIS_ACT = {
+  logik: (k) => { VS.logik = k; return "logik"; },
+  spek: (k) => { VS.spek = VS.spek === k ? null : k; return "spektrum"; },
+  karte: (k) => { VS.karte = k; return "karte"; },
+  may: (k) => { VS.may = +k; return "mayring"; },
+  kreis: (k) => { VS.kreis = +k; return "kreis"; }
 };
 
 function prCard(k, inVis) {

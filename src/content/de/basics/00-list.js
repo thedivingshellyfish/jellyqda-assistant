@@ -1,10 +1,12 @@
 /* jellyqda Assistant :: content/de/basics/00-list.js
-   The basics: one file per module, shown in file-name order.
-   Each file adds one module with MOD.push({...}):
-     id     stable name, used in the address (#/basics/<id>) and to remember 'read'
-     icon, color, title, blurb   tile on the basics page
-     body   () => HTML; vis('<name>') inserts an interactive diagram,
-            box(kind, emoji, title, text) a hint box (tip | warn | jq)
-     quiz   [{ q, o: [options], a: index of the right one, ex: explanation }] */
+   Die Grundlagen: eine Datei je Modul, angezeigt in der Reihenfolge der Dateinamen.
+   Jede Datei fügt mit MOD.push({...}) ein Modul hinzu:
+     id     fester Name, steht in der Adresse (#/basics/<id>) und merkt sich „gelesen“
+     icon, color, title, blurb   Kachel auf der Grundlagen-Seite
+     body   () => HTML; vis('<name>') fügt ein interaktives Schaubild ein,
+            box(Art, Emoji, Titel, Text) einen Hinweiskasten (tip | warn | jq),
+            usePanel({ when, gain, next }) den Kasten „Wann? / Was bringt's? / Was folgt?“,
+            tourLink('<id>') einen Knopf zum passenden Schritt der jellyqda-Tour
+     quiz   [{ q Frage, o: [Antworten], a: Index der richtigen, ex: Erklärung }] */
 
 const MOD = [];

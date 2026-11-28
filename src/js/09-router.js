@@ -2,7 +2,9 @@
    Router (#/...), click / change / input handlers, start-up.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Router & Events ---------- */
+/* ---------- Router & events ----------
+   Clicks are handled in one place: elements carry data-act="<action>" and
+   data-k="<key>"; "vis-<name>" actions change a diagram (see VIS_ACT below). */
 const TABS = [["home", "#/", ICON.home], ["compass", "#/compass", ICON.compass], ["basics", "#/basics", ICON.book], ["tool", "#/tool", ICON.jelly], ["more", "#/more", ICON.more]];
 function render(keepScroll) {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
@@ -58,13 +60,8 @@ document.addEventListener("click", (e) => {
   } else if (a === "pick-iv") {
     S.sel.iv = k; S.step = 2; save();
   } else if (a.startsWith("vis-")) {
-    const n = a.slice(4);
-    if (n === "logik") VS.logik = k;
-    if (n === "spek") VS.spek = VS.spek === k ? null : k;
-    if (n === "karte") VS.karte = k;
-    if (n === "may") VS.may = +k;
-    if (n === "kreis") VS.kreis = +k;
-    rerenderVis({ logik: "logik", spek: "spektrum", karte: "karte", may: "mayring", kreis: "kreis" }[n]);
+    const f = VIS_ACT[a.slice(4)];            // js/04-diagrams.js, js/05-diagrams-analysis.js
+    if (f) rerenderVis(f(k, el));
   }
 });
 document.addEventListener("change", (e) => {

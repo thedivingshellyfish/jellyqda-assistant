@@ -1,5 +1,5 @@
 /* jellyqda Assistant :: content/de/07-literature.js
-   Literature: key -> reference (HTML). IVLIT: literature per interview type. */
+   Literatur: Schlüssel → Angabe (HTML). IVLIT: Literatur je Interviewform. */
 
 const LIT = {
   mayring: "Mayring, P. (2022). <i>Qualitative Inhaltsanalyse. Grundlagen und Techniken</i> (13. Aufl.). Beltz.",

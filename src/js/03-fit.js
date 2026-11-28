@@ -2,7 +2,7 @@
    How well aim, interview type, openness, logic and method fit together.
    Shared by both languages; build.py wraps all files in one function scope. */
 
-/* ---------- Passung ---------- */
+/* ---------- Fit: 2 good, 1 justify, 0 reconsider ---------- */
 function fitSt(sel, s) { return sel.iv ? IV[sel.iv].st[s] : null; }
 function fitLg(sel, l) {
   const f = [];
