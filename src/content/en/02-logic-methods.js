@@ -1,0 +1,100 @@
+/* jellyqda Assistant :: content/en/02-logic-methods.js
+   Analysis logics (LG), analysis methods (PR) and research aims (ZI).
+   PR: x 0 deductive ... 1 inductive, y 0 descriptive ... 1 reconstructive,
+   sup = jellyqda support (2 good, 1 partly, 0 only as a tool), jq = what
+   jellyqda offers for the method, lit = keys of LIT (07-literature.js). */
+
+const LG = {
+  de: { em: "⬇️", name: "Deductive", cls: "de", short: "Categories come in advance from theory, literature or the guide – then you apply them to the material.",
+    wann: "When there is a sound theory and you want to apply, test or refine it.",
+    risiko: "You only find what you look for. New things slip through – plan an “other” category and memos for surprises.",
+    tools: "Coding guideline, code system set up in advance, code all search hits, code matrix" },
+  in: { em: "⬆️", name: "Inductive", cls: "in", short: "Categories emerge step by step from the material.",
+    wann: "When a field is under-researched or the interviewees’ perspective is the focus.",
+    risiko: "It never works entirely without prior knowledge. Make yours explicit and don’t drown in hundreds of tiny codes – condense regularly.",
+    tools: "In-vivo codes, memos, merging codes, Mayring table, word frequencies, keyword in context" },
+  mix: { em: "🔁", name: "Deductive-inductive", cls: "mix", short: "Main categories in advance (e.g. from the guide), subcategories from the material.",
+    wann: "The most common route for semi-structured interviews and in theses.",
+    risiko: "Separate clearly in your methods section: which categories existed beforehand, which emerged from the material? The jellyqda audit trail helps.",
+    tools: "Codes + subcodes, coding guideline, in vivo, summary grid, case comparison" },
+  ab: { em: "🌀", name: "Abductive / reconstructive", cls: "ab", short: "Sequential interpretation: from a surprising finding to an explanatory hypothesis – and back to the material.",
+    wann: "For narrative interviews and group discussions, when implicit structures of meaning are to be reconstructed.",
+    risiko: "Coding is only an aid here. Interpretation needs time, sequential analysis and ideally an interpretation group.",
+    tools: "Codes as bookmarks for sequences, passage memos, report with margin column for the interpretation group" }
+};
+
+/* ---------- Analysis methods ---------- */
+// x: 0 deductive … 1 inductive; y: 0 descriptive/content-analytic … 1 reconstructive; sup: jellyqda support 2/1/0
+const PR = {
+  mayring_z: { name: "Summarising content analysis", by: "Mayring", short: "Mayring sum.", x: .84, y: .06, la: "l", sup: 2, lg: { de: 0, in: 2, mix: 2, ab: 0 },
+    what: "The material is reduced step by step until a manageable, inductively built category system remains.",
+    steps: ["Define units of analysis (coding, context and recording unit)", "Paraphrase: content briefly in your own words", "Generalise to the chosen level of abstraction", "First reduction: delete what means the same", "Second reduction: bundle into categories", "Check the category system against the original material"],
+    jq: "Mayring table (Analysis → Summary) with paraphrase and generalisation per coding; reduction = building and merging codes.",
+    lit: ["mayring"] },
+  mayring_s: { name: "Structuring content analysis", by: "Mayring", short: "Mayring struct.", x: .12, y: .32, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 1, ab: 0 },
+    what: "Theory-driven categories are applied to the material with a coding guideline (content, type or scaling structuring).",
+    steps: ["Define the structuring dimensions based on theory", "Determine the category system and its values", "Coding guideline: definition, anchor example, coding rule", "Trial run: mark the relevant passages", "Revise categories and guideline", "Main run and preparing the results"],
+    jq: "Coding guideline right at the code (book icon), anchor examples with one click from the text, intercoder agreement on the trial run (Analysis → Intercoder), code matrix for preparing results.",
+    lit: ["mayring", "krippendorff"] },
+  kuckartz_s: { name: "Content-structuring QCA", by: "Kuckartz & Rädiker", short: "Kuckartz CS", x: .4, y: .2, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
+    what: "Main categories deductive, subcategories inductive, several coding cycles, then case-based and category-based analysis.",
+    steps: ["Initial work with the text: read, highlight, memos, case summaries", "Develop main categories (usually from guide/theory)", "First coding cycle with the main categories", "Build subcategories inductively from the material", "Second coding cycle with the refined system", "Simple and complex analyses (tables, case comparisons)", "Write up results and document the procedure"],
+    jq: "Memos, codes + subcodes, summary grid for thematic case summaries, code matrix and case comparison; for the complex analyses the query (codes with AND / OR / NOT) and the graphics (co-occurrence, code network, document portraits).",
+    lit: ["kuckartz"] },
+  kuckartz_t: { name: "Type-building QCA", by: "Kuckartz & Rädiker", short: "Kuckartz types", x: .38, y: .62, la: "l", sup: 1, lg: { de: 1, in: 1, mix: 2, ab: 1 },
+    what: "Cases are grouped along an attribute space so that types emerge that are similar within and different between each other.",
+    steps: ["Define the attribute space (relevant categories/variables)", "Code and summarise cases", "Group cases, build types", "Describe types, choose prototypical cases", "Check relations between types and variables"],
+    jq: "Coding, document variables, case comparison and document portraits (cases side by side); the query finds cases with a combination of attributes and saves them as a code. The actual type building you do in a spreadsheet (export to Excel).",
+    lit: ["kuckartz"] },
+  kuckartz_e: { name: "Evaluative QCA", by: "Kuckartz & Rädiker", short: "Kuckartz eval.", x: .22, y: .46, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
+    what: "Passages are assessed and coded with values (e.g. high/medium/low).",
+    steps: ["Define evaluative categories and their values", "Code passages to the category", "Assign values per case, rules for borderline cases", "Compare cases and groups"],
+    jq: "Values as subcodes (e.g. “Strain › high”), coding rule in the coding guideline, intercoder agreement for the assessments, case comparison by variables.",
+    lit: ["kuckartz"] },
+  glaeser: { name: "Qualitative content analysis by extraction", by: "Gläser & Laudel", short: "Gläser/Laudel", x: .08, y: .08, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
+    what: "Information is taken from the text and assigned to theoretically derived categories – the category system stays open.",
+    steps: ["Derive categories from theory and research question", "Read the text, extract relevant information", "Assign information to categories (allow new values)", "Process and analyse the extracted information"],
+    jq: "Set up codes in advance, use the paraphrase field as “extraction”, export codings as a table.",
+    lit: ["glaeser"] },
+  meuser: { name: "Analysis after Meuser & Nagel", by: "Meuser & Nagel", short: "Meuser/Nagel", x: .76, y: .54, la: "l", sup: 2, lg: { de: 0, in: 2, mix: 1, ab: 1 },
+    what: "Developed for expert interviews: paraphrase and code close to the text, compare thematically, then conceptualise sociologically.",
+    steps: ["Transcription (thematically relevant passages)", "Paraphrase the passages", "Code with headings close to the text (the interviewees’ terms)", "Thematic comparison across all interviews", "Sociological conceptualisation", "Theoretical generalisation"],
+    jq: "Paraphrase field, in-vivo codes for headings close to the text, merging codes during the thematic comparison, code matrix.",
+    lit: ["meuser", "bogner"] },
+  gt: { name: "Grounded theory", by: "Glaser & Strauss; Strauss & Corbin; Charmaz", short: "Grounded theory", x: .9, y: .64, la: "l", sup: 1, lg: { de: 0, in: 2, mix: 0, ab: 2 },
+    what: "Theory emerges from the data through constant comparison; data collection and analysis alternate (theoretical sampling).",
+    steps: ["Open coding: break concepts open", "Axial coding: relations around key categories", "Selective coding: core category", "Memos from the very start", "Constant comparison", "Theoretical sampling until saturation"],
+    jq: "Coding, in vivo, code and project memos, moving and merging codes; code network and query to explore relations between categories (axial coding). Theoretical sampling you plan outside – you can import new interviews at any time.",
+    lit: ["strauss"] },
+  thema: { name: "Reflexive thematic analysis", by: "Braun & Clarke", short: "Thematic an.", x: .64, y: .27, la: "r", sup: 2, lg: { de: 1, in: 2, mix: 2, ab: 1 },
+    what: "Themes are actively developed by the researcher – inductively or theory-driven, in six phases.",
+    steps: ["Familiarise yourself with the data", "Generate codes", "Construct initial themes", "Review and develop themes", "Define and name themes", "Write up"],
+    jq: "Codes, code memos as theme definitions, merging codes, code network as a first thematic map, report.",
+    lit: ["braun"] },
+  flick: { name: "Thematic coding", by: "Flick", short: "Flick", x: .56, y: .4, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
+    what: "For comparative studies: first single-case analysis with a short description, then a shared thematic structure for comparing cases.",
+    steps: ["Short description of each case", "Case-based coding", "Thematic structure from the first cases", "Analyse further cases with it and adapt the structure", "Case comparison"],
+    jq: "Document memo as case description, summary grid, document portraits for comparing cases, case comparison by variables.",
+    lit: ["flick"] },
+  narration: { name: "Narrative analysis", by: "Schütze", short: "Narrative an.", x: .82, y: .84, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Reconstructs process structures of the life course from the formal and content structure of the narrative.",
+    steps: ["Formal text analysis: separate narrative from other passages", "Structural description of content", "Analytical abstraction", "Knowledge analysis (the narrator’s own theories)", "Contrastive comparison", "Theoretical model"],
+    jq: "Only as support: mark sequences as codes, interpretations as passage memos, report with margin column for interpretation groups.",
+    lit: ["schuetze"] },
+  doku: { name: "Documentary method", by: "Bohnsack", short: "Documentary m.", x: .6, y: .94, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Distinguishes what is said (immanent meaning) from how it is said (documentary meaning) to reconstruct frames of orientation.",
+    steps: ["Thematic course", "Formulating interpretation", "Reflecting interpretation (organisation of discourse)", "Case description", "Comparative analysis and type building"],
+    jq: "Only as support: mark passages, interpretations in memos, segments by speaker turn for the organisation of discourse.",
+    lit: ["bohnsack"] }
+};
+
+/* ---------- Research aims (step 1) ---------- */
+const ZI = {
+  pruefen: { em: "🔬", name: "Apply or test a theory", short: "There is a model or concept you want to test or refine against your material.", iv: ["leitfaden", "exp_sys", "fokussiert", "pzi"], lg: "de" },
+  verstehen: { em: "💬", name: "Understand experiences and views", short: "How do people experience a problem, how do they justify what they do?", iv: ["pzi", "leitfaden", "episodisch"], lg: "mix" },
+  experten: { em: "🧠", name: "Use the knowledge of experts", short: "You talk to people because of their position or experience in a field.", iv: ["exp_theo", "exp_sys", "exp_expl"], lg: "mix" },
+  theorie: { em: "🌱", name: "Develop new theory / concepts", short: "You want to explain how something works – and have no ready-made model yet.", iv: ["exp_theo", "narrativ", "pzi"], lg: "in" },
+  erkunden: { em: "🧭", name: "Explore a new field", short: "You know little so far and want to get your bearings (e.g. a pilot study).", iv: ["exp_expl", "leitfaden"], lg: "in" },
+  biografie: { em: "📖", name: "Reconstruct biographies or processes", short: "How did something develop in people’s lives?", iv: ["narrativ", "episodisch"], lg: "ab" },
+  gruppe: { em: "👥", name: "Collective orientations / range of opinions", short: "What does a group share? Which opinions exist?", iv: ["gruppe"], lg: "mix" }
+};

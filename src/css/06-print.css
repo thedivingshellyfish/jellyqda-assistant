@@ -1,0 +1,39 @@
+/* jellyqda Assistant :: css/06-print.css
+   Print / PDF: A4, always light colours, content only.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+/* Druck / PDF: A4, immer helle Farben, nur der Inhalt */
+@page { size: A4; margin: 15mm 14mm 16mm; }
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff; --bg2: #fff; --card: #fff; --card2: #f6f7fb; --line: #d9deea; --line2: #c5cbdc;
+    --text: #111827; --text2: #374151; --muted: #6b7280; --accent: #5b4bd6; --accent2: #0369a1;
+    --good: #047857; --warn: #a16207; --bad: #b91c1c; --de: #0369a1; --in: #6d28d9; --mix: #a21caf; --ab: #a16207;
+    --code-bg: #f6f7fb; --code-text: #111827; --tk-fn: #1d4ed8; --tk-str: #166534; --tk-com: #6b7280; --shadow: none; --gloss: none;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+  html, body { background: #fff !important; color: var(--text); font-size: 10.5pt; line-height: 1.45; }
+  body { padding: 0 !important; }
+  #app { max-width: none; padding: 0; }
+  .tabbar, .wnav, .noprint, .toast, .iconbtn, .stepper, .notice, .pagehead, .foot { display: none !important; }
+  .printhead { display: flex !important; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 12px; }
+  .printhead .logo { width: 30px; height: 30px; }
+  .printhead b { font-size: 15pt; display: block; }
+  .printhead span { font-size: 9pt; color: var(--muted); }
+  .printfoot { display: block !important; margin-top: 10px; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+  .hero { background: #fff !important; border: 1.5px solid var(--line2); padding: 12px 14px; margin-bottom: 10px; }
+  .hero::before, .hero::after, .tile::after, .choice::after { display: none !important; }
+  .ring { width: 64px; height: 64px; }
+  .panel { padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; }
+  .panel h3 { font-size: 12pt; }
+  .panel { break-inside: auto; }
+  .panel h3 { break-after: avoid; }
+  .hero, .steps li, .faden li, .box { break-inside: avoid; }
+  .steps li { padding-bottom: 8px; }
+  .codebox { break-inside: avoid; border-radius: 8px; }
+  .codebar button { display: none; }
+  .codebox pre { white-space: pre-wrap; word-break: break-word; overflow: visible; font-size: 8.5pt; padding: 6px 10px; }
+  .codebox pre.prose { font-size: 10pt; }
+  a { color: inherit; text-decoration: none; }
+}

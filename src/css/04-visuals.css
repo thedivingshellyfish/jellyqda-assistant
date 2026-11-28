@@ -1,0 +1,51 @@
+/* jellyqda Assistant :: css/04-visuals.css
+   Interactive diagrams (basics) and the mini quizzes.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+/* Visualisierungen */
+.vis { background: var(--card2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin: 12px 0; }
+.vis svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; height: auto; }
+.vis .cap { font-size: 12.5px; color: var(--text2); margin-top: 8px; }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 3px; flex-wrap: wrap; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--muted); }
+.seg button.on { background: var(--accent); color: #fff; }
+.svgt { fill: var(--text); font: 700 12px system-ui, sans-serif; }
+.svgs { fill: var(--muted); font: 600 10px system-ui, sans-serif; }
+.svgbox { fill: var(--card); stroke: var(--line2); stroke-width: 1.5; }
+.sprow { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 10px; align-items: center; padding: 7px 4px; border: 0; background: none; width: 100%; text-align: left; cursor: pointer; color: var(--text); border-radius: 10px; }
+.sprow:hover, .sprow.on { background: var(--card); }
+.sprow b { font-size: 13px; font-weight: 650; line-height: 1.25; }
+.sprow .track { height: 10px; border-radius: 999px; position: relative; background: linear-gradient(90deg, color-mix(in srgb, var(--in) 55%, transparent), color-mix(in srgb, var(--de) 55%, transparent)); }
+.sprow .track i { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 3px solid var(--text); transform: translate(-50%, -50%); }
+.sprow .track s { position: absolute; top: 50%; height: 16px; transform: translateY(-50%); border-radius: 999px; border: 2px dashed color-mix(in srgb, var(--text) 45%, transparent); }
+.spaxis { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 10px; font-size: 11px; color: var(--muted); font-weight: 700; padding: 0 4px 4px; }
+.spaxis div { display: flex; justify-content: space-between; }
+.tree { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.tree > li { margin-bottom: 8px; }
+.tree .cf { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 9px; background: var(--fc); color: #10131f; font-weight: 700; }
+.tree ul { list-style: none; margin: 4px 0 0 14px; padding: 0 0 0 14px; border-left: 3px solid var(--fc); }
+.tree ul li { position: relative; margin: 5px 0; }
+.tree ul li::before { content: ""; position: absolute; left: -14px; top: 50%; width: 11px; height: 3px; background: var(--fc); }
+.tree ul li span { display: inline-block; padding: 3px 9px; border-radius: 8px; border: 2px solid var(--fc); font-weight: 600; }
+.tree .n { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 700; }
+.mtable td.new { animation: pop .4s ease; }
+@keyframes pop { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } to { background: transparent; } }
+.mcat { display: inline-block; padding: 3px 9px; border-radius: 8px; font-weight: 700; font-size: 12px; color: #10131f; }
+.transcript { font: 13px/1.7 ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; overflow-x: auto; }
+.transcript div { white-space: pre-wrap; }
+.transcript .ts { color: var(--accent2); font-weight: 700; }
+.transcript .sp { color: var(--accent); font-weight: 800; }
+.transcript .ps { background: color-mix(in srgb, var(--warn) 25%, transparent); border-radius: 4px; padding: 0 2px; }
+.transcript .pa { color: var(--muted); }
+
+/* Quiz */
+.opts { display: grid; gap: 8px; margin-top: 10px; }
+.opt { text-align: left; border: 1.5px solid var(--line2); background: var(--card2); border-radius: 13px; padding: 11px 13px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--text); }
+.opt .k { width: 24px; height: 24px; border-radius: 8px; background: var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card2)); }
+.opt.right .k { background: var(--good); color: #04261a; }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--card2)); }
+.opt.wrong .k { background: var(--bad); color: #fff; }
+.opt:disabled { cursor: default; }
+.verdict { margin-top: 10px; font-size: 14px; }
+.verdict b.ok { color: var(--good); } .verdict b.no { color: var(--bad); }

@@ -1,0 +1,100 @@
+/* jellyqda Assistant :: content/de/02-logic-methods.js
+   Analysis logics (LG), analysis methods (PR) and research aims (ZI).
+   PR: x 0 deductive ... 1 inductive, y 0 descriptive ... 1 reconstructive,
+   sup = jellyqda support (2 good, 1 partly, 0 only as a tool), jq = what
+   jellyqda offers for the method, lit = keys of LIT (07-literature.js). */
+
+const LG = {
+  de: { em: "⬇️", name: "Deduktiv", cls: "de", short: "Kategorien vorab aus Theorie, Forschungsstand oder Leitfaden – dann am Material anwenden.",
+    wann: "Wenn es eine tragfähige Theorie gibt und du sie anwenden, prüfen oder ausdifferenzieren willst.",
+    risiko: "Du findest nur, was du suchst. Neues fällt durchs Raster – plane deshalb eine Kategorie „Sonstiges“ und Memos für Überraschungen ein.",
+    tools: "Kodierleitfaden, Codesystem vorab, Suchtreffer codieren, Code-Matrix" },
+  in: { em: "⬆️", name: "Induktiv", cls: "in", short: "Kategorien entstehen schrittweise aus dem Material.",
+    wann: "Wenn ein Feld wenig erforscht ist oder die Sicht der Befragten im Mittelpunkt steht.",
+    risiko: "Ganz ohne Vorwissen geht es nie. Leg dein Vorwissen offen und achte darauf, nicht in hunderten Mini-Codes zu versinken – regelmäßig verdichten.",
+    tools: "In-vivo-Codes, Memos, Codes zusammenführen, Mayring-Tabelle, Worthäufigkeiten, Stichwort im Kontext" },
+  mix: { em: "🔁", name: "Deduktiv-induktiv", cls: "mix", short: "Hauptkategorien vorab (z. B. aus dem Leitfaden), Subkategorien am Material.",
+    wann: "Der häufigste Weg bei Leitfadeninterviews und in Abschlussarbeiten.",
+    risiko: "Im Methodenteil klar trennen: Welche Kategorien waren vorab da, welche sind am Material entstanden? Das jellyqda-Protokoll hilft dabei.",
+    tools: "Codes + Subcodes, Kodierleitfaden, In vivo, Summary Grid, Fallvergleich" },
+  ab: { em: "🌀", name: "Abduktiv / rekonstruktiv", cls: "ab", short: "Sequenzielle Interpretation: vom überraschenden Befund zur erklärenden Hypothese – und zurück ans Material.",
+    wann: "Bei narrativen Interviews und Gruppendiskussionen, wenn implizite Sinnstrukturen rekonstruiert werden sollen.",
+    risiko: "Kodieren ist hier nur Hilfsmittel. Die Interpretation braucht Zeit, Sequenzanalyse und möglichst eine Interpretationsgruppe.",
+    tools: "Codes als Lesezeichen für Sequenzen, Textstellen-Memos, Bericht mit Randspalte für die Interpretationsgruppe" }
+};
+
+/* ---------- Auswertungsverfahren ---------- */
+// x: 0 deduktiv … 1 induktiv; y: 0 beschreibend/inhaltsanalytisch … 1 rekonstruktiv; sup: jellyqda-Unterstützung 2/1/0
+const PR = {
+  mayring_z: { name: "Zusammenfassende Inhaltsanalyse", by: "Mayring", short: "Mayring Z", x: .84, y: .06, la: "l", sup: 2, lg: { de: 0, in: 2, mix: 2, ab: 0 },
+    what: "Material wird schrittweise reduziert, bis ein überschaubares, induktiv gebildetes Kategoriensystem bleibt.",
+    steps: ["Analyseeinheiten festlegen (Kodier-, Kontext-, Auswertungseinheit)", "Paraphrasieren: Inhalt knapp in eigenen Worten", "Generalisieren auf das gewählte Abstraktionsniveau", "Erste Reduktion: Bedeutungsgleiches streichen", "Zweite Reduktion: Bündeln zu Kategorien", "Kategoriensystem am Ausgangsmaterial rücküberprüfen"],
+    jq: "Mayring-Tabelle (Analyse → Zusammenfassung) mit Paraphrase und Generalisierung je Coding; Reduktion = Codes bilden und zusammenführen.",
+    lit: ["mayring"] },
+  mayring_s: { name: "Strukturierende Inhaltsanalyse", by: "Mayring", short: "Mayring S", x: .12, y: .32, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 1, ab: 0 },
+    what: "Theoriegeleitete Kategorien werden mit einem Kodierleitfaden an das Material angelegt (inhaltlich, typisierend oder skalierend).",
+    steps: ["Strukturierungsdimensionen theoriegeleitet festlegen", "Kategoriensystem und Ausprägungen bestimmen", "Kodierleitfaden: Definition, Ankerbeispiel, Kodierregel", "Probedurchlauf: Fundstellen bezeichnen", "Kategorien und Leitfaden überarbeiten", "Hauptdurchlauf und Ergebnisaufbereitung"],
+    jq: "Kodierleitfaden direkt am Code (Buch-Symbol), Ankerbeispiele per Klick aus dem Text, Intercoder-Übereinstimmung im Probedurchlauf (Analyse → Intercoder), Code-Matrix für die Aufbereitung.",
+    lit: ["mayring", "krippendorff"] },
+  kuckartz_s: { name: "Inhaltlich strukturierende QIA", by: "Kuckartz & Rädiker", short: "Kuckartz IS", x: .4, y: .2, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
+    what: "Hauptkategorien deduktiv, Subkategorien induktiv, mehrere Kodierdurchläufe, dann fallbezogene und kategorienbasierte Auswertung.",
+    steps: ["Initiierende Textarbeit: lesen, markieren, Memos, Fallzusammenfassungen", "Hauptkategorien entwickeln (meist aus Leitfaden/Theorie)", "Erster Kodierprozess mit den Hauptkategorien", "Subkategorien induktiv am Material bilden", "Zweiter Kodierprozess mit dem ausdifferenzierten System", "Einfache und komplexe Analysen (Tabellen, Fallvergleiche)", "Ergebnisse verschriftlichen und Vorgehen dokumentieren"],
+    jq: "Memos, Codes + Subcodes, Summary Grid für thematische Fallzusammenfassungen, Code-Matrix und Fallvergleich; für die komplexen Analysen die Abfrage (Codes mit UND / ODER / NICHT) und die Grafiken (Überschneidungen, Code-Netzwerk, Dokument-Portraits).",
+    lit: ["kuckartz"] },
+  kuckartz_t: { name: "Typenbildende QIA", by: "Kuckartz & Rädiker", short: "Kuckartz T", x: .38, y: .62, la: "l", sup: 1, lg: { de: 1, in: 1, mix: 2, ab: 1 },
+    what: "Fälle werden über Merkmalsräume gruppiert, sodass Typen entstehen, die sich intern ähneln und untereinander unterscheiden.",
+    steps: ["Merkmalsraum bestimmen (relevante Kategorien/Variablen)", "Fälle kodieren und zusammenfassen", "Fälle gruppieren, Typen bilden", "Typen beschreiben, prototypische Fälle wählen", "Zusammenhänge zwischen Typen und Variablen prüfen"],
+    jq: "Kodieren, Dokument-Variablen, Fallvergleich und Dokument-Portraits (Fälle nebeneinander); die Abfrage findet Fälle mit einer Merkmalskombination und speichert sie als Code. Die eigentliche Typenbildung machst du in einer Tabelle (Export nach Excel).",
+    lit: ["kuckartz"] },
+  kuckartz_e: { name: "Evaluative QIA", by: "Kuckartz & Rädiker", short: "Kuckartz E", x: .22, y: .46, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
+    what: "Textstellen werden eingeschätzt und auf Ausprägungen (z. B. hoch/mittel/niedrig) kodiert.",
+    steps: ["Evaluative Kategorien und Ausprägungen festlegen", "Textstellen zur Kategorie kodieren", "Ausprägungen je Fall vergeben, Regeln für Grenzfälle", "Fälle und Gruppen vergleichen"],
+    jq: "Ausprägungen als Subcodes (z. B. „Belastung › hoch“), Kodierregel im Kodierleitfaden, Intercoder-Übereinstimmung für die Einschätzungen, Fallvergleich nach Variablen.",
+    lit: ["kuckartz"] },
+  glaeser: { name: "Qualitative Inhaltsanalyse durch Extraktion", by: "Gläser & Laudel", short: "Gläser/Laudel", x: .08, y: .08, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
+    what: "Informationen werden aus dem Text entnommen und theoretisch abgeleiteten Kategorien zugeordnet – das Kategoriensystem bleibt offen.",
+    steps: ["Kategorien aus Theorie und Fragestellung ableiten", "Text lesen, relevante Informationen extrahieren", "Informationen den Kategorien zuordnen (neue Ausprägungen zulassen)", "Extrahierte Informationen aufbereiten und auswerten"],
+    jq: "Codes vorab anlegen, Paraphrase-Feld als „Extraktion“ nutzen, Export der Codings als Tabelle.",
+    lit: ["glaeser"] },
+  meuser: { name: "Auswertung nach Meuser & Nagel", by: "Meuser & Nagel", short: "Meuser/Nagel", x: .76, y: .54, la: "l", sup: 2, lg: { de: 0, in: 2, mix: 1, ab: 1 },
+    what: "Für Experteninterviews entwickelt: textnah paraphrasieren und kodieren, thematisch vergleichen, dann soziologisch konzeptualisieren.",
+    steps: ["Transkription (thematisch relevante Passagen)", "Paraphrase der Passagen", "Kodieren mit textnahen Überschriften (Terminologie der Interviewten)", "Thematischer Vergleich über alle Interviews", "Soziologische Konzeptualisierung", "Theoretische Generalisierung"],
+    jq: "Paraphrase-Feld, In-vivo-Codes für textnahe Überschriften, Codes zusammenführen beim thematischen Vergleich, Code-Matrix.",
+    lit: ["meuser", "bogner"] },
+  gt: { name: "Grounded Theory", by: "Glaser & Strauss; Strauss & Corbin; Charmaz", short: "Grounded Theory", x: .9, y: .64, la: "l", sup: 1, lg: { de: 0, in: 2, mix: 0, ab: 2 },
+    what: "Theorie entsteht im ständigen Vergleich aus den Daten; Erhebung und Auswertung wechseln sich ab (theoretisches Sampling).",
+    steps: ["Offenes Kodieren: Konzepte aufbrechen", "Axiales Kodieren: Beziehungen um Schlüsselkategorien", "Selektives Kodieren: Kernkategorie", "Memos von Anfang an", "Ständiges Vergleichen", "Theoretisches Sampling bis zur Sättigung"],
+    jq: "Kodieren, In vivo, Code- und Projekt-Memos, Codes umhängen und zusammenführen; Code-Netzwerk und Abfrage, um Beziehungen zwischen Kategorien zu erkunden (axiales Kodieren). Theoretisches Sampling planst du außerhalb – neue Interviews kannst du jederzeit importieren.",
+    lit: ["strauss"] },
+  thema: { name: "Reflexive Thematische Analyse", by: "Braun & Clarke", short: "Them. Analyse", x: .64, y: .27, la: "r", sup: 2, lg: { de: 1, in: 2, mix: 2, ab: 1 },
+    what: "Themen werden aktiv von der forschenden Person entwickelt – induktiv oder theoriegeleitet, in sechs Phasen.",
+    steps: ["Mit den Daten vertraut werden", "Codes generieren", "Erste Themen entwickeln", "Themen prüfen und überarbeiten", "Themen definieren und benennen", "Bericht schreiben"],
+    jq: "Codes, Code-Memos als Themendefinitionen, Codes zusammenführen, Code-Netzwerk als erste thematische Landkarte, Bericht.",
+    lit: ["braun"] },
+  flick: { name: "Thematisches Kodieren", by: "Flick", short: "Flick", x: .58, y: .4, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
+    what: "Für vergleichende Studien: erst Einzelfallanalyse mit Kurzbeschreibung, dann eine gemeinsame thematische Struktur für den Fallvergleich.",
+    steps: ["Kurzbeschreibung jedes Falls", "Fallbezogene Kodierung", "Thematische Struktur aus den ersten Fällen", "Weitere Fälle damit analysieren und Struktur anpassen", "Fallvergleich"],
+    jq: "Dokument-Memo als Fallbeschreibung, Summary Grid, Dokument-Portraits für den Fallvergleich, Fallvergleich nach Variablen.",
+    lit: ["flick"] },
+  narration: { name: "Narrationsanalyse", by: "Schütze", short: "Narrationsanalyse", x: .82, y: .84, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Rekonstruiert Prozessstrukturen des Lebensablaufs aus der formalen und inhaltlichen Struktur der Erzählung.",
+    steps: ["Formale Textanalyse: erzählende von anderen Passagen trennen", "Strukturelle inhaltliche Beschreibung", "Analytische Abstraktion", "Wissensanalyse (Eigentheorien)", "Kontrastiver Vergleich", "Theoretisches Modell"],
+    jq: "Nur unterstützend: Sequenzen als Codes markieren, Interpretationen als Textstellen-Memos, Bericht mit Randspalte für Interpretationsgruppen.",
+    lit: ["schuetze"] },
+  doku: { name: "Dokumentarische Methode", by: "Bohnsack", short: "Dok. Methode", x: .6, y: .94, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Unterscheidet, was gesagt wird (immanenter Sinn) von dem, wie es gesagt wird (dokumentarischer Sinn), um Orientierungsrahmen zu rekonstruieren.",
+    steps: ["Thematischer Verlauf", "Formulierende Interpretation", "Reflektierende Interpretation (Diskursorganisation)", "Fallbeschreibung", "Komparative Analyse und Typenbildung"],
+    jq: "Nur unterstützend: Passagen markieren, Interpretationen in Memos, Segmente nach Sprecherwechsel für die Diskursorganisation.",
+    lit: ["bohnsack"] }
+};
+
+/* ---------- Forschungsziele (Schritt 1) ---------- */
+const ZI = {
+  pruefen: { em: "🔬", name: "Theorie anwenden oder prüfen", short: "Es gibt ein Modell oder Konzept, das du am Material prüfen oder ausdifferenzieren willst.", iv: ["leitfaden", "exp_sys", "fokussiert", "pzi"], lg: "de" },
+  verstehen: { em: "💬", name: "Erfahrungen und Sichtweisen verstehen", short: "Wie erleben Menschen ein Problem, wie begründen sie ihr Handeln?", iv: ["pzi", "leitfaden", "episodisch"], lg: "mix" },
+  experten: { em: "🧠", name: "Wissen von Expert:innen nutzen", short: "Du sprichst mit Menschen wegen ihrer Funktion oder Erfahrung in einem Feld.", iv: ["exp_theo", "exp_sys", "exp_expl"], lg: "mix" },
+  theorie: { em: "🌱", name: "Neue Theorie / Konzepte entwickeln", short: "Du willst erklären, wie etwas funktioniert – und hast noch kein fertiges Modell.", iv: ["exp_theo", "narrativ", "pzi"], lg: "in" },
+  erkunden: { em: "🧭", name: "Ein neues Feld erkunden", short: "Du weißt noch wenig und willst dich orientieren (z. B. Vorstudie).", iv: ["exp_expl", "leitfaden"], lg: "in" },
+  biografie: { em: "📖", name: "Biografien oder Prozesse rekonstruieren", short: "Wie hat sich etwas im Leben von Menschen entwickelt?", iv: ["narrativ", "episodisch"], lg: "ab" },
+  gruppe: { em: "👥", name: "Kollektive Orientierungen / Meinungsbild", short: "Was teilt eine Gruppe? Welche Meinungen gibt es?", iv: ["gruppe"], lg: "mix" }
+};

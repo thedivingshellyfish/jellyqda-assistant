@@ -1,0 +1,84 @@
+/* jellyqda Assistant :: css/02-layout.css
+   Page head, cards, tiles and lists.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+/* Kopf */
+.top { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
+.top .logo { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 6px 14px rgba(139,124,246,.45)); }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 800; }
+.top p { margin: 0; color: var(--muted); font-size: 13px; }
+.top .grow { flex: 1; min-width: 0; }
+.iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); display: inline-grid; place-items: center; cursor: pointer; flex: none; color: var(--text2); }
+.iconbtn svg { width: 20px; height: 20px; }
+.pagehead { display: flex; align-items: center; gap: 10px; margin: 2px 0 16px; }
+.pagehead h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+.pagehead .sub { color: var(--muted); font-size: 13px; }
+
+/* Karten */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.panel h3 { margin: 0 0 8px; font-size: 16px; }
+.panel > p:first-child { margin-top: 0; }
+.hero {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 18px; margin-bottom: 16px;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(139,124,246,.38), transparent 55%),
+              radial-gradient(120% 140% at 100% 100%, rgba(56,189,248,.30), transparent 50%), var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.hero::after { content: ""; position: absolute; inset: 0; background: var(--gloss); pointer-events: none; border-radius: inherit; }
+.hero::before { content: ""; position: absolute; top: -60%; left: -30%; width: 40%; height: 220%; transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent); animation: sheen 7s ease-in-out infinite; pointer-events: none; }
+@keyframes sheen { 0%, 70% { left: -40%; } 100% { left: 130%; } }
+.hero .row { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+.hero h3 { margin: 0 0 4px; font-size: 17px; }
+.hero p { margin: 0; color: var(--text2); font-size: 13.5px; }
+.hero .btnrow { position: relative; z-index: 1; }
+.ring { width: 80px; height: 80px; flex: none; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .v { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 17px; text-align: center; line-height: 1.1; }
+.ring .v small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; position: relative; z-index: 1; }
+.kpi { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
+:root[data-theme="light"] .kpi { background: rgba(255,255,255,.65); }
+.kpi b { display: block; font-size: 18px; }
+.kpi span { font-size: 11.5px; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 11px 16px; min-height: 46px;
+  border: 1px solid var(--line2); background: var(--card2); font-weight: 700; cursor: pointer; text-decoration: none; color: var(--text); position: relative; overflow: hidden; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), #6d8cf6); border: none; color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent); }
+.btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%); pointer-events: none; }
+.btn.small { min-height: 34px; padding: 6px 12px; font-size: 13px; border-radius: 11px; }
+.btn.ghost { background: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:active { transform: scale(.98); }
+.btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.btnrow > .btn { flex: 1 1 auto; }
+
+.sectiontitle { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 2px 10px; }
+.sectiontitle h3 { margin: 0; font-size: 15px; }
+.sectiontitle span { color: var(--muted); font-size: 12.5px; }
+
+/* Kacheln */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; cursor: pointer;
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
+.tile::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--dc, var(--accent)); }
+.tile::after { content: ""; position: absolute; inset: 0; background: var(--gloss); opacity: .5; pointer-events: none; }
+.tile .h { display: flex; align-items: center; gap: 10px; }
+.tile .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--dc, var(--accent)) 20%, transparent); flex: none; }
+.tile b { font-size: 15px; display: block; line-height: 1.25; }
+.tile small { color: var(--muted); font-size: 12px; }
+.tile p { margin: 0; color: var(--text2); font-size: 12.8px; line-height: 1.45; }
+.tile .done { position: absolute; top: 12px; right: 12px; color: var(--good); width: 20px; height: 20px; }
+.tile .done svg { width: 20px; height: 20px; }
+
+/* Listen */
+.list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.li { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; width: 100%; background: none; color: var(--text); }
+.li:last-child { border-bottom: 0; }
+.li .t { flex: 1; min-width: 0; }
+.li .t b { display: block; font-size: 14px; font-weight: 650; line-height: 1.35; }
+.li .t small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.li .chev, .li > svg { color: var(--muted); width: 18px; height: 18px; flex: none; }
+.num { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; background: var(--card2); border: 1px solid var(--line); flex: none; }
+.num.ok { background: var(--good); color: #04261a; border-color: var(--good); }
