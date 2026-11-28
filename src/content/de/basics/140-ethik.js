@@ -1,0 +1,18 @@
+/* jellyqda Assistant :: content/de/basics/110-ethik.js
+   Grundlagen-Modul „Transkription, Datenschutz & Ethik“. Felder: siehe basics/00-list.js. */
+
+MOD.push(
+  { id: "ethik", icon: "🔒", color: "#f87171", title: "Transkription, Datenschutz & Ethik", blurb: "Einwilligung, Pseudonymisierung und ein Transkriptformat, das jellyqda versteht.",
+    body: () => `
+<div class="md"><p>Interviewdaten sind personenbezogen und oft sensibel. Bevor die Analyse beginnt, sollten drei Dinge geklärt sein:</p><ol>
+<li><b>Informierte Einwilligung</b> – Zweck, Aufbewahrung, Löschung, Rücktrittsrecht; schriftlich dokumentiert.</li>
+<li><b>Pseudonymisierung</b> – Namen, Orte, Firmen, seltene Funktionen ersetzen. Bei Expert:innen besonders gründlich: kleine Felder machen Personen wiedererkennbar.</li>
+<li><b>Sichere Speicherung</b> – Rohdaten getrennt von der Zuordnungsliste, kein Upload in Cloud-Dienste ohne Vereinbarung.</li></ol></div>
+<div class="md"><p><b>Transkriptformat</b>, mit dem jellyqda Segmente nach Sprecherwechsel erkennt:</p></div>
+${vis("transkript")}
+${box("tip", "💡", "Transkriptionsregeln festlegen", "Einfaches oder erweitertes Transkript? Dialekt glätten? Pausen notieren? Leg die Regeln vorab fest (z. B. nach Dresing & Pehl) und nenne sie im Methodenteil. Für rekonstruktive Verfahren brauchst du mehr Details als für eine Inhaltsanalyse.")}
+${box("jq", "🪼", "Warum jellyqda hier hilft", "Komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.")}`,
+    quiz: [
+      { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." }
+    ] }
+);

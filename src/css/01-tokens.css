@@ -1,0 +1,41 @@
+/* jellyqda Assistant :: css/01-tokens.css
+   Colour tokens (dark default, light via data-theme) and base elements.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+:root {
+  --bg: #0b1020; --bg2: #0f1629; --card: #141c33; --card2: #1a2440;
+  --line: #26324f; --line2: #33426a;
+  --text: #eef2ff; --text2: #b8c2dc; --muted: #8590b0;
+  --accent: #8b7cf6; --accent2: #38bdf8; --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+  --de: #38bdf8; --in: #a78bfa; --mix: #f0abfc; --ab: #fbbf24;
+  --code-bg: #0a0f1d; --code-text: #dbe3ff; --tk-fn: #82aaff; --tk-str: #a5e3a0; --tk-com: #6b7899;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --gloss: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 55%);
+  --radius: 18px; --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f5f6fb; --bg2: #eceffa; --card: #ffffff; --card2: #f4f5fb;
+  --line: #e1e5f2; --line2: #cdd3e6;
+  --text: #141a2e; --text2: #3d4766; --muted: #626c88;
+  --accent: #6d5ce8; --accent2: #0284c7; --good: #047857; --warn: #a16207; --bad: #dc2626;
+  --de: #0284c7; --in: #7c3aed; --mix: #c026d3; --ab: #b45309;
+  --code-bg: #f7f8fc; --code-text: #1f2640; --tk-fn: #1d5fd6; --tk-str: #2f7d32; --tk-com: #8a93ad;
+  --shadow: 0 8px 24px rgba(20,26,46,.08);
+  --gloss: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  padding-bottom: calc(80px + var(--safe-b));
+}
+button { font: inherit; color: inherit; }
+a { color: var(--accent2); }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+#app { max-width: 780px; margin: 0 auto; padding: 14px 16px 24px; }
+.view { animation: fadein .22s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
