@@ -18,7 +18,7 @@ function PRWHY(sel, p) {
 function PLAN(sel) {
   const st = ST[sel.st], L = [];
   L.push({ t: "Create the project & record prior knowledge", d: "Before you code: a project memo “My prior knowledge & assumptions”. It is the basis for reflected subjectivity.", r: 'library(jellyqda)\nqda_open("my-thesis.jellyqda")\nqda_memo_add("Prior knowledge: …", title = "My prior knowledge")' });
-  L.push({ t: "Import transcripts", d: "Segments by " + (st.segmode === "speaker" ? "speaker turn" : "paragraph") + ". Set variables (e.g. role) right away; postscripts as document memos.", r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '")\nqda_source_set_var(1, "Role", "…")' });
+  L.push({ t: "Import transcripts", d: "Segments by " + (st.segmode === "speaker" ? "speaker turn" : "paragraph") + ". Set variables (e.g. role) right away; postscripts as document memos. Replace names right at import with a key list (Pseudonymise …)." + (sel.iv === "gruppe" ? " Then create one case per speaker (Cases …)." : ""), r: 'key <- qda_pseudonyms("key_list.csv")\nqda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '", pseudonyms = key)' + (sel.iv === "gruppe" ? '\nqda_cases_from_speakers(1)' : '') + '\nqda_source_set_var(1, "Role", "…")' });
   if (sel.lg === "de") {
     L.push({ t: "Set up the category system from theory", d: "Main categories and, if needed, values as subcodes. A residual category “Other” for the unexpected.", r: 'qda_code_add("Category A")\nqda_code_add("Value 1", parent = "Category A")\nqda_code_add("Other")' });
     L.push({ t: "Write the coding guideline", d: "Definition, anchor example and coding rule for each category (book icon).", r: 'qda_code_guide("Category A", definition = "…", rule = "…")' });
@@ -56,7 +56,7 @@ function METHOD(sel) {
     "The interviews were " + st.name.toLowerCase().replace(" (", ", ").replace(")", "") + " and lasted between [x] and [y] minutes. " +
     "They were recorded, transcribed following [transcription rules] and pseudonymised. " +
     "The analysis was carried out " + lgTxt + ", following " + pr.name + " (" + pr.by + "). " +
-    "Coding was computer-assisted with the R package jellyqda (version 0.9.4). " +
+    "Coding was computer-assisted with the R package jellyqda (version 0.10.0). " +
     (sel.lg === "de" || sel.lg === "mix" ? "Intercoder agreement was checked on [n] interviews coded independently by a second person (Cohen’s κ = [x], Krippendorff’s α = [x]); disagreements were discussed and the coding guideline revised. " : "") +
     "Coding guideline, memos and a complete audit trail of the analysis are documented in the appendix.";
 }

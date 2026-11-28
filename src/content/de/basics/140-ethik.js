@@ -1,4 +1,4 @@
-/* jellyqda Assistant :: content/de/basics/110-ethik.js
+/* jellyqda Assistant :: content/de/basics/140-ethik.js
    Grundlagen-Modul „Transkription, Datenschutz & Ethik“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
@@ -11,7 +11,10 @@ MOD.push(
 <div class="md"><p><b>Transkriptformat</b>, mit dem jellyqda Segmente nach Sprecherwechsel erkennt:</p></div>
 ${vis("transkript")}
 ${box("tip", "💡", "Transkriptionsregeln festlegen", "Einfaches oder erweitertes Transkript? Dialekt glätten? Pausen notieren? Leg die Regeln vorab fest (z. B. nach Dresing & Pehl) und nenne sie im Methodenteil. Für rekonstruktive Verfahren brauchst du mehr Details als für eine Inhaltsanalyse.")}
-${box("jq", "🪼", "Warum jellyqda hier hilft", "Komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.")}`,
+<div class="md"><p><b>Pseudonymisieren in der Praxis:</b> jellyqda kann Namen beim Import ersetzen – mit einer Zuordnungsliste, die nur bei dir bleibt. Probier es aus:</p></div>
+${vis("pseudo")}
+${box("warn", "⚠️", "Die Liste ersetzt kein Nachdenken", "Eine Zuordnungsliste findet nur, was du einträgst. Lies das Transkript trotzdem einmal durch: Spitznamen, Abteilungen, seltene Jobtitel oder eine sehr bestimmte Geschichte können eine Person ebenso verraten.")}
+${box("jq", "🪼", "Warum jellyqda hier hilft", "<b>Pseudonymisieren …</b> unter dem Import-Knopf ersetzt Namen, bevor der Text eingefroren wird – mit Vorschau der Treffer. Die Liste wird nicht im Projekt gespeichert, die Originaldateien werden nicht kopiert. Außerdem komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.<br>" + tourLink("pseudo"))}`,
     quiz: [
       { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." }
     ] }

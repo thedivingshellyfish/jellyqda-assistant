@@ -81,7 +81,7 @@ table.heat th .cchip { font-size: 10.5px; }
 .blk i.none { background: var(--card); }
 
 /* Intercoder calculator */
-.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(20px, 1fr)); gap: 4px; align-items: center; margin-top: 10px; }
+.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(0, 1fr)); gap: 3px; align-items: center; margin-top: 10px; }
 .ich { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: center; }
 .icr { font-size: 12px; font-weight: 750; padding-right: 4px; white-space: nowrap; }
 .icc { height: 30px; border-radius: 7px; border: 1.5px solid var(--line2); background: var(--card); color: #04261a; font-weight: 900; cursor: pointer; padding: 0; }
