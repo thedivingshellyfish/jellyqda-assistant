@@ -386,7 +386,8 @@ function vMore(sub) {
 function glossList(q) {
   const ql = q.trim().toLowerCase();
   const hl = (s) => ql ? esc(s).replace(new RegExp("(" + ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>") : esc(s);
-  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql));
+  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql))
+    .sort((a, b) => a[0].localeCompare(b[0], UI.lang, { sensitivity: "base" }));
   return r.length ? r.map((g) => '<div class="gl"><b>' + hl(g[0]) + "</b><div>" + hl(g[1]) + "</div></div>").join("") : '<div class="gl muted">' + UI.more.noHit + "</div>";
 }
 

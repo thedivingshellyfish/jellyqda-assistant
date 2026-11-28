@@ -204,7 +204,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 .box { border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-size: 14px; border: 1px solid; display: flex; gap: 10px; }
 .box > span:first-child { font-size: 18px; line-height: 1.2; flex: none; }
-.box b { display: block; margin-bottom: 2px; }
+.box > div > b:first-child { display: block; margin-bottom: 2px; }
 .box.tip { background: color-mix(in srgb, var(--good) 10%, var(--card)); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
 .box.warn { background: color-mix(in srgb, var(--warn) 10%, var(--card)); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
 .box.jq { background: color-mix(in srgb, var(--accent) 10%, var(--card)); border-color: color-mix(in srgb, var(--accent) 38%, var(--line)); }
@@ -578,22 +578,22 @@ const PR = {
   mayring_s: { name: "Structuring content analysis", by: "Mayring", short: "Mayring struct.", x: .12, y: .32, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 1, ab: 0 },
     what: "Theory-driven categories are applied to the material with a coding guideline (content, type or scaling structuring).",
     steps: ["Define the structuring dimensions based on theory", "Determine the category system and its values", "Coding guideline: definition, anchor example, coding rule", "Trial run: mark the relevant passages", "Revise categories and guideline", "Main run and preparing the results"],
-    jq: "Coding guideline right at the code (book icon), anchor examples with one click from the text, code matrix for preparing results.",
-    lit: ["mayring"] },
+    jq: "Coding guideline right at the code (book icon), anchor examples with one click from the text, intercoder agreement on the trial run (Analysis → Intercoder), code matrix for preparing results.",
+    lit: ["mayring", "krippendorff"] },
   kuckartz_s: { name: "Content-structuring QCA", by: "Kuckartz & Rädiker", short: "Kuckartz CS", x: .4, y: .2, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "Main categories deductive, subcategories inductive, several coding cycles, then case-based and category-based analysis.",
     steps: ["Initial work with the text: read, highlight, memos, case summaries", "Develop main categories (usually from guide/theory)", "First coding cycle with the main categories", "Build subcategories inductively from the material", "Second coding cycle with the refined system", "Simple and complex analyses (tables, case comparisons)", "Write up results and document the procedure"],
-    jq: "Memos, codes + subcodes, summary grid for thematic case summaries, code matrix and case comparison.",
+    jq: "Memos, codes + subcodes, summary grid for thematic case summaries, code matrix and case comparison; for the complex analyses the query (codes with AND / OR / NOT) and the graphics (co-occurrence, code network, document portraits).",
     lit: ["kuckartz"] },
   kuckartz_t: { name: "Type-building QCA", by: "Kuckartz & Rädiker", short: "Kuckartz types", x: .38, y: .62, la: "l", sup: 1, lg: { de: 1, in: 1, mix: 2, ab: 1 },
     what: "Cases are grouped along an attribute space so that types emerge that are similar within and different between each other.",
     steps: ["Define the attribute space (relevant categories/variables)", "Code and summarise cases", "Group cases, build types", "Describe types, choose prototypical cases", "Check relations between types and variables"],
-    jq: "Coding, document variables and case comparison, yes; the actual type building you do in a spreadsheet (export to Excel).",
+    jq: "Coding, document variables, case comparison and document portraits (cases side by side); the query finds cases with a combination of attributes and saves them as a code. The actual type building you do in a spreadsheet (export to Excel).",
     lit: ["kuckartz"] },
   kuckartz_e: { name: "Evaluative QCA", by: "Kuckartz & Rädiker", short: "Kuckartz eval.", x: .22, y: .46, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Passages are assessed and coded with values (e.g. high/medium/low).",
     steps: ["Define evaluative categories and their values", "Code passages to the category", "Assign values per case, rules for borderline cases", "Compare cases and groups"],
-    jq: "Values as subcodes (e.g. “Strain › high”), coding rule in the coding guideline, case comparison by variables.",
+    jq: "Values as subcodes (e.g. “Strain › high”), coding rule in the coding guideline, intercoder agreement for the assessments, case comparison by variables.",
     lit: ["kuckartz"] },
   glaeser: { name: "Qualitative content analysis by extraction", by: "Gläser & Laudel", short: "Gläser/Laudel", x: .08, y: .08, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Information is taken from the text and assigned to theoretically derived categories – the category system stays open.",
@@ -608,17 +608,17 @@ const PR = {
   gt: { name: "Grounded theory", by: "Glaser & Strauss; Strauss & Corbin; Charmaz", short: "Grounded theory", x: .9, y: .64, la: "l", sup: 1, lg: { de: 0, in: 2, mix: 0, ab: 2 },
     what: "Theory emerges from the data through constant comparison; data collection and analysis alternate (theoretical sampling).",
     steps: ["Open coding: break concepts open", "Axial coding: relations around key categories", "Selective coding: core category", "Memos from the very start", "Constant comparison", "Theoretical sampling until saturation"],
-    jq: "Coding, in vivo, code and project memos, moving and merging codes. Theoretical sampling you plan outside – you can import new interviews at any time.",
+    jq: "Coding, in vivo, code and project memos, moving and merging codes; code network and query to explore relations between categories (axial coding). Theoretical sampling you plan outside – you can import new interviews at any time.",
     lit: ["strauss"] },
   thema: { name: "Reflexive thematic analysis", by: "Braun & Clarke", short: "Thematic an.", x: .64, y: .27, la: "r", sup: 2, lg: { de: 1, in: 2, mix: 2, ab: 1 },
     what: "Themes are actively developed by the researcher – inductively or theory-driven, in six phases.",
     steps: ["Familiarise yourself with the data", "Generate codes", "Construct initial themes", "Review and develop themes", "Define and name themes", "Write up"],
-    jq: "Codes, code memos as theme definitions, merging codes, report.",
+    jq: "Codes, code memos as theme definitions, merging codes, code network as a first thematic map, report.",
     lit: ["braun"] },
   flick: { name: "Thematic coding", by: "Flick", short: "Flick", x: .56, y: .4, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "For comparative studies: first single-case analysis with a short description, then a shared thematic structure for comparing cases.",
     steps: ["Short description of each case", "Case-based coding", "Thematic structure from the first cases", "Analyse further cases with it and adapt the structure", "Case comparison"],
-    jq: "Document memo as case description, summary grid, case comparison by variables.",
+    jq: "Document memo as case description, summary grid, document portraits for comparing cases, case comparison by variables.",
     lit: ["flick"] },
   narration: { name: "Narrative analysis", by: "Schütze", short: "Narrative an.", x: .82, y: .84, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
     what: "Reconstructs process structures of the life course from the formal and content structure of the narrative.",
@@ -690,6 +690,7 @@ ${box("warn", "⚠️", "Time planning", "A rule of thumb from practice: transcr
 ${vis("spektrum")}
 ${box("tip", "💡", "“Guide-based” is not a degree of openness", "The term describes the instrument, not the openness: there are semi-open guides (flexible order, lots of room for narratives) and structured ones (fixed questions). Most textbooks mean the semi-open one when they say semi-structured interview.")}
 ${box("warn", "⚠️", "Openness shapes the analysis", "The more open the data collection, the less a rigid category system fixed in advance fits. Analysing a narrative interview purely deductively throws away exactly what you conducted it for.")}
+${box("jq", "🪼", "Open survey answers", "Not an interview, but often part of a thesis: the open answers of an online survey. jellyqda imports them as CSV or Excel – one document per respondent, one segment per answer, closed questions as variables. Short written answers suit content-analytic methods (structuring, evaluative) better than reconstructive ones.")}
 <div class="btnrow"><a class="btn primary" href="#/compass">${ICON.compass} Choose your type in the compass</a></div>`,
     quiz: [
       { q: "Which interview depends on an uninterrupted improvised narrative?", o: ["Problem-centred interview", "Narrative interview", "Systematising expert interview", "Focused interview"], a: 1, ex: "Schütze’s narrative interview: let them tell first, questions only afterwards." },
@@ -734,9 +735,25 @@ ${box("warn", "⚠️", "Don’t skip the final check", "At the end, check wheth
     body: () => `
 <div class="md"><p>Content-structuring QCA after Kuckartz & Rädiker is the standard in many theses. The phases circle around the research question – you don’t go round in a rigid loop, you keep coming back to it. Tap a phase.</p></div>
 ${vis("kreis")}
-${box("jq", "🪼", "Case-based summaries", "Kuckartz recommends thematic case summaries per category and case. That is exactly what the <b>summary grid</b> (code × document) in jellyqda is for.")}`,
+${box("jq", "🪼", "Case-based summaries", "Kuckartz recommends thematic case summaries per category and case. That is exactly what the <b>summary grid</b> (code × document) in jellyqda is for.")}
+${box("jq", "🪼", "Complex analyses", "Phase 6 asks for relations between categories and comparisons of groups. In jellyqda: the <b>query</b> (codes with AND / OR / NOT, by variables) and the <b>graphics</b> (co-occurrence, code network, document portraits).")}`,
     quiz: [
       { q: "Where do subcategories typically emerge in Kuckartz’s approach?", o: ["In advance from theory", "Inductively from the material after the first coding cycle", "From word frequencies", "Only when writing up"], a: 1, ex: "Phase 4: subcategories are built inductively from the already roughly coded material." }
+    ] },
+  { id: "beziehungen", icon: "🕸️", color: "#60a5fa", title: "Relations: queries & graphics", blurb: "Which codes occur together – and what that does (not) tell you.",
+    body: () => `
+<div class="md"><p>Once the material is coded, the questions change: <b>Where do two topics meet?</b> Do nurses talk about workload differently from doctors? How does an interview unfold? jellyqda answers these with a query and three graphics – all built from your codings, all with a click back to the passages.</p></div>
+<div class="tblwrap"><table class="tbl"><tr><th>Tool</th><th>Question</th><th>Good for</th></tr>
+<tr><td><b>Query</b> (AND / OR / NOT)</td><td>Which passages contain A and B, but not C – only in group X?</td><td>Kuckartz’s complex analyses, comparing subgroups, finding cases for types</td></tr>
+<tr><td><b>Co-occurrence heatmap</b></td><td>Which codes appear together how often (same segment, document or overlapping)?</td><td>Overview of relations, checking whether categories are distinct</td></tr>
+<tr><td><b>Code network</b></td><td>Which codes form clusters?</td><td>Axial coding (grounded theory), a first thematic map (Braun & Clarke)</td></tr>
+<tr><td><b>Document portraits</b></td><td>How is each interview structured by codes?</td><td>Case comparison, course of a conversation, typical vs. atypical cases</td></tr></table></div>
+${box("tip", "💡", "Define “together”", "Same speaker turn (segment) is the usual choice: close enough for a real connection. Same document is broad – almost everything co-occurs in a long interview. Note your choice in the methods section.")}
+${box("warn", "⚠️", "Co-occurrence is not causality", "If “Workload” and “Leadership” often appear together, that says nothing about cause and effect – maybe the interviewer simply asked about both in one question. Numbers show you where to read; the interpretation comes from the passages.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analysis → Query</b> and <b>Graphics</b> in the toolbar. Hits can be saved as a new code (one undo step), every graphic is an SVG and appears in the report.")}`,
+    quiz: [
+      { q: "“Workload” and “Leadership” co-occur in 14 segments. What can you conclude?", o: ["Poor leadership causes workload", "The two topics often come up together – read those passages", "14 is significant", "The codes should be merged"], a: 1, ex: "Co-occurrence is a pointer, not a finding. Click the cell, read the passages, then interpret." },
+      { q: "You want all passages on “Support” but not “Conflicts”, only from nurses. What do you use?", o: ["Word frequencies", "Query with any = Support, none = Conflicts, variable role = nurse", "Code network", "Keyword in context"], a: 1, ex: "That is exactly the combination of OR/NOT and a variable filter in the query." }
     ] },
   { id: "guete", icon: "✅", color: "#4ade80", title: "Quality criteria & reflexivity", blurb: "How qualitative research convinces – without fetishising reliability coefficients.",
     body: () => `
@@ -749,10 +766,18 @@ ${box("jq", "🪼", "Case-based summaries", "Kuckartz recommends thematic case s
 <li><b>Relevance</b> – what does the study contribute?</li>
 <li><b>Reflected subjectivity</b> – your role in the research process.</li></ul></div>
 ${box("tip", "💡", "Consensual coding", "Two people code the same interviews, discuss the differences and sharpen the coding rules. The conversation about disagreements is often worth more than an agreement score.")}
-${box("warn", "⚠️", "Intercoder agreement", "jellyqda currently does not compute agreement coefficients. If your supervisor requires a value: export the codings as a table and compare them elsewhere – or agree with your supervisor whether consensual coding is enough.")}
+<div class="md"><p><b>Intercoder agreement</b> – do two people code the same material in the same way? Common measures:</p></div>
+<div class="tblwrap"><table class="tbl"><tr><th>Measure</th><th>What it does</th><th>Rough guide</th></tr>
+<tr><td><b>Percent agreement</b></td><td>share of units both coded the same way</td><td>easy to read, but ignores chance</td></tr>
+<tr><td><b>Cohen’s kappa</b></td><td>agreement corrected for chance (two coders)</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
+<tr><td><b>Brennan & Prediger</b></td><td>kappa with uniform chance – robust when a code is rare</td><td>as kappa</td></tr>
+<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, works with missing data</td><td>≥ .80 reliable, ≥ .667 tentative (Krippendorff)</td></tr></table></div>
+${box("warn", "⚠️", "Rare codes, low kappa", "If a code is very rare, kappa can be low although the two coders almost always agree. Look at percent agreement and Brennan & Prediger as well – and report all of them.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analysis → Intercoder</b>: hand over a blind copy, load the second person’s file back, see all four measures per code and overall, and go through the disagreements with “Show” and “Take over”. The results also go into the report.")}
 ${box("jq", "🪼", "Documentation for free", "Every action is in the audit trail with a timestamp: <code>qda_export(\"audit\")</code>. Codebook, coding guideline and memos go into the report – ideal for appendix and methods section.")}`,
     quiz: [
-      { q: "Which criterion checks whether research question, method and analysis fit together?", o: ["Relevance", "Indication", "Limitation", "Coherence"], a: 1, ex: "Indication of the research process: is the approach appropriate to the subject?" }
+      { q: "Which criterion checks whether research question, method and analysis fit together?", o: ["Relevance", "Indication", "Limitation", "Coherence"], a: 1, ex: "Indication of the research process: is the approach appropriate to the subject?" },
+      { q: "Two coders agree on 96 % of the segments, but kappa for a rare code is only .45. Why?", o: ["The software miscalculated", "Kappa corrects for chance – with rare codes the expected agreement is very high", "96 % is too low", "Kappa only works with three coders"], a: 1, ex: "With a rare code, “both didn’t code it” is the normal case. Report percent agreement, kappa and Brennan & Prediger together and look at the disagreements." }
     ] },
   { id: "ethik", icon: "🔒", color: "#f87171", title: "Transcription, data protection & ethics", blurb: "Consent, pseudonymisation and a transcript format jellyqda understands.",
     body: () => `
@@ -780,6 +805,9 @@ const TOUR = [
   { t: "Import transcripts & variables", tag: "beide", img: [["03-dokumente-import.png", "Import by dialog or drag and drop"]], txt: "Import on the left under <b>Documents</b> (.txt, .md, .docx, .pdf). The text is “frozen” at import – markings never drift. You need variables such as role, sector or age group later for case comparison.",
     r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "speaker")\nqda_source_set_var(1, "Role", "Project lead")',
     tips: ["Set variables right at import – adding them later for 20 interviews is tedious.", "Pseudonymise <b>before</b> importing: the text is deliberately unchangeable afterwards."] },
+  { t: "Import open survey answers", tag: "beide", img: [["45-fragebogen-import.png", "Survey import: column roles are suggested, with a preview"]], txt: "Open answers from an online survey (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) as CSV or Excel: <b>Import a survey</b> in the documents panel. Each respondent becomes a document, each open answer a segment, chosen columns (age, programme …) become variables. Optionally every answer is pre-coded with its question.",
+    r: 'qda_survey_columns("survey.csv")             # which column is what?\nqda_import_survey("survey.csv", code_questions = TRUE)',
+    tips: ["Short answers suit content analysis (structuring, evaluative) – less so reconstructive methods.", "Re-importing skips respondents who are already there, so you can add late answers."] },
   { t: "Check segments", tag: "beide", img: [["09-segmentleiste.png", "Split and merge segments"]], txt: "Segments are the basic units of your text: by paragraphs or by speaker turns (<code>[00:01:12] R: …</code>). Splitting and merging takes one click into the text.",
     r: 'qda_segments_set(1, "speaker")   # change the rule for document 1', tips: ["Open interviews: rather paragraphs. Semi-structured interviews: speaker turns."] },
   { t: "Build the code system", tag: "de", img: [["05-codesystem.png", "Code tree with codes, subcodes and thread"]], txt: "In the <b>Code System</b>, create main categories with “+ Code” and below them “+ Subcode”. Double-click renames, the colour dot colours the whole family. With a deductive approach this is where your category system from theory or guide takes shape.",
@@ -798,10 +826,16 @@ const TOUR = [
     r: 'qda_coding_set_summary(12, paraphrase = "Would quit without her colleagues",\n                       generalization = "Team as a reason to stay")', tips: ["Paraphrases also appear in the report’s margin column next to the interview."] },
   { t: "Compare & summarise cases", tag: "beide", img: [["29-fallvergleich.png", "Case comparison in the code matrix"], ["16-summary-grid.png", "Summary grid: one summary per code and document"]], txt: "<b>Code matrix</b> (codes × documents); under “Columns” a case comparison by variable, e.g. role. The <b>summary grid</b> holds thematic summaries per code and case – ideal for Kuckartz and Flick.",
     r: 'qda_matrix()\nqda_case_matrix("Role")\nqda_summary_set("Team climate", 1, "R1 experiences the team as a key resource …")', tips: ["Matrix numbers show where to read more closely – not what “holds true”."] },
+  { t: "Queries: codes with AND / OR / NOT", tag: "beide", img: [["44-abfrage.png", "Query: all of these codes, at least one, none – by group"]], txt: "<b>Analysis → Query</b>: which passages contain <i>all</i> of some codes, <i>at least one</i> of others and <i>none</i> of a third group – in the same segment or document, optionally only for documents with certain variables (“Workload AND Leadership, but NOT Family, only nurses”). Hits jump to the text, can be saved as a code and downloaded as CSV.",
+    r: 'qda_query(all = c("Workload", "Leadership"), none = "Family",\n          vars = list(role = "nurse"))\nhits <- qda_query(any = c("Support", "Conflicts"))\nqda_query_to_code(hits, "Team experiences")', tips: ["Ideal for Kuckartz’s “complex analyses” and for comparing subgroups.", "A hit list is a reading list: read the passages before you interpret the combination."] },
+  { t: "Graphics: co-occurrence, network, portraits", tag: "beide", img: [["38-grafiken-heatmap.png", "Code co-occurrence as a heatmap – click a cell for the passages"], ["39-grafiken-netzwerk.png", "Code network: lines = codes that occur together"], ["40-grafiken-portraits.png", "Document portraits: each interview as a coloured strip"]], txt: "<b>Graphics</b> in the toolbar: a <b>heatmap</b> of which codes occur together (same segment, same document or overlapping), a <b>code network</b> and <b>document portraits</b> – every interview as a strip in the colours of its codes. Clicks lead to the passages; all graphics are SVG and also appear in the report.",
+    r: 'qda_cooccurrence()                       # the numbers behind it\nqda_plot_cooccurrence(file = "heatmap.svg")\nqda_plot_network(min_n = 2)\nqda_plot_portrait()', tips: ["Co-occurrence is not a causal relation – it shows where to read closely.", "Portraits make the course of an interview visible: where does a topic come up, where does it disappear?"] },
   { t: "Word frequencies & keyword in context", tag: "in", img: [["30-worthaeufigkeiten.png", "Most frequent words, without filler words"], ["31-stichwort-im-kontext.png", "Keyword in context (KWIC)"]], txt: "<b>Analysis → Word frequencies</b> (also within one code only) and <b>Keyword in context</b>: every occurrence of a term with the text to its left and right. One click jumps to the passage.",
     r: 'qda_words(n = 30, code = "Motivation")\nqda_kwic("family")', tips: ["Good for discovering field terms and cross-checking – not a substitute for coding."] },
-  { t: "Report & export", tag: "beide", img: [["33-bericht-randspalte-a4.png", "Report with margin column, print-ready on A4"]], txt: "<b>Report</b> opens a new tab, print-ready on A4: code system with frequencies, codebook, memos, coded passages and all interviews with a margin column. The <b>Export</b> menu gives CSV, Excel and Word.",
-    r: 'qda_export("all")       # CSV/Excel/Word/HTML into exports/\nqda_export("codebook")  # codebook for the appendix', tips: ["Codebook and coding guideline in the appendix – that ticks several quality criteria at once."] },
+  { t: "Intercoder agreement", tag: "de", img: [["34-intercoder.png", "Agreement per code: percent, Cohen’s kappa, Krippendorff’s alpha"], ["35-intercoder-abweichungen.png", "Disagreements side by side – take over or discuss"]], txt: "<b>Analysis → Intercoder</b>: <b>Download blind copy</b> gives a second person the same documents and code system with the coding guideline, but without your codings. They code independently, you load their file back: jellyqda shows agreement per code and overall (percent, Cohen’s kappa, Brennan & Prediger, Krippendorff’s alpha) and lists every disagreement with “Show” and “Take over” for the consensus.",
+    r: 'b <- qda_intercoder_copy("coder_b.jellyqda")  # blind copy for person B\n# … B codes in their own copy …\nqda_intercoder(b)                               # coefficients per code\nqda_intercoder_diff(b)                          # the disagreements', tips: ["Make the copy once code system and guideline are ready – after the trial run is a good moment.", "The discussion of disagreements sharpens the coding rules; the coefficient alone doesn’t."] },
+  { t: "Report & export", tag: "beide", img: [["41-bericht-dialog.png", "Report dialog: overview or complete"], ["33-bericht-randspalte-a4.png", "Report with margin column, print-ready on A4"]], txt: "<b>Report</b> opens a small dialog: an <b>overview</b> (code system with frequencies, codebook, memos, coded passages, graphics, intercoder results) or the <b>complete</b> report with all interviews and a margin column – print-ready on A4, with a progress bar for large projects. The <b>Export</b> menu gives CSV, Excel, Word and <b>REFI-QDA (.qdpx)</b> for MAXQDA, ATLAS.ti, NVivo and QualCoder.",
+    r: 'qda_export("all")       # CSV/Excel/Word/HTML into exports/\nqda_export("codebook")  # codebook for the appendix\nqda_export("report", report_documents = FALSE)  # overview only\nqda_export_qdpx()       # exchange file for other QDA software', tips: ["The .qdpx file is also a good long-term archive of your analysis – an open standard, not tied to jellyqda.", "Codebook and coding guideline in the appendix – that ticks several quality criteria at once."] },
   { t: "Undo, backup & audit trail", tag: "start", img: [["17-rueckgaengig.png", "Undo and redo for everything"]], txt: "<b>Ctrl+Z / Ctrl+Y</b> for everything. Backups automatically every 25 actions and on click, as a ZIP outside the project folder. The audit trail records every action with a timestamp.",
     r: 'qda_backup()\nqda_export("audit")   # audit trail for the methods section', tips: ["Before big changes (merging, auto-coding) quickly press Ctrl+S – it creates a restore point."] }
 ];
@@ -810,8 +844,8 @@ const TOUR = [
 const CHECK = [
   { id: "vor", t: "Before data collection", em: "📝", items: ["Research question(s) written down precisely", "Interview type chosen with reasons (compass!)", "Sampling: who, how many, why? Access sorted", "Guide developed (SPSS principle) and piloted", "Consent form and information sheet prepared", "Recorder tested, spare battery packed", "Postscript template ready", "Prior knowledge noted (becomes a project memo)"] },
   { id: "trans", t: "Transcription", em: "⌨️", items: ["Transcription rules fixed and noted", "Consistent speaker labels (I, R1, R2 …)", "Timestamps as [hh:mm:ss] at the start of each turn", "Names, places, organisations pseudonymised", "Key list stored separately and securely", "Transcript proofread against the audio"] },
-  { id: "ana", t: "Analysis in jellyqda", em: "🪼", items: ["Project created, transcripts imported", "Document variables (role, group …) set", "Postscripts added as document memos", "Units of analysis defined", "Category system documented with a coding guideline", "Trial coding done and guideline revised", "Method decisions recorded in project memos", "Material fully coded (progress: qda_stats())", "Backup in a second place"] },
-  { id: "bericht", t: "Report & methods section", em: "📄", items: ["Procedure described step by step (method + source)", "Origin of categories disclosed (deductive/inductive)", "Codebook and coding guideline in the appendix", "Findings backed by quotes (interview, paragraph/timestamp)", "Frequencies interpreted with care", "Limitations of the study named", "Own role reflected"] }
+  { id: "ana", t: "Analysis in jellyqda", em: "🪼", items: ["Project created, transcripts imported", "Document variables (role, group …) set", "Postscripts added as document memos", "Units of analysis defined", "Category system documented with a coding guideline", "Trial coding done and guideline revised", "Intercoder check or consensual coding on part of the material", "Method decisions recorded in project memos", "Material fully coded (progress: qda_stats())", "Backup in a second place"] },
+  { id: "bericht", t: "Report & methods section", em: "📄", items: ["Procedure described step by step (method + source)", "Origin of categories disclosed (deductive/inductive)", "Codebook and coding guideline in the appendix", "Intercoder agreement reported with procedure (or consensual coding described)", "Project archived as a REFI-QDA file (.qdpx)", "Findings backed by quotes (interview, paragraph/timestamp)", "Frequencies interpreted with care", "Limitations of the study named", "Own role reflected"] }
 ];
 const GLOSS = [
   ["Abduction", "Inference from a surprising finding to a new explanatory hypothesis, which is then checked against the material."],
@@ -821,16 +855,22 @@ const GLOSS = [
   ["Case comparison", "Comparing code frequencies or content between groups of cases, e.g. by role. In jellyqda in the code matrix."],
   ["Category", "Concept bundling several passages under a shared aspect. Often used synonymously with code."],
   ["Code", "Label for a passage. In jellyqda: codes and subcodes in the code tree."],
+  ["Co-occurrence", "Two codes on the same unit (segment, document) or overlapping passages. In jellyqda: heatmap and code network under Graphics."],
+  ["Code network", "Graphic of codes as points and co-occurrences as lines; shows clusters of categories."],
   ["Coding", "One concrete assignment of a code to a passage."],
+  ["Cohen’s kappa", "Chance-corrected agreement between two coders; from about .61 “substantial” (Landis & Koch)."],
   ["Coding guideline", "Table with definition, anchor example and coding rule per category (German: Kodierleitfaden)."],
   ["Coding rule", "Rule for deciding borderline cases between categories."],
+  ["Consensual coding", "Two or more people code, discuss every disagreement and agree on one version."],
   ["Deductive", "Categories are derived in advance from theory, literature or the guide and applied to the material."],
+  ["Document portrait", "Each document as a strip in the colours of its codes, from start to end."],
   ["Generalisation", "Mayring: lifting a paraphrase to a fixed level of abstraction."],
   ["Grounded theory", "Research style in which theory is developed from the data through constant comparison (Glaser & Strauss)."],
   ["In-vivo code", "Code whose name is a term used by the interviewees themselves."],
   ["Inductive", "Categories emerge step by step from the material."],
-  ["Intercoder agreement", "Measure of how similarly two people code. Alternative: consensual coding with discussion of disagreements."],
+  ["Intercoder agreement", "Measure of how similarly two people code (percent, kappa, alpha). In jellyqda: Analysis → Intercoder with a blind copy."],
   ["Interpretive knowledge", "Subjective relevances, views and interpretations of experts – the subject of the theory-generating expert interview."],
+  ["Krippendorff’s alpha", "Chance-corrected agreement measure; ≥ .80 counts as reliable, ≥ .667 as tentative."],
   ["KWIC", "Keyword in context: every occurrence of a word with its surrounding text."],
   ["Memo", "Note on a passage, document, code or project; records ideas and decisions."],
   ["Narrative prompt", "Open question meant to trigger a narrative (“Please tell me about …”)."],
@@ -839,7 +879,9 @@ const GLOSS = [
   ["Postscript", "Notes right after the interview on atmosphere, anything striking and non-verbal aspects."],
   ["Probing", "PCI: general probing (deepen narratives) and specific probing (mirroring, comprehension questions, confrontation)."],
   ["Pseudonymisation", "Replacing identifying details with placeholders; the key is kept separately."],
+  ["Query", "Search for passages by a combination of codes: all of (AND), at least one (OR), none (NOT); in jellyqda optionally by variables."],
   ["Reconstructive", "Methods that work out implicit structures of meaning sequentially (e.g. narrative analysis, documentary method)."],
+  ["REFI-QDA", "Open exchange standard for QDA projects (.qdpx); jellyqda exports to MAXQDA, ATLAS.ti, NVivo and QualCoder."],
   ["Reduction", "Mayring: deleting generalisations that mean the same and bundling similar ones into categories."],
   ["Saturation", "The point at which new cases bring no new insights for the categories."],
   ["Segment", "In jellyqda: basic unit of a document, by paragraphs or speaker turns."],
@@ -867,6 +909,10 @@ const LIT = {
   bohnsack: "Bohnsack, R., Pfaff, N. & Weller, W. (Eds.) (2010). <i>Qualitative analysis and documentary method in international educational research</i>. Barbara Budrich.",
   krueger: "Krueger, R. A. & Casey, M. A. (2015). <i>Focus groups: A practical guide for applied research</i> (5th ed.). Sage.",
   steinke: "Steinke, I. (2004). Quality criteria in qualitative research. In U. Flick, E. von Kardorff & I. Steinke (Eds.), <i>A companion to qualitative research</i> (pp. 184–190). Sage.",
+  cohen: "Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37–46.",
+  brennan: "Brennan, R. L. & Prediger, D. J. (1981). Coefficient kappa: Some uses, misuses, and alternatives. <i>Educational and Psychological Measurement, 41</i>(3), 687–699.",
+  krippendorff: "Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4th ed.). Sage.",
+  landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174.",
   dresing: "Dresing, T. & Pehl, T. (2015). <i>Manual (on) transcription: Transcription conventions, software guides and practical hints for qualitative researchers</i> (3rd English ed.). Marburg."
 };
 const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "brinkmann"], gruppe: ["bohnsack", "krueger"] };
@@ -945,7 +991,7 @@ const VISTX = {
   karte: { aria: "Map of analysis methods", x: ["◀ deductive", "inductive ▶"], y: ["descriptive ▶", "◀ reconstructive"], cap: "Tap a dot to see the method." },
   prozess: { P: [["Research question & prior knowledge", "sharpen the question, disclose prior knowledge", "Project memo"], ["Sampling & access", "who, how many, why?", ""], ["Guide & pilot", "SPSS principle, test interview", ""], ["Data collection", "interview + postscript", "Document memo"],
       ["Transcription", "rules, pseudonymisation, timestamps", ""], ["Import & segments", "freeze text, variables", "Import"], ["Coding & categories", "deductive / inductive", "Code tree, coding guideline"], ["Interpreting", "memos, summaries", "Memos, Mayring, summary grid"],
-      ["Cross-case analysis", "comparisons, patterns, types", "Matrix, case comparison, KWIC"], ["Report & methods section", "evidence, documentation", "Report, audit trail, codebook"]],
+      ["Cross-case analysis", "comparisons, patterns, types", "Matrix, query, graphics"], ["Report & methods section", "evidence, documentation", "Report, audit trail, REFI-QDA"]],
     loop: "↻ In grounded theory, data collection and analysis alternate (theoretical sampling)." },
   baum: { T: [["#E69F00", "Career path", 12, [["SME", 7], ["Corporation", 4]]], ["#009E73", "Team climate", 18, [["Support", 11], ["Conflicts", 5]]], ["#CC79A7", "Motivation", 9, [["intrinsic", 6], ["extrinsic", 3]]]],
     cap: "This is how the code tree looks in jellyqda: main code fully coloured, subcodes framed on the coloured thread. Σ counts codings including subcodes." },
@@ -958,7 +1004,7 @@ const VISTX = {
     cap: ["Four passages from a (fictitious) interview.", "Z1 paraphrase: content briefly in your own words, without embellishment.", "Z2 generalisation: lift to a consistent level of abstraction. The last two passages become identical!", "Z3/Z4 reduction: delete what means the same, bundle what is similar – four passages become three categories. In jellyqda: these are your codes."] },
   kreis: { P: [["Initial work with the text", "Read, highlight important passages, write memos and first case summaries.", "Memos, document memos"], ["Develop main categories", "Usually from research question, theory and guide.", "+ Code, coding guideline"], ["First coding cycle", "Code all material with the main categories.", "Coding bar, Ctrl+1…9"],
       ["Build subcategories inductively", "Compile all passages of a main category and build subcategories from the material.", "Codings of a code, + Subcode, in vivo"], ["Second coding cycle", "Code the material again with the refined system.", "Recode in the coding bar"],
-      ["Simple & complex analyses", "Category-based, case-based, relations, case comparisons.", "Matrix, case comparison, summary grid"], ["Write up & document", "Present results, make the procedure transparent.", "Report, codebook, audit trail"]],
+      ["Simple & complex analyses", "Category-based, case-based, relations, case comparisons.", "Matrix, query, graphics"], ["Write up & document", "Present results, make the procedure transparent.", "Report, codebook, audit trail"]],
     center: ["Research", "question(s)"], phase: "Phase ", aria: "Seven phases after Kuckartz" },
   transkript: '<div class="transcript">' +
     '<div><span class="ts">[00:01:12]</span> <span class="sp">I:</span> Could you tell me how you came to <span class="ps">[Company A]</span>?</div>' +
@@ -988,6 +1034,7 @@ function PLAN(sel) {
     L.push({ t: "Set up the category system from theory", d: "Main categories and, if needed, values as subcodes. A residual category “Other” for the unexpected.", r: 'qda_code_add("Category A")\nqda_code_add("Value 1", parent = "Category A")\nqda_code_add("Other")' });
     L.push({ t: "Write the coding guideline", d: "Definition, anchor example and coding rule for each category (book icon).", r: 'qda_code_guide("Category A", definition = "…", rule = "…")' });
     L.push({ t: "Trial run & revision", d: "Code 10–50 % of the material, sharpen categories and rules. Justify changes in a code memo." });
+    L.push({ t: "Intercoder check", d: "A second person codes the trial material in a blind copy; compare, discuss the disagreements, sharpen the guideline.", r: 'b <- qda_intercoder_copy("coder_b.jellyqda")\nqda_intercoder(b)\nqda_intercoder_diff(b)' });
     L.push({ t: "Main run", d: "Code everything. Use search-hit coding only with a review afterwards." });
   } else if (sel.lg === "in") {
     L.push({ t: "Initial work with the text", d: "Read the first interview slowly, note anything striking as a passage memo (Ctrl+M)." });
@@ -1000,6 +1047,7 @@ function PLAN(sel) {
     L.push({ t: "First coding cycle", d: "Code all material roughly with the main categories (Ctrl+1…9)." });
     L.push({ t: "Build subcategories from the material", d: "Review the codings of a main category, build subcodes (in vivo, + Subcode). In the code memo: “built inductively”." });
     L.push({ t: "Coding guideline & second cycle", d: "Guideline for the final system, then recode in the coding bar.", r: 'qda_code_guide("Subcategory", definition = "…", rule = "…")\nqda_coding_recode(12, "Subcategory")' });
+    L.push({ t: "Check agreement (optional)", d: "If your supervisor asks for it: a second person codes a part of the material in a blind copy; discuss the disagreements.", r: 'b <- qda_intercoder_copy("coder_b.jellyqda")\nqda_intercoder(b)' });
   } else {
     L.push({ t: "Mark sequences", d: "Use codes as bookmarks (e.g. “Narration”, “Argumentation”, “Opening passage”) – not as results." });
     L.push({ t: "Interpret in memos", d: "Each interpretation as a passage memo right at the sequence." });
@@ -1007,7 +1055,8 @@ function PLAN(sel) {
   }
   if (["kuckartz_s", "flick", "kuckartz_t"].includes(sel.pr)) L.push({ t: "Case summaries", d: "Summary grid: one thematic summary per category and case.", r: 'qda_summary_set("Main category", 1, "…")' });
   L.push({ t: "Cross-case analysis", d: "Code matrix, case comparison by variables, collect quotes.", r: 'qda_matrix()\nqda_case_matrix("Role")\nqda_segments("Category A")' });
-  L.push({ t: "Document", d: "Report, codebook and audit trail for appendix and methods section; backup in a second place.", r: 'qda_export("all")\nqda_export("audit")\nqda_backup()' });
+  if (["kuckartz_s", "kuckartz_t", "gt", "thema", "flick"].includes(sel.pr)) L.push({ t: "Relations between categories", d: "Query for combinations of codes (AND / OR / NOT, by group); co-occurrence, code network and document portraits as pointers – then read the passages.", r: 'qda_query(all = c("Category A", "Category B"))\nqda_plot_network(min_n = 2)\nqda_plot_portrait()' });
+  L.push({ t: "Document", d: "Report, codebook and audit trail for appendix and methods section; backup in a second place, REFI-QDA file as an open archive.", r: 'qda_export("all")\nqda_export("audit")\nqda_backup()\nqda_export_qdpx()' });
   return L;
 }
 
@@ -1018,7 +1067,9 @@ function METHOD(sel) {
     "The interviews were " + st.name.toLowerCase().replace(" (", ", ").replace(")", "") + " and lasted between [x] and [y] minutes. " +
     "They were recorded, transcribed following [transcription rules] and pseudonymised. " +
     "The analysis was carried out " + lgTxt + ", following " + pr.name + " (" + pr.by + "). " +
-    "Coding was computer-assisted with the R package jellyqda (version 0.7.0). Coding guideline, memos and a complete audit trail of the analysis are documented in the appendix.";
+    "Coding was computer-assisted with the R package jellyqda (version 0.9.4). " +
+    (sel.lg === "de" || sel.lg === "mix" ? "Intercoder agreement was checked on [n] interviews coded independently by a second person (Cohen’s κ = [x], Krippendorff’s α = [x]); disagreements were discussed and the coding guideline revised. " : "") +
+    "Coding guideline, memos and a complete audit trail of the analysis are documented in the appendix.";
 }
 
 /* ---------- Zustand (nur localStorage, keine Cookies) ---------- */
@@ -1408,7 +1459,8 @@ function vMore(sub) {
 function glossList(q) {
   const ql = q.trim().toLowerCase();
   const hl = (s) => ql ? esc(s).replace(new RegExp("(" + ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>") : esc(s);
-  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql));
+  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql))
+    .sort((a, b) => a[0].localeCompare(b[0], UI.lang, { sensitivity: "base" }));
   return r.length ? r.map((g) => '<div class="gl"><b>' + hl(g[0]) + "</b><div>" + hl(g[1]) + "</div></div>").join("") : '<div class="gl muted">' + UI.more.noHit + "</div>";
 }
 

@@ -204,7 +204,7 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 .box { border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-size: 14px; border: 1px solid; display: flex; gap: 10px; }
 .box > span:first-child { font-size: 18px; line-height: 1.2; flex: none; }
-.box b { display: block; margin-bottom: 2px; }
+.box > div > b:first-child { display: block; margin-bottom: 2px; }
 .box.tip { background: color-mix(in srgb, var(--good) 10%, var(--card)); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
 .box.warn { background: color-mix(in srgb, var(--warn) 10%, var(--card)); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
 .box.jq { background: color-mix(in srgb, var(--accent) 10%, var(--card)); border-color: color-mix(in srgb, var(--accent) 38%, var(--line)); }
@@ -578,22 +578,22 @@ const PR = {
   mayring_s: { name: "Strukturierende Inhaltsanalyse", by: "Mayring", short: "Mayring S", x: .12, y: .32, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 1, ab: 0 },
     what: "Theoriegeleitete Kategorien werden mit einem Kodierleitfaden an das Material angelegt (inhaltlich, typisierend oder skalierend).",
     steps: ["Strukturierungsdimensionen theoriegeleitet festlegen", "Kategoriensystem und Ausprägungen bestimmen", "Kodierleitfaden: Definition, Ankerbeispiel, Kodierregel", "Probedurchlauf: Fundstellen bezeichnen", "Kategorien und Leitfaden überarbeiten", "Hauptdurchlauf und Ergebnisaufbereitung"],
-    jq: "Kodierleitfaden direkt am Code (Buch-Symbol), Ankerbeispiele per Klick aus dem Text, Code-Matrix für die Aufbereitung.",
-    lit: ["mayring"] },
+    jq: "Kodierleitfaden direkt am Code (Buch-Symbol), Ankerbeispiele per Klick aus dem Text, Intercoder-Übereinstimmung im Probedurchlauf (Analyse → Intercoder), Code-Matrix für die Aufbereitung.",
+    lit: ["mayring", "krippendorff"] },
   kuckartz_s: { name: "Inhaltlich strukturierende QIA", by: "Kuckartz & Rädiker", short: "Kuckartz IS", x: .4, y: .2, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "Hauptkategorien deduktiv, Subkategorien induktiv, mehrere Kodierdurchläufe, dann fallbezogene und kategorienbasierte Auswertung.",
     steps: ["Initiierende Textarbeit: lesen, markieren, Memos, Fallzusammenfassungen", "Hauptkategorien entwickeln (meist aus Leitfaden/Theorie)", "Erster Kodierprozess mit den Hauptkategorien", "Subkategorien induktiv am Material bilden", "Zweiter Kodierprozess mit dem ausdifferenzierten System", "Einfache und komplexe Analysen (Tabellen, Fallvergleiche)", "Ergebnisse verschriftlichen und Vorgehen dokumentieren"],
-    jq: "Memos, Codes + Subcodes, Summary Grid für thematische Fallzusammenfassungen, Code-Matrix und Fallvergleich.",
+    jq: "Memos, Codes + Subcodes, Summary Grid für thematische Fallzusammenfassungen, Code-Matrix und Fallvergleich; für die komplexen Analysen die Abfrage (Codes mit UND / ODER / NICHT) und die Grafiken (Überschneidungen, Code-Netzwerk, Dokument-Portraits).",
     lit: ["kuckartz"] },
   kuckartz_t: { name: "Typenbildende QIA", by: "Kuckartz & Rädiker", short: "Kuckartz T", x: .38, y: .62, la: "l", sup: 1, lg: { de: 1, in: 1, mix: 2, ab: 1 },
     what: "Fälle werden über Merkmalsräume gruppiert, sodass Typen entstehen, die sich intern ähneln und untereinander unterscheiden.",
     steps: ["Merkmalsraum bestimmen (relevante Kategorien/Variablen)", "Fälle kodieren und zusammenfassen", "Fälle gruppieren, Typen bilden", "Typen beschreiben, prototypische Fälle wählen", "Zusammenhänge zwischen Typen und Variablen prüfen"],
-    jq: "Kodieren, Dokument-Variablen und Fallvergleich ja; die eigentliche Typenbildung machst du in einer Tabelle (Export nach Excel).",
+    jq: "Kodieren, Dokument-Variablen, Fallvergleich und Dokument-Portraits (Fälle nebeneinander); die Abfrage findet Fälle mit einer Merkmalskombination und speichert sie als Code. Die eigentliche Typenbildung machst du in einer Tabelle (Export nach Excel).",
     lit: ["kuckartz"] },
   kuckartz_e: { name: "Evaluative QIA", by: "Kuckartz & Rädiker", short: "Kuckartz E", x: .22, y: .46, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Textstellen werden eingeschätzt und auf Ausprägungen (z. B. hoch/mittel/niedrig) kodiert.",
     steps: ["Evaluative Kategorien und Ausprägungen festlegen", "Textstellen zur Kategorie kodieren", "Ausprägungen je Fall vergeben, Regeln für Grenzfälle", "Fälle und Gruppen vergleichen"],
-    jq: "Ausprägungen als Subcodes (z. B. „Belastung › hoch“), Kodierregel im Kodierleitfaden, Fallvergleich nach Variablen.",
+    jq: "Ausprägungen als Subcodes (z. B. „Belastung › hoch“), Kodierregel im Kodierleitfaden, Intercoder-Übereinstimmung für die Einschätzungen, Fallvergleich nach Variablen.",
     lit: ["kuckartz"] },
   glaeser: { name: "Qualitative Inhaltsanalyse durch Extraktion", by: "Gläser & Laudel", short: "Gläser/Laudel", x: .08, y: .08, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Informationen werden aus dem Text entnommen und theoretisch abgeleiteten Kategorien zugeordnet – das Kategoriensystem bleibt offen.",
@@ -608,17 +608,17 @@ const PR = {
   gt: { name: "Grounded Theory", by: "Glaser & Strauss; Strauss & Corbin; Charmaz", short: "Grounded Theory", x: .9, y: .64, la: "l", sup: 1, lg: { de: 0, in: 2, mix: 0, ab: 2 },
     what: "Theorie entsteht im ständigen Vergleich aus den Daten; Erhebung und Auswertung wechseln sich ab (theoretisches Sampling).",
     steps: ["Offenes Kodieren: Konzepte aufbrechen", "Axiales Kodieren: Beziehungen um Schlüsselkategorien", "Selektives Kodieren: Kernkategorie", "Memos von Anfang an", "Ständiges Vergleichen", "Theoretisches Sampling bis zur Sättigung"],
-    jq: "Kodieren, In vivo, Code- und Projekt-Memos, Codes umhängen und zusammenführen. Theoretisches Sampling planst du außerhalb – neue Interviews kannst du jederzeit importieren.",
+    jq: "Kodieren, In vivo, Code- und Projekt-Memos, Codes umhängen und zusammenführen; Code-Netzwerk und Abfrage, um Beziehungen zwischen Kategorien zu erkunden (axiales Kodieren). Theoretisches Sampling planst du außerhalb – neue Interviews kannst du jederzeit importieren.",
     lit: ["strauss"] },
   thema: { name: "Reflexive Thematische Analyse", by: "Braun & Clarke", short: "Them. Analyse", x: .64, y: .27, la: "r", sup: 2, lg: { de: 1, in: 2, mix: 2, ab: 1 },
     what: "Themen werden aktiv von der forschenden Person entwickelt – induktiv oder theoriegeleitet, in sechs Phasen.",
     steps: ["Mit den Daten vertraut werden", "Codes generieren", "Erste Themen entwickeln", "Themen prüfen und überarbeiten", "Themen definieren und benennen", "Bericht schreiben"],
-    jq: "Codes, Code-Memos als Themendefinitionen, Codes zusammenführen, Bericht.",
+    jq: "Codes, Code-Memos als Themendefinitionen, Codes zusammenführen, Code-Netzwerk als erste thematische Landkarte, Bericht.",
     lit: ["braun"] },
   flick: { name: "Thematisches Kodieren", by: "Flick", short: "Flick", x: .58, y: .4, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "Für vergleichende Studien: erst Einzelfallanalyse mit Kurzbeschreibung, dann eine gemeinsame thematische Struktur für den Fallvergleich.",
     steps: ["Kurzbeschreibung jedes Falls", "Fallbezogene Kodierung", "Thematische Struktur aus den ersten Fällen", "Weitere Fälle damit analysieren und Struktur anpassen", "Fallvergleich"],
-    jq: "Dokument-Memo als Fallbeschreibung, Summary Grid, Fallvergleich nach Variablen.",
+    jq: "Dokument-Memo als Fallbeschreibung, Summary Grid, Dokument-Portraits für den Fallvergleich, Fallvergleich nach Variablen.",
     lit: ["flick"] },
   narration: { name: "Narrationsanalyse", by: "Schütze", short: "Narrationsanalyse", x: .82, y: .84, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
     what: "Rekonstruiert Prozessstrukturen des Lebensablaufs aus der formalen und inhaltlichen Struktur der Erzählung.",
@@ -690,6 +690,7 @@ ${box("warn", "⚠️", "Zeitplanung", "Faustregel aus der Praxis: Transkription
 ${vis("spektrum")}
 ${box("tip", "💡", "„Leitfadengestützt“ ist kein eigener Offenheitsgrad", "Der Begriff beschreibt das Instrument, nicht die Offenheit: Es gibt halboffene Leitfäden (Reihenfolge flexibel, viel Raum für Erzählung) und strukturierte (feste Fragen). Die meisten Lehrbücher meinen mit Leitfadeninterview das halboffene.")}
 ${box("warn", "⚠️", "Die Offenheit prägt die Auswertung", "Je offener die Erhebung, desto weniger passt ein starres, vorab festgelegtes Kategoriensystem. Ein narratives Interview rein deduktiv auszuwerten verschenkt genau das, wofür du es geführt hast.")}
+${box("jq", "🪼", "Offene Antworten aus Fragebögen", "Kein Interview, aber oft Teil einer Abschlussarbeit: die offenen Antworten einer Online-Umfrage. jellyqda importiert sie als CSV oder Excel – ein Dokument je Person, ein Segment je Antwort, geschlossene Fragen als Variablen. Kurze schriftliche Antworten passen besser zu inhaltsanalytischen Verfahren (strukturierend, evaluativ) als zu rekonstruktiven.")}
 <div class="btnrow"><a class="btn primary" href="#/compass">${ICON.compass} Im Kompass deine Form wählen</a></div>`,
     quiz: [
       { q: "Welches Interview lebt von einer ununterbrochenen Stegreiferzählung?", o: ["Problemzentriertes Interview", "Narratives Interview", "Systematisierendes Experteninterview", "Fokussiertes Interview"], a: 1, ex: "Schützes narratives Interview: erst erzählen lassen, Nachfragen erst danach." },
@@ -734,9 +735,25 @@ ${box("warn", "⚠️", "Rücküberprüfung nicht vergessen", "Am Ende prüfst d
     body: () => `
 <div class="md"><p>Die inhaltlich strukturierende QIA nach Kuckartz & Rädiker ist in vielen Abschlussarbeiten der Standard. Die Phasen kreisen um die Forschungsfrage – du gehst nicht stur im Kreis, sondern kehrst immer wieder zu ihr zurück. Tippe auf eine Phase.</p></div>
 ${vis("kreis")}
-${box("jq", "🪼", "Fallbezogene Zusammenfassungen", "Kuckartz empfiehlt thematische Fallzusammenfassungen je Kategorie und Fall. Genau dafür gibt es in jellyqda das <b>Summary Grid</b> (Code × Dokument).")}`,
+${box("jq", "🪼", "Fallbezogene Zusammenfassungen", "Kuckartz empfiehlt thematische Fallzusammenfassungen je Kategorie und Fall. Genau dafür gibt es in jellyqda das <b>Summary Grid</b> (Code × Dokument).")}
+${box("jq", "🪼", "Komplexe Analysen", "Phase 6 fragt nach Zusammenhängen zwischen Kategorien und Vergleichen von Gruppen. In jellyqda: die <b>Abfrage</b> (Codes mit UND / ODER / NICHT, nach Variablen) und die <b>Grafiken</b> (Überschneidungen, Code-Netzwerk, Dokument-Portraits).")}`,
     quiz: [
       { q: "Wo entstehen bei Kuckartz typischerweise die Subkategorien?", o: ["Vorab aus der Theorie", "Induktiv am Material nach dem ersten Kodierprozess", "Aus Worthäufigkeiten", "Erst beim Schreiben"], a: 1, ex: "Phase 4: Subkategorien werden induktiv am bereits grob kodierten Material gebildet." }
+    ] },
+  { id: "beziehungen", icon: "🕸️", color: "#60a5fa", title: "Zusammenhänge: Abfragen & Grafiken", blurb: "Welche Codes gemeinsam vorkommen – und was das (nicht) bedeutet.",
+    body: () => `
+<div class="md"><p>Ist das Material kodiert, ändern sich die Fragen: <b>Wo treffen zwei Themen aufeinander?</b> Sprechen Pflegekräfte anders über Belastung als Ärztinnen? Wie entfaltet sich ein Interview? jellyqda beantwortet das mit einer Abfrage und drei Grafiken – alle aus deinen Codings gebaut, alle mit einem Klick zurück zu den Textstellen.</p></div>
+<div class="tblwrap"><table class="tbl"><tr><th>Werkzeug</th><th>Frage</th><th>Gut für</th></tr>
+<tr><td><b>Abfrage</b> (UND / ODER / NICHT)</td><td>Welche Stellen enthalten A und B, aber nicht C – nur in Gruppe X?</td><td>Komplexe Analysen nach Kuckartz, Teilgruppen vergleichen, Fälle für Typen finden</td></tr>
+<tr><td><b>Überschneidungs-Heatmap</b></td><td>Welche Codes kommen wie oft gemeinsam vor (Segment, Dokument, überlappend)?</td><td>Überblick über Zusammenhänge, Trennschärfe der Kategorien prüfen</td></tr>
+<tr><td><b>Code-Netzwerk</b></td><td>Welche Codes bilden Gruppen?</td><td>Axiales Kodieren (Grounded Theory), erste thematische Landkarte (Braun & Clarke)</td></tr>
+<tr><td><b>Dokument-Portraits</b></td><td>Wie ist jedes Interview durch Codes gegliedert?</td><td>Fallvergleich, Gesprächsverlauf, typische vs. untypische Fälle</td></tr></table></div>
+${box("tip", "💡", "„Gemeinsam“ festlegen", "Derselbe Sprecherbeitrag (Segment) ist die übliche Wahl: nah genug für einen echten Zusammenhang. Dasselbe Dokument ist weit – in einem langen Interview kommt fast alles gemeinsam vor. Halte deine Wahl im Methodenteil fest.")}
+${box("warn", "⚠️", "Gemeinsam ist nicht ursächlich", "Wenn „Belastung“ und „Führung“ oft zusammen vorkommen, sagt das nichts über Ursache und Wirkung – vielleicht wurde einfach in einer Frage nach beidem gefragt. Zahlen zeigen, wo du lesen solltest; die Deutung kommt aus den Textstellen.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analyse → Abfrage</b> und <b>Grafiken</b> in der Werkzeugleiste. Treffer lassen sich als neuer Code speichern (ein Rückgängig-Schritt), jede Grafik ist ein SVG und erscheint im Bericht.")}`,
+    quiz: [
+      { q: "„Belastung“ und „Führung“ kommen in 14 Segmenten gemeinsam vor. Was folgt daraus?", o: ["Schlechte Führung verursacht Belastung", "Die beiden Themen kommen oft zusammen zur Sprache – diese Stellen lesen", "14 ist signifikant", "Die Codes sollten zusammengeführt werden"], a: 1, ex: "Gemeinsames Vorkommen ist ein Hinweis, kein Befund. Zelle anklicken, Stellen lesen, dann deuten." },
+      { q: "Du willst alle Stellen zu „Unterstützung“, aber ohne „Konflikte“, nur von Pflegekräften. Was nimmst du?", o: ["Worthäufigkeiten", "Abfrage mit ODER = Unterstützung, NICHT = Konflikte, Variable Rolle = Pflege", "Code-Netzwerk", "Stichwort im Kontext"], a: 1, ex: "Genau das ist die Kombination aus ODER/NICHT und Variablenfilter in der Abfrage." }
     ] },
   { id: "guete", icon: "✅", color: "#4ade80", title: "Gütekriterien & Reflexivität", blurb: "Wie qualitative Forschung überzeugt – ohne Reliabilitätskoeffizienten-Fetisch.",
     body: () => `
@@ -749,10 +766,18 @@ ${box("jq", "🪼", "Fallbezogene Zusammenfassungen", "Kuckartz empfiehlt themat
 <li><b>Relevanz</b> – was trägt die Studie bei?</li>
 <li><b>Reflektierte Subjektivität</b> – deine Rolle im Forschungsprozess.</li></ul></div>
 ${box("tip", "💡", "Konsensuelles Kodieren", "Zu zweit dieselben Interviews kodieren, Unterschiede besprechen und Kodierregeln schärfen. Das Gespräch über Abweichungen ist oft wertvoller als ein Übereinstimmungswert.")}
-${box("warn", "⚠️", "Intercoder-Übereinstimmung", "jellyqda berechnet derzeit keine Übereinstimmungskoeffizienten. Wenn deine Betreuung einen Wert verlangt: Codings als Tabelle exportieren und extern vergleichen – oder mit Betreuung klären, ob konsensuelles Kodieren genügt.")}
+<div class="md"><p><b>Intercoder-Übereinstimmung</b> – kodieren zwei Personen dasselbe Material gleich? Gängige Maße:</p></div>
+<div class="tblwrap"><table class="tbl"><tr><th>Maß</th><th>Was es tut</th><th>Faustregel</th></tr>
+<tr><td><b>Prozentuale Übereinstimmung</b></td><td>Anteil der Einheiten, die beide gleich kodiert haben</td><td>leicht lesbar, ignoriert aber den Zufall</td></tr>
+<tr><td><b>Cohens Kappa</b></td><td>zufallsbereinigte Übereinstimmung (zwei Personen)</td><td>ab .61 „substanziell“, ab .81 „fast vollkommen“ (Landis & Koch)</td></tr>
+<tr><td><b>Brennan & Prediger</b></td><td>Kappa mit gleichverteiltem Zufall – robust, wenn ein Code selten ist</td><td>wie Kappa</td></tr>
+<tr><td><b>Krippendorffs Alpha</b></td><td>zufallsbereinigt, kommt mit fehlenden Daten zurecht</td><td>≥ .80 verlässlich, ≥ .667 vorläufig (Krippendorff)</td></tr></table></div>
+${box("warn", "⚠️", "Seltene Codes, niedriges Kappa", "Ist ein Code sehr selten, kann Kappa niedrig sein, obwohl beide fast immer übereinstimmen. Schau auch auf die prozentuale Übereinstimmung und Brennan & Prediger – und berichte alle.")}
+${box("jq", "🪼", "In jellyqda", "<b>Analyse → Intercoder</b>: Blind-Kopie weitergeben, die Datei der zweiten Person zurückladen, alle vier Maße je Code und insgesamt sehen und die Abweichungen mit „Zeigen“ und „Übernehmen“ durchgehen. Die Ergebnisse stehen auch im Bericht.")}
 ${box("jq", "🪼", "Verfahrensdokumentation geschenkt", "Jede Aktion steht mit Zeitstempel im Protokoll: <code>qda_export(\"audit\")</code>. Codebuch, Kodierleitfaden und Memos landen im Bericht – ideal für Anhang und Methodenteil.")}`,
     quiz: [
-      { q: "Welches Kriterium prüft, ob Forschungsfrage, Methode und Auswertung zusammenpassen?", o: ["Relevanz", "Indikation", "Limitation", "Kohärenz"], a: 1, ex: "Indikation des Forschungsprozesses: Ist das Vorgehen dem Gegenstand angemessen?" }
+      { q: "Welches Kriterium prüft, ob Forschungsfrage, Methode und Auswertung zusammenpassen?", o: ["Relevanz", "Indikation", "Limitation", "Kohärenz"], a: 1, ex: "Indikation des Forschungsprozesses: Ist das Vorgehen dem Gegenstand angemessen?" },
+      { q: "Zwei Personen stimmen bei 96 % der Segmente überein, aber Kappa für einen seltenen Code ist nur .45. Warum?", o: ["Die Software hat sich verrechnet", "Kappa bereinigt den Zufall – bei seltenen Codes ist die erwartete Übereinstimmung sehr hoch", "96 % sind zu wenig", "Kappa funktioniert nur mit drei Personen"], a: 1, ex: "Bei einem seltenen Code ist „beide haben ihn nicht vergeben“ der Normalfall. Prozent, Kappa und Brennan & Prediger zusammen berichten und die Abweichungen anschauen." }
     ] },
   { id: "ethik", icon: "🔒", color: "#f87171", title: "Transkription, Datenschutz & Ethik", blurb: "Einwilligung, Pseudonymisierung und ein Transkriptformat, das jellyqda versteht.",
     body: () => `
@@ -780,6 +805,9 @@ const TOUR = [
   { t: "Transkripte importieren & Variablen", tag: "beide", img: [["03-dokumente-import.png", "Import per Klick oder Drag & Drop"]], txt: "Links bei <b>Dokumente</b> importieren (.txt, .md, .docx, .pdf). Der Text wird beim Import „eingefroren“ – Markierungen verrutschen nie. Variablen wie Rolle, Branche oder Altersgruppe brauchst du später für den Fallvergleich.",
     r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "speaker")\nqda_source_set_var(1, "Rolle", "Projektleitung")',
     tips: ["Variablen gleich beim Import anlegen – nachträglich für 20 Interviews ist mühsam.", "Pseudonymisieren <b>vor</b> dem Import: Der Text ist danach bewusst unveränderlich."] },
+  { t: "Offene Antworten aus Fragebögen", tag: "beide", img: [["45-fragebogen-import.png", "Fragebogen-Import: Spaltenrollen werden vorgeschlagen, mit Vorschau"]], txt: "Offene Antworten einer Online-Umfrage (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) als CSV oder Excel: <b>Fragebogen importieren</b> im Dokumente-Bereich. Jede befragte Person wird ein Dokument, jede offene Antwort ein Segment, ausgewählte Spalten (Alter, Studiengang …) werden Variablen. Auf Wunsch wird jede Antwort mit ihrer Frage vorcodiert.",
+    r: 'qda_survey_columns("umfrage.csv")             # welche Spalte ist was?\nqda_import_survey("umfrage.csv", code_questions = TRUE)',
+    tips: ["Kurze Antworten passen zu inhaltsanalytischen Verfahren (strukturierend, evaluativ) – weniger zu rekonstruktiven.", "Erneuter Import überspringt Personen, die schon da sind – Nachzügler kannst du einfach nachladen."] },
   { t: "Segmente prüfen", tag: "beide", img: [["09-segmentleiste.png", "Segmente teilen und zusammenführen"]], txt: "Segmente sind die Grundeinheiten deines Textes: nach Absätzen oder nach Sprecherwechseln (<code>[00:01:12] B: …</code>). Teilen und zusammenführen geht mit einem Klick in den Text.",
     r: 'qda_segments_set(1, "speaker")   # Regel für Dokument 1 ändern', tips: ["Offene Interviews: eher Absätze. Leitfadeninterviews: Sprecherwechsel."] },
   { t: "Codesystem aufbauen", tag: "de", img: [["05-codesystem.png", "Codebaum mit Codes, Subcodes und Faden"]], txt: "Im <b>Code System</b> mit „+ Code“ Hauptkategorien anlegen, darunter „+ Subcode“. Doppelklick benennt um, der Farbpunkt färbt die ganze Familie. Bei deduktivem Vorgehen entsteht hier dein Kategoriensystem aus Theorie oder Leitfaden.",
@@ -798,10 +826,16 @@ const TOUR = [
     r: 'qda_coding_set_summary(12, paraphrase = "Würde ohne Kolleginnen kündigen",\n                       generalization = "Team als Bindungsfaktor")', tips: ["Paraphrasen erscheinen im Bericht auch in der Randspalte neben dem Interview."] },
   { t: "Fälle vergleichen & zusammenfassen", tag: "beide", img: [["29-fallvergleich.png", "Fallvergleich in der Code-Matrix"], ["16-summary-grid.png", "Summary Grid: Zusammenfassung je Code und Dokument"]], txt: "<b>Code-Matrix</b> (Codes × Dokumente), bei „Spalten“ ein Fallvergleich nach Variable, z. B. Rolle. Das <b>Summary Grid</b> hält thematische Zusammenfassungen je Code und Fall – ideal für Kuckartz und Flick.",
     r: 'qda_matrix()\nqda_case_matrix("Rolle")\nqda_summary_set("Teamklima", 1, "B1 erlebt das Team als zentrale Ressource …")', tips: ["Matrixzahlen zeigen, wo du genauer lesen solltest – nicht, was „gilt“."] },
+  { t: "Abfragen: Codes mit UND / ODER / NICHT", tag: "beide", img: [["44-abfrage.png", "Abfrage: alle diese Codes, mindestens einer, keiner – nach Gruppen"]], txt: "<b>Analyse → Abfrage</b>: Welche Stellen enthalten <i>alle</i> von einigen Codes, <i>mindestens einen</i> von anderen und <i>keinen</i> aus einer dritten Gruppe – im selben Segment oder Dokument, auf Wunsch nur bei Dokumenten mit bestimmten Variablen („Belastung UND Führung, aber NICHT Familie, nur Pflegekräfte“). Treffer springen in den Text, lassen sich als Code speichern und als CSV herunterladen.",
+    r: 'qda_query(all = c("Belastung", "Führung"), none = "Familie",\n          vars = list(Rolle = "Pflege"))\ntreffer <- qda_query(any = c("Unterstützung", "Konflikte"))\nqda_query_to_code(treffer, "Teamerfahrungen")', tips: ["Ideal für die „komplexen Analysen“ nach Kuckartz und für den Vergleich von Teilgruppen.", "Eine Trefferliste ist eine Leseliste: erst die Stellen lesen, dann die Kombination deuten."] },
+  { t: "Grafiken: Überschneidungen, Netzwerk, Portraits", tag: "beide", img: [["38-grafiken-heatmap.png", "Code-Überschneidungen als Heatmap – Klick auf eine Zelle zeigt die Stellen"], ["39-grafiken-netzwerk.png", "Code-Netzwerk: Linien = Codes, die zusammen vorkommen"], ["40-grafiken-portraits.png", "Dokument-Portraits: jedes Interview als farbiger Streifen"]], txt: "<b>Grafiken</b> in der Werkzeugleiste: eine <b>Heatmap</b>, welche Codes gemeinsam vorkommen (selbes Segment, selbes Dokument oder überlappend), ein <b>Code-Netzwerk</b> und <b>Dokument-Portraits</b> – jedes Interview als Streifen in den Farben seiner Codes. Klicks führen zu den Stellen; alle Grafiken sind SVG und erscheinen auch im Bericht.",
+    r: 'qda_cooccurrence()                       # die Zahlen dahinter\nqda_plot_cooccurrence(file = "heatmap.svg")\nqda_plot_network(min_n = 2)\nqda_plot_portrait()', tips: ["Gemeinsames Vorkommen ist kein Ursache-Wirkungs-Zusammenhang – es zeigt, wo du genauer lesen solltest.", "Portraits machen den Verlauf eines Gesprächs sichtbar: Wo taucht ein Thema auf, wo verschwindet es?"] },
   { t: "Worthäufigkeiten & Stichwort im Kontext", tag: "in", img: [["30-worthaeufigkeiten.png", "Häufigste Wörter, ohne Füllwörter"], ["31-stichwort-im-kontext.png", "Stichwort im Kontext (KWIC)"]], txt: "<b>Analyse → Worthäufigkeiten</b> (auch nur innerhalb eines Codes) und <b>Stichwort im Kontext</b>: jedes Vorkommen eines Begriffs mit Text links und rechts. Ein Klick springt zur Stelle.",
     r: 'qda_words(n = 30, code = "Motivation")\nqda_kwic("Familie")', tips: ["Gut zum Entdecken von Feldbegriffen und zum Gegenprüfen – nicht als Ersatz für das Kodieren."] },
-  { t: "Bericht & Export", tag: "beide", img: [["33-bericht-randspalte-a4.png", "Bericht mit Randspalte, druckfertig auf A4"]], txt: "<b>Bericht</b> öffnet einen neuen Tab, druckfertig auf A4: Codesystem mit Häufigkeiten, Codebuch, Memos, codierte Stellen und alle Interviews mit Randspalte. Das <b>Export</b>-Menü liefert CSV, Excel und Word.",
-    r: 'qda_export("all")       # CSV/Excel/Word/HTML nach exports/\nqda_export("codebook")  # Codebuch für den Anhang', tips: ["Codebuch und Kodierleitfaden in den Anhang – das erfüllt gleich mehrere Gütekriterien."] },
+  { t: "Intercoder-Übereinstimmung", tag: "de", img: [["34-intercoder.png", "Übereinstimmung je Code: Prozent, Cohens Kappa, Krippendorffs Alpha"], ["35-intercoder-abweichungen.png", "Abweichungen nebeneinander – übernehmen oder besprechen"]], txt: "<b>Analyse → Intercoder</b>: <b>Blind-Kopie herunterladen</b> gibt einer zweiten Person dieselben Dokumente und dasselbe Codesystem samt Kodierleitfaden, aber ohne deine Codings. Sie kodiert unabhängig, du lädst ihre Datei zurück: jellyqda zeigt die Übereinstimmung je Code und insgesamt (Prozent, Cohens Kappa, Brennan & Prediger, Krippendorffs Alpha) und listet jede Abweichung mit „Zeigen“ und „Übernehmen“ für die Konsens-Kodierung.",
+    r: 'b <- qda_intercoder_copy("kodiererin_b.jellyqda")  # Blind-Kopie für Person B\n# … B kodiert in ihrer eigenen Kopie …\nqda_intercoder(b)                                    # Koeffizienten je Code\nqda_intercoder_diff(b)                               # die Abweichungen', tips: ["Die Kopie anlegen, wenn Codesystem und Leitfaden stehen – nach dem Probedurchlauf ist ein guter Zeitpunkt.", "Das Gespräch über Abweichungen schärft die Kodierregeln; der Koeffizient allein tut das nicht."] },
+  { t: "Bericht & Export", tag: "beide", img: [["41-bericht-dialog.png", "Bericht-Dialog: Übersicht oder vollständig"], ["33-bericht-randspalte-a4.png", "Bericht mit Randspalte, druckfertig auf A4"]], txt: "<b>Bericht</b> öffnet einen kleinen Dialog: eine <b>Übersicht</b> (Codesystem mit Häufigkeiten, Codebuch, Memos, codierte Stellen, Grafiken, Intercoder-Ergebnisse) oder den <b>vollständigen</b> Bericht mit allen Interviews und Randspalte – druckfertig auf A4, mit Fortschrittsbalken bei großen Projekten. Das <b>Export</b>-Menü liefert CSV, Excel, Word und <b>REFI-QDA (.qdpx)</b> für MAXQDA, ATLAS.ti, NVivo und QualCoder.",
+    r: 'qda_export("all")       # CSV/Excel/Word/HTML nach exports/\nqda_export("codebook")  # Codebuch für den Anhang\nqda_export("report", report_documents = FALSE)  # nur die Übersicht\nqda_export_qdpx()       # Austauschdatei für andere QDA-Software', tips: ["Die .qdpx-Datei ist auch ein gutes Langzeitarchiv deiner Analyse – ein offener Standard, nicht an jellyqda gebunden.", "Codebuch und Kodierleitfaden in den Anhang – das erfüllt gleich mehrere Gütekriterien."] },
   { t: "Rückgängig, Backup & Protokoll", tag: "start", img: [["17-rueckgaengig.png", "Rückgängig und Wiederholen für alles"]], txt: "<b>Strg+Z / Strg+Y</b> für alles. Backups automatisch alle 25 Aktionen und per Klick, als ZIP außerhalb des Projektordners. Das Protokoll hält jede Aktion mit Zeitstempel fest.",
     r: 'qda_backup()\nqda_export("audit")   # Protokoll für den Methodenteil', tips: ["Vor großen Umbauten (Zusammenführen, Autocode) kurz Strg+S – das legt einen Sicherungspunkt an."] }
 ];
@@ -810,8 +844,8 @@ const TOUR = [
 const CHECK = [
   { id: "vor", t: "Vor der Erhebung", em: "📝", items: ["Forschungsfrage(n) schriftlich und präzise formuliert", "Interviewform begründet gewählt (Kompass!)", "Sampling: Wer, wie viele, warum? Zugang geklärt", "Leitfaden entwickelt (SPSS-Prinzip) und im Pretest erprobt", "Einwilligungserklärung und Informationsblatt vorbereitet", "Aufnahmegerät getestet, Ersatz-Akku dabei", "Postskript-Vorlage bereit", "Vorwissen notiert (wird ein Projekt-Memo)"] },
   { id: "trans", t: "Transkription", em: "⌨️", items: ["Transkriptionsregeln festgelegt und notiert", "Einheitliche Sprecherkürzel (I, B1, B2 …)", "Zeitmarken im Format [hh:mm:ss] am Beitragsanfang", "Namen, Orte, Organisationen pseudonymisiert", "Zuordnungsliste getrennt und sicher gespeichert", "Transkript gegen Audio korrekturgehört"] },
-  { id: "ana", t: "Analyse in jellyqda", em: "🪼", items: ["Projekt angelegt, Transkripte importiert", "Dokument-Variablen (Rolle, Gruppe …) gesetzt", "Postskripte als Dokument-Memos übernommen", "Analyseeinheiten festgelegt", "Kategoriensystem mit Kodierleitfaden dokumentiert", "Probekodierung gemacht und Leitfaden überarbeitet", "Methodische Entscheidungen in Projekt-Memos festgehalten", "Material vollständig kodiert (Fortschritt: qda_stats())", "Backup an einem zweiten Ort"] },
-  { id: "bericht", t: "Bericht & Methodenteil", em: "📄", items: ["Vorgehen Schritt für Schritt beschrieben (Verfahren + Quelle)", "Herkunft der Kategorien offengelegt (deduktiv/induktiv)", "Codebuch und Kodierleitfaden im Anhang", "Befunde mit Zitaten belegt (Interview, Absatz/Zeitmarke)", "Häufigkeiten vorsichtig interpretiert", "Grenzen der Studie benannt", "Eigene Rolle reflektiert"] }
+  { id: "ana", t: "Analyse in jellyqda", em: "🪼", items: ["Projekt angelegt, Transkripte importiert", "Dokument-Variablen (Rolle, Gruppe …) gesetzt", "Postskripte als Dokument-Memos übernommen", "Analyseeinheiten festgelegt", "Kategoriensystem mit Kodierleitfaden dokumentiert", "Probekodierung gemacht und Leitfaden überarbeitet", "Intercoder-Prüfung oder konsensuelles Kodieren an einem Teil des Materials", "Methodische Entscheidungen in Projekt-Memos festgehalten", "Material vollständig kodiert (Fortschritt: qda_stats())", "Backup an einem zweiten Ort"] },
+  { id: "bericht", t: "Bericht & Methodenteil", em: "📄", items: ["Vorgehen Schritt für Schritt beschrieben (Verfahren + Quelle)", "Herkunft der Kategorien offengelegt (deduktiv/induktiv)", "Codebuch und Kodierleitfaden im Anhang", "Intercoder-Übereinstimmung mit Vorgehen berichtet (oder konsensuelles Kodieren beschrieben)", "Projekt als REFI-QDA-Datei (.qdpx) archiviert", "Befunde mit Zitaten belegt (Interview, Absatz/Zeitmarke)", "Häufigkeiten vorsichtig interpretiert", "Grenzen der Studie benannt", "Eigene Rolle reflektiert"] }
 ];
 const GLOSS = [
   ["Abduktion", "Schluss von einem überraschenden Befund auf eine neue erklärende Hypothese, die dann am Material geprüft wird."],
@@ -820,6 +854,14 @@ const GLOSS = [
   ["Axiales Kodieren", "Grounded Theory: Beziehungen zwischen Kategorien rund um eine Achsenkategorie herausarbeiten."],
   ["Code", "Etikett für eine Textstelle. In jellyqda: Codes und Subcodes im Codebaum."],
   ["Coding", "Eine konkrete Zuordnung von Code und Textstelle."],
+  ["Code-Netzwerk", "Grafik mit Codes als Punkten und gemeinsamem Vorkommen als Linien; zeigt Gruppen von Kategorien."],
+  ["Cohens Kappa", "Zufallsbereinigte Übereinstimmung zweier Personen; ab etwa .61 „substanziell“ (Landis & Koch)."],
+  ["Dokument-Portrait", "Jedes Dokument als Streifen in den Farben seiner Codes, vom Anfang bis zum Ende."],
+  ["Konsensuelles Kodieren", "Zwei oder mehr Personen kodieren, besprechen jede Abweichung und einigen sich auf eine Fassung."],
+  ["Krippendorffs Alpha", "Zufallsbereinigtes Übereinstimmungsmaß; ≥ .80 gilt als verlässlich, ≥ .667 als vorläufig."],
+  ["Abfrage", "Suche nach Textstellen über eine Kombination von Codes: alle (UND), mindestens einer (ODER), keiner (NICHT); in jellyqda auch nach Variablen."],
+  ["REFI-QDA", "Offener Austauschstandard für QDA-Projekte (.qdpx); jellyqda exportiert für MAXQDA, ATLAS.ti, NVivo und QualCoder."],
+  ["Überschneidung", "Zwei Codes an derselben Einheit (Segment, Dokument) oder an überlappenden Stellen. In jellyqda: Heatmap und Code-Netzwerk unter Grafiken."],
   ["Deduktiv", "Kategorien werden vorab aus Theorie, Forschungsstand oder Leitfaden abgeleitet und am Material angewendet."],
   ["Deutungswissen", "Subjektive Relevanzen, Sichtweisen und Interpretationen von Expert:innen – Gegenstand des theoriegenerierenden Experteninterviews."],
   ["Erzählaufforderung", "Offene Frage, die eine Erzählung anregen soll („Erzählen Sie doch mal …“)."],
@@ -828,7 +870,7 @@ const GLOSS = [
   ["Grounded Theory", "Forschungsstil, in dem Theorie im ständigen Vergleich aus den Daten entwickelt wird (Glaser & Strauss)."],
   ["In-vivo-Code", "Code, dessen Name ein Begriff der Befragten selbst ist."],
   ["Induktiv", "Kategorien entstehen schrittweise aus dem Material."],
-  ["Intercoder-Übereinstimmung", "Maß, wie ähnlich zwei Personen kodieren. Alternative: konsensuelles Kodieren mit Diskussion der Abweichungen."],
+  ["Intercoder-Übereinstimmung", "Maß, wie ähnlich zwei Personen kodieren (Prozent, Kappa, Alpha). In jellyqda: Analyse → Intercoder mit einer Blind-Kopie."],
   ["Kategorie", "Begriff, der mehrere Textstellen unter einem gemeinsamen Gesichtspunkt bündelt. Oft synonym zu Code verwendet."],
   ["Kodierleitfaden", "Tabelle mit Definition, Ankerbeispiel und Kodierregel je Kategorie."],
   ["Kodierregel", "Regel zur Abgrenzung bei Grenzfällen zwischen Kategorien."],
@@ -864,6 +906,10 @@ const LIT = {
   braun: "Braun, V. & Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101.",
   bohnsack: "Bohnsack, R. (2014). <i>Rekonstruktive Sozialforschung. Einführung in qualitative Methoden</i> (9. Aufl.). Budrich.",
   steinke: "Steinke, I. (1999). <i>Kriterien qualitativer Forschung</i>. Juventa.",
+  cohen: "Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37–46.",
+  brennan: "Brennan, R. L. & Prediger, D. J. (1981). Coefficient kappa: Some uses, misuses, and alternatives. <i>Educational and Psychological Measurement, 41</i>(3), 687–699.",
+  krippendorff: "Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4. Aufl.). Sage.",
+  landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174.",
   dresing: "Dresing, T. & Pehl, T. (2018). <i>Praxisbuch Interview, Transkription & Analyse</i> (8. Aufl.). Eigenverlag, Marburg.",
   kruse: "Kruse, J. (2015). <i>Qualitative Interviewforschung. Ein integrativer Ansatz</i> (2. Aufl.). Beltz Juventa."
 };
@@ -943,7 +989,7 @@ const VISTX = {
   karte: { aria: "Landkarte der Auswertungsverfahren", x: ["◀ deduktiv", "induktiv ▶"], y: ["beschreibend ▶", "◀ rekonstruktiv"], cap: "Tippe auf einen Punkt, um das Verfahren zu sehen." },
   prozess: { P: [["Fragestellung & Vorwissen", "Frage präzisieren, Vorwissen offenlegen", "Projekt-Memo"], ["Sampling & Feldzugang", "Wer, wie viele, warum?", ""], ["Leitfaden & Pretest", "SPSS-Prinzip, Probeinterview", ""], ["Erhebung", "Interview + Postskript", "Dokument-Memo"],
       ["Transkription", "Regeln, Pseudonymisierung, Zeitmarken", ""], ["Import & Segmente", "Text einfrieren, Variablen", "Import"], ["Kodieren & Kategorien", "deduktiv / induktiv", "Codebaum, Kodierleitfaden"], ["Interpretieren", "Memos, Zusammenfassungen", "Memos, Mayring, Summary Grid"],
-      ["Fallübergreifend analysieren", "Vergleiche, Muster, Typen", "Matrix, Fallvergleich, KWIC"], ["Bericht & Methodenteil", "belegen, dokumentieren", "Bericht, Protokoll, Codebuch"]],
+      ["Fallübergreifend analysieren", "Vergleiche, Muster, Typen", "Matrix, Abfrage, Grafiken"], ["Bericht & Methodenteil", "belegen, dokumentieren", "Bericht, Protokoll, REFI-QDA"]],
     loop: "↻ Bei Grounded Theory wechseln sich Erhebung und Auswertung ab (theoretisches Sampling)." },
   baum: { T: [["#E69F00", "Berufsweg", 12, [["KMU", 7], ["Konzern", 4]]], ["#009E73", "Teamklima", 18, [["Unterstützung", 11], ["Konflikte", 5]]], ["#CC79A7", "Motivation", 9, [["intrinsisch", 6], ["extrinsisch", 3]]]],
     cap: "So sieht der Codebaum in jellyqda aus: Hauptcode voll gefärbt, Subcodes mit Rahmen am farbigen Faden. Σ zählt die Codings inklusive Subcodes." },
@@ -956,7 +1002,7 @@ const VISTX = {
     cap: ["Vier Textstellen aus einem (fiktiven) Interview.", "Z1 Paraphrase: Inhalt knapp in eigenen Worten, ohne Ausschmückungen.", "Z2 Generalisierung: auf ein einheitliches Abstraktionsniveau heben. Die beiden letzten Stellen werden gleich!", "Z3/Z4 Reduktion: Bedeutungsgleiches streichen, Ähnliches bündeln – aus vier Stellen werden drei Kategorien. In jellyqda: das sind deine Codes."] },
   kreis: { P: [["Initiierende Textarbeit", "Lesen, wichtige Stellen markieren, Memos und erste Fallzusammenfassungen schreiben.", "Memos, Dokument-Memos"], ["Hauptkategorien entwickeln", "Meist aus Forschungsfrage, Theorie und Leitfaden.", "+ Code, Kodierleitfaden"], ["Erster Kodierprozess", "Das gesamte Material mit den Hauptkategorien kodieren.", "Kodier-Leiste, Strg+1…9"],
       ["Subkategorien induktiv bilden", "Alle Stellen einer Hauptkategorie zusammenstellen und Subkategorien am Material bilden.", "Codings eines Codes, + Subcode, In vivo"], ["Zweiter Kodierprozess", "Das Material mit dem ausdifferenzierten System erneut kodieren.", "Umkodieren in der Coding-Leiste"],
-      ["Einfache & komplexe Analysen", "Kategorienbasiert, fallbezogen, Zusammenhänge, Fallvergleiche.", "Matrix, Fallvergleich, Summary Grid"], ["Verschriftlichen & dokumentieren", "Ergebnisse darstellen, Vorgehen nachvollziehbar machen.", "Bericht, Codebuch, Protokoll"]],
+      ["Einfache & komplexe Analysen", "Kategorienbasiert, fallbezogen, Zusammenhänge, Fallvergleiche.", "Matrix, Abfrage, Grafiken"], ["Verschriftlichen & dokumentieren", "Ergebnisse darstellen, Vorgehen nachvollziehbar machen.", "Bericht, Codebuch, Protokoll"]],
     center: ["Forschungs-", "frage(n)"], phase: "Phase ", aria: "Sieben Phasen nach Kuckartz" },
   transkript: '<div class="transcript">' +
     '<div><span class="ts">[00:01:12]</span> <span class="sp">I:</span> Erzählen Sie doch mal, wie Sie zu <span class="ps">[Firma A]</span> gekommen sind.</div>' +
@@ -986,6 +1032,7 @@ function PLAN(sel) {
     L.push({ t: "Kategoriensystem aus der Theorie anlegen", d: "Hauptkategorien und ggf. Ausprägungen als Subcodes. Eine Restkategorie „Sonstiges“ für Unerwartetes.", r: 'qda_code_add("Kategorie A")\nqda_code_add("Ausprägung 1", parent = "Kategorie A")\nqda_code_add("Sonstiges")' });
     L.push({ t: "Kodierleitfaden schreiben", d: "Definition, Ankerbeispiel, Kodierregel für jede Kategorie (Buch-Symbol).", r: 'qda_code_guide("Kategorie A", definition = "…", rule = "…")' });
     L.push({ t: "Probedurchlauf & Überarbeitung", d: "10–50 % des Materials kodieren, Kategorien und Regeln schärfen. Änderungen in einem Code-Memo begründen." });
+    L.push({ t: "Intercoder-Prüfung", d: "Eine zweite Person kodiert das Probematerial in einer Blind-Kopie; vergleichen, Abweichungen besprechen, Leitfaden schärfen.", r: 'b <- qda_intercoder_copy("kodiererin_b.jellyqda")\nqda_intercoder(b)\nqda_intercoder_diff(b)' });
     L.push({ t: "Hauptdurchlauf", d: "Alles kodieren. Suchtreffer-Codieren nur mit anschließender Durchsicht." });
   } else if (sel.lg === "in") {
     L.push({ t: "Initiierende Textarbeit", d: "Erstes Interview langsam lesen, Auffälliges als Textstellen-Memo (Strg+M)." });
@@ -998,6 +1045,7 @@ function PLAN(sel) {
     L.push({ t: "Erster Kodierdurchlauf", d: "Ganzes Material grob mit den Hauptkategorien kodieren (Strg+1…9)." });
     L.push({ t: "Subkategorien am Material bilden", d: "Codings einer Hauptkategorie durchsehen, Subcodes bilden (In vivo, + Subcode). Im Code-Memo: „induktiv gebildet“." });
     L.push({ t: "Kodierleitfaden & zweiter Durchlauf", d: "Leitfaden für das finale System, dann umkodieren in der Coding-Leiste.", r: 'qda_code_guide("Subkategorie", definition = "…", rule = "…")\nqda_coding_recode(12, "Subkategorie")' });
+    L.push({ t: "Übereinstimmung prüfen (optional)", d: "Wenn deine Betreuung es verlangt: Eine zweite Person kodiert einen Teil des Materials in einer Blind-Kopie; Abweichungen besprechen.", r: 'b <- qda_intercoder_copy("kodiererin_b.jellyqda")\nqda_intercoder(b)' });
   } else {
     L.push({ t: "Sequenzen markieren", d: "Codes als Lesezeichen nutzen (z. B. „Erzählung“, „Argumentation“, „Eingangspassage“) – nicht als Ergebnis." });
     L.push({ t: "Interpretieren in Memos", d: "Jede Interpretation als Textstellen-Memo direkt an der Sequenz." });
@@ -1005,7 +1053,8 @@ function PLAN(sel) {
   }
   if (["kuckartz_s", "flick", "kuckartz_t"].includes(sel.pr)) L.push({ t: "Fallzusammenfassungen", d: "Summary Grid: je Kategorie und Fall eine thematische Zusammenfassung.", r: 'qda_summary_set("Hauptkategorie", 1, "…")' });
   L.push({ t: "Fallübergreifend auswerten", d: "Code-Matrix, Fallvergleich nach Variablen, Zitate sammeln.", r: 'qda_matrix()\nqda_case_matrix("Rolle")\nqda_segments("Kategorie A")' });
-  L.push({ t: "Dokumentieren", d: "Bericht, Codebuch und Protokoll für Anhang und Methodenteil; Backup an zweitem Ort.", r: 'qda_export("all")\nqda_export("audit")\nqda_backup()' });
+  if (["kuckartz_s", "kuckartz_t", "gt", "thema", "flick"].includes(sel.pr)) L.push({ t: "Zusammenhänge zwischen Kategorien", d: "Abfrage nach Code-Kombinationen (UND / ODER / NICHT, nach Gruppen); Überschneidungen, Code-Netzwerk und Dokument-Portraits als Hinweise – dann die Stellen lesen.", r: 'qda_query(all = c("Kategorie A", "Kategorie B"))\nqda_plot_network(min_n = 2)\nqda_plot_portrait()' });
+  L.push({ t: "Dokumentieren", d: "Bericht, Codebuch und Protokoll für Anhang und Methodenteil; Backup an zweitem Ort, REFI-QDA-Datei als offenes Archiv.", r: 'qda_export("all")\nqda_export("audit")\nqda_backup()\nqda_export_qdpx()' });
   return L;
 }
 
@@ -1016,7 +1065,9 @@ function METHOD(sel) {
     "Die Interviews waren " + st.name.toLowerCase().replace(" (", ", ").replace(")", "") + " angelegt und dauerten zwischen [x] und [y] Minuten. " +
     "Sie wurden aufgezeichnet, nach [Transkriptionsregeln] transkribiert und pseudonymisiert. " +
     "Die Auswertung erfolgte " + lgTxt + ", orientiert an der " + pr.name + " nach " + pr.by + ". " +
-    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.7.0). Kodierleitfaden, Memos und ein vollständiges Änderungsprotokoll der Analyse sind im Anhang dokumentiert.";
+    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.9.4). " +
+    (sel.lg === "de" || sel.lg === "mix" ? "Die Intercoder-Übereinstimmung wurde an [n] Interviews geprüft, die eine zweite Person unabhängig kodierte (Cohens κ = [x], Krippendorffs α = [x]); Abweichungen wurden besprochen und der Kodierleitfaden überarbeitet. " : "") +
+    "Kodierleitfaden, Memos und ein vollständiges Änderungsprotokoll der Analyse sind im Anhang dokumentiert.";
 }
 
 /* ---------- Zustand (nur localStorage, keine Cookies) ---------- */
@@ -1406,7 +1457,8 @@ function vMore(sub) {
 function glossList(q) {
   const ql = q.trim().toLowerCase();
   const hl = (s) => ql ? esc(s).replace(new RegExp("(" + ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>") : esc(s);
-  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql));
+  const r = GLOSS.filter((g) => !ql || (g[0] + " " + g[1]).toLowerCase().includes(ql))
+    .sort((a, b) => a[0].localeCompare(b[0], UI.lang, { sensitivity: "base" }));
   return r.length ? r.map((g) => '<div class="gl"><b>' + hl(g[0]) + "</b><div>" + hl(g[1]) + "</div></div>").join("") : '<div class="gl muted">' + UI.more.noHit + "</div>";
 }
 
