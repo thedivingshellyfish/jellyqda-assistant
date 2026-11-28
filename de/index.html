@@ -387,7 +387,7 @@ table.heat th .cchip { font-size: 10.5px; }
 .blk i.none { background: var(--card); }
 
 /* Intercoder calculator */
-.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(20px, 1fr)); gap: 4px; align-items: center; margin-top: 10px; }
+.icgrid { display: grid; grid-template-columns: auto repeat(var(--n), minmax(0, 1fr)); gap: 3px; align-items: center; margin-top: 10px; }
 .ich { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: center; }
 .icr { font-size: 12px; font-weight: 750; padding-right: 4px; white-space: nowrap; }
 .icc { height: 30px; border-radius: 7px; border: 1.5px solid var(--line2); background: var(--card); color: #04261a; font-weight: 900; cursor: pointer; padding: 0; }
@@ -407,6 +407,48 @@ table.heat th .cchip { font-size: 10.5px; }
 .crit button span { font-size: 18px; }
 
 @media print { .use { grid-template-columns: 1fr; } .qc, .hc, .icc, .bar, .crit button, .phases button { cursor: default; } }
+
+/* jellyqda Assistant :: css/05-diagrams-team.css
+   Diagrams for jellyqda 0.10 (js/08-diagrams-team.js): cases, team work,
+   pseudonymisation. Joined in file-name order by build.py into the <style>
+   of each page (after 05-diagrams-analysis.css). */
+
+/* Cases: documents as boxes, parts coloured by their case */
+.fadocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0 8px; }
+.fadoc { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 30px; font-size: 13px; }
+.fadoc[style*="--fc"] { border: 2px solid var(--fc); }
+.fadoc b { display: block; font-size: 12.5px; word-break: break-all; }
+.facase { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 999px; color: #10131f; background: var(--fc); }
+.faturns { display: grid; gap: 4px; margin-top: 8px; }
+.faturn { display: block; padding: 4px 8px; border-radius: 8px; border-left: 4px solid var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--card)); font-size: 12.5px; }
+.faturn i { font-style: normal; font-weight: 800; }
+.falegend { display: flex; flex-wrap: wrap; gap: 6px; }
+.famx td, .famx th { text-align: center; }
+.famx td:first-child { text-align: left; }
+
+/* Team work: two columns of items, badges after merging */
+.tmcols { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 6px; align-items: start; margin-top: 12px; }
+.tmcols > .tmcol:only-child { grid-column: 1 / -1; }
+.tmcol { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.tmcol h4 { margin: 0 0 6px; font-size: 13px; }
+.tmcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+.tmcol li { padding: 4px 6px; border-radius: 8px; background: var(--card2); }
+.tmcol li.new { background: color-mix(in srgb, var(--good) 14%, var(--card2)); }
+.tmcol li.conf { background: color-mix(in srgb, var(--warn) 18%, var(--card2)); }
+.tmarrow { align-self: center; text-align: center; font-size: 20px; color: var(--muted); }
+.tmbadge { float: right; font-size: 10.5px; font-weight: 800; padding: 0 7px; border-radius: 999px; background: var(--line); color: var(--text2); }
+.tmbadge.new { background: var(--good); color: #04261a; }
+.tmbadge.conf { background: var(--warn); color: #2a1d00; }
+@media (max-width: 520px) { .tmcols { grid-template-columns: 1fr; } .tmarrow { transform: rotate(90deg); } }
+
+/* Pseudonymisation: key list in, transcript out */
+.pskey { width: 100%; box-sizing: border-box; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-text);
+  border: 1px solid var(--line2); border-radius: 12px; padding: 8px 10px; resize: vertical; }
+.psopts { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 4px; }
+mark.psrep { background: color-mix(in srgb, var(--good) 30%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; font-weight: 700; }
+
+/* long code in hint boxes must not widen the page on phones */
+.box code { overflow-wrap: anywhere; }
 
 /* jellyqda Assistant :: css/06-chrome.css
    Checklists, search, settings, tab bar, reduced motion, storage notice.
@@ -562,7 +604,7 @@ const UI = {
     heroText: "Der Kompass führt dich von deiner Forschungsfrage über die Interviewform bis zum passenden Auswertungsverfahren – und zeigt, was das in jellyqda bedeutet.",
     kpi: ["Grundlagen", "jellyqda-Schritte", "Checklisten"], start: " Kompass starten", cont: " Kompass fortsetzen", seePlan: " Fahrplan ansehen",
     startWith: "Womit möchtest du anfangen?",
-    tiles: [["Forschungs-Kompass", "Interviewform, Offenheit, Logik, Verfahren – mit Passungs-Check und Fahrplan als A4-PDF."], ["Grundlagen", "Induktiv & deduktiv, Mayring, Kuckartz, Abfragen, Grafiken, Intercoder, Gütekriterien – zum Ausprobieren und mit Mini-Quiz."], ["jellyqda Schritt für Schritt", "Von der Installation bis zum A4-Bericht – mit Screenshots und R-Code."], ["Checklisten", "Vor der Erhebung, Transkription, Analyse, Methodenteil."]],
+    tiles: [["Forschungs-Kompass", "Interviewform, Offenheit, Logik, Verfahren – mit Passungs-Check und Fahrplan als A4-PDF."], ["Grundlagen", "Induktiv & deduktiv, Mayring, Kuckartz, Fälle, Abfragen, Grafiken, Intercoder, Teamarbeit, Gütekriterien – zum Ausprobieren und mit Mini-Quiz."], ["jellyqda Schritt für Schritt", "Von der Installation bis zum A4-Bericht – mit Screenshots und R-Code."], ["Checklisten", "Vor der Erhebung, Transkription, Analyse, Methodenteil."]],
     faq: "Beliebte Fragen",
     faqs: [["#/basics/intercoder", "🤝", "Intercoder-Übereinstimmung – brauche ich das?", "mit Kappa-Rechner zum Ausprobieren"], ["#/basics/logik", "🔁", "Induktiv oder deduktiv – was passt zu mir?", "mit interaktivem Schaubild"], ["#/basics/interviews", "🎙️", "Offen, halboffen, leitfadengestützt – was ist der Unterschied?", "Interviewformen im Überblick"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz oder Meuser & Nagel?", "Verfahren-Landkarte"], ["#/basics/mayring", "🪜", "Wie geht Paraphrase → Generalisierung → Reduktion?", "zum Durchklicken"], ["#/more/glossar", "🔤", "Was heißt eigentlich …?", " Begriffe im Glossar"]]
   },
@@ -864,6 +906,9 @@ const TOUR = [
   { id: "import", t: "Transkripte importieren & Variablen", tag: "beide", img: [["03-dokumente-import.png", "Import per Klick oder Drag & Drop"]], txt: "Links bei <b>Dokumente</b> importieren (.txt, .md, .docx, .pdf). Der Text wird beim Import „eingefroren“ – Markierungen verrutschen nie. Variablen wie Rolle, Branche oder Altersgruppe brauchst du später für den Fallvergleich.",
     r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "speaker")\nqda_source_set_var(1, "Rolle", "Projektleitung")',
     tips: ["Leg Variablen gleich beim Import an – nachträglich für 20 Interviews ist das mühsam.", "Pseudonymisiere <b>vor</b> dem Import: Der Text ist danach bewusst unveränderlich."] },
+  { id: "pseudo", t: "Pseudonymisieren beim Import", tag: "start", img: [["50-pseudonymisieren.png", "Zuordnungsliste mit Vorschau der Treffer"]], txt: "Unter dem Import-Knopf: <b>Pseudonymisieren …</b>. Trag eine Zeile je Name ein (<code>Anna Schmidt = [Person A]</code>) oder lade eine Liste als CSV/Excel. Wählst du vorher die Transkripte aus, zeigt der Dialog, wie oft jeder Name ersetzt wird. Solange der grüne Hinweis zu sehen ist, ersetzt jeder Import die Namen – im Text und im Dokumentnamen –, bevor der Text eingefroren wird.",
+    r: 'key <- qda_pseudonyms("zuordnung.csv")      # oder c("Anna Schmidt" = "[Person A]", ...)\nqda_pseudonymise_preview("interview_01.docx", key)\nqda_import("interview_01.docx", pseudonyms = key)',
+    tips: ["Die Liste wird nicht im Projekt gespeichert und die Originaldateien werden nicht kopiert – bewahre deine Zuordnungsliste getrennt und sicher auf.", "Ein Name mit 0 Treffern? Vielleicht anders geschrieben – oder schon Teil eines längeren Namens."] },
   { id: "survey", t: "Offene Antworten aus Fragebögen", tag: "beide", img: [["45-fragebogen-import.png", "Fragebogen-Import: Spaltenrollen werden vorgeschlagen, mit Vorschau"]], txt: "Offene Antworten einer Online-Umfrage (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) als CSV oder Excel: <b>Fragebogen importieren</b> im Dokumente-Bereich. Jede befragte Person wird ein Dokument, jede offene Antwort ein Segment, ausgewählte Spalten (Alter, Studiengang …) werden Variablen. Auf Wunsch wird jede Antwort mit ihrer Frage vorcodiert.",
     r: 'qda_survey_columns("umfrage.csv")             # welche Spalte ist was?\nqda_import_survey("umfrage.csv", code_questions = TRUE)',
     tips: ["Kurze Antworten passen zu inhaltsanalytischen Verfahren (strukturierend, evaluativ) – weniger zu rekonstruktiven.", "Erneuter Import überspringt Personen, die schon da sind – Nachzügler kannst du einfach nachladen."] },
@@ -885,6 +930,9 @@ const TOUR = [
     r: 'qda_coding_set_summary(12, paraphrase = "Würde ohne Kolleginnen kündigen",\n                       generalization = "Team als Bindungsfaktor")', tips: ["Paraphrasen erscheinen im Bericht auch in der Randspalte neben dem Interview."] },
   { id: "compare", t: "Fälle vergleichen & zusammenfassen", tag: "beide", img: [["29-fallvergleich.png", "Fallvergleich in der Code-Matrix"], ["16-summary-grid.png", "Summary Grid: Zusammenfassung je Code und Dokument"]], txt: "<b>Code-Matrix</b> (Codes × Dokumente), bei „Spalten“ ein Fallvergleich nach Variable, z. B. Rolle. Das <b>Summary Grid</b> hält thematische Zusammenfassungen je Code und Fall – ideal für Kuckartz und Flick.",
     r: 'qda_matrix()\nqda_case_matrix("Rolle")\nqda_summary_set("Teamklima", 1, "B1 erlebt das Team als zentrale Ressource …")', tips: ["Matrixzahlen zeigen, wo du genauer lesen solltest – nicht, was „gilt“."] },
+  { id: "cases", t: "Fälle: mehr als ein Dokument", tag: "beide", img: [["47-faelle.png", "Fälle anlegen, Dokumente und Stellen zuordnen, Fallvariablen"], ["48-matrix-faelle.png", "Code-Matrix nach einer Fallvariable"]], txt: "Ist eine Person zweimal interviewt worden oder sprechen mehrere Personen in einem Gruppeninterview, leg <b>Fälle</b> an: <b>Fälle …</b> im Dokumente-Bereich. Ein Fall bündelt ganze Dokumente oder Textstellen und hat eigene Variablen. In der Code-Matrix wählst du dann „Fälle“ oder „Fallvariable: …“ als Spalten.",
+    r: 'qda_cases_from_speakers("gruppe_1.txt")     # Gruppeninterview: ein Fall je Sprecher*in\nqda_cases_from_variable("Person")            # mehrere Interviews je Person\nqda_case_set_var("P1", "Standort", "Nord")\nqda_case_matrix("Standort", unit = "case")',
+    tips: ["„Ein Fall je Sprecher*in“ setzt voraus, dass das Dokument nach Sprecherwechseln eingeteilt ist.", "Abfragen lassen sich auf Fälle beschränken: <code>qda_query(..., case = \"P1\")</code>."] },
   { id: "query", t: "Abfragen: Codes mit UND / ODER / NICHT", tag: "beide", img: [["44-abfrage.png", "Abfrage: alle diese Codes, mindestens einer, keiner – nach Gruppen"]], txt: "<b>Analyse → Abfrage</b>: Welche Stellen enthalten <i>alle</i> von einigen Codes, <i>mindestens einen</i> von anderen und <i>keinen</i> aus einer dritten Gruppe – im selben Segment oder Dokument, auf Wunsch nur bei Dokumenten mit bestimmten Variablen („Belastung UND Führung, aber NICHT Familie, nur Pflegekräfte“). Treffer springen in den Text, lassen sich als Code speichern und als CSV herunterladen.",
     r: 'qda_query(all = c("Belastung", "Führung"), none = "Familie",\n          vars = list(Rolle = "Pflege"))\ntreffer <- qda_query(any = c("Unterstützung", "Konflikte"))\nqda_query_to_code(treffer, "Teamerfahrungen")', tips: ["Ideal für die „komplexen Analysen“ nach Kuckartz und für den Vergleich von Teilgruppen.", "Eine Trefferliste ist eine Leseliste: Lies erst die Stellen, dann deute die Kombination."] },
   { id: "graphics", t: "Grafiken: Überschneidungen, Netzwerk, Portraits", tag: "beide", img: [["38-grafiken-heatmap.png", "Code-Überschneidungen als Heatmap – Klick auf eine Zelle zeigt die Stellen"], ["39-grafiken-netzwerk.png", "Code-Netzwerk: Linien = Codes, die zusammen vorkommen"], ["40-grafiken-portraits.png", "Dokument-Portraits: jedes Interview als farbiger Streifen"]], txt: "<b>Grafiken</b> in der Werkzeugleiste: eine <b>Heatmap</b>, welche Codes gemeinsam vorkommen (selbes Segment, selbes Dokument oder überlappend), ein <b>Code-Netzwerk</b> und <b>Dokument-Portraits</b> – jedes Interview als Streifen in den Farben seiner Codes. Klicks führen zu den Stellen; alle Grafiken sind SVG und erscheinen auch im Bericht.",
@@ -893,6 +941,9 @@ const TOUR = [
     r: 'qda_words(n = 30, code = "Motivation")\nqda_kwic("Familie")', tips: ["Gut zum Entdecken von Feldbegriffen und zum Gegenprüfen – nicht als Ersatz für das Kodieren."] },
   { id: "intercoder", t: "Intercoder-Übereinstimmung", tag: "de", img: [["34-intercoder.png", "Übereinstimmung je Code: Prozent, Cohens Kappa, Krippendorffs Alpha"], ["35-intercoder-abweichungen.png", "Abweichungen nebeneinander – übernehmen oder besprechen"]], txt: "<b>Analyse → Intercoder</b>: <b>Blind-Kopie herunterladen</b> gibt einer zweiten Person dieselben Dokumente und dasselbe Codesystem samt Kodierleitfaden, aber ohne deine Codings. Sie kodiert unabhängig, du lädst ihre Datei zurück: jellyqda zeigt die Übereinstimmung je Code und insgesamt (Prozent, Cohens Kappa, Brennan & Prediger, Krippendorffs Alpha) und listet jede Abweichung mit „Zeigen“ und „Übernehmen“ für die Konsens-Kodierung.",
     r: 'b <- qda_intercoder_copy("kodiererin_b.jellyqda")  # Blind-Kopie für Person B\n# … B kodiert in ihrer eigenen Kopie …\nqda_intercoder(b)                                    # Koeffizienten je Code\nqda_intercoder_diff(b)                               # die Abweichungen', tips: ["Leg die Kopie an, wenn Codesystem und Leitfaden stehen – nach dem Probedurchlauf ist ein guter Zeitpunkt.", "Das Gespräch über Abweichungen schärft die Kodierregeln; der Koeffizient allein tut das nicht."] },
+  { id: "team", t: "Teamarbeit: Projekte zusammenführen", tag: "beide", img: [["49-projekt-zusammenfuehren.png", "Vorschau: neu, schon da, Konflikte"]], txt: "Teilt die Interviews auf: Jede Person kodiert in ihrer Kopie (Datei kopieren oder Blind-Kopie). Danach <b>Export → Projekt zusammenführen …</b> und die Datei wählen: Die Vorschau zeigt, was neu ist, was schon da ist und wo es Konflikte gibt. Vor dem Zusammenführen legt jellyqda automatisch ein Backup an.",
+    r: 'qda_merge("ben.jellyqda", dry_run = TRUE)   # Vorschau\nqda_merge("ben.jellyqda")                   # zusammenführen (vorher Backup)',
+    tips: ["Einigt euch vorher auf Codesystem und Kodierleitfaden – das spart die meisten Konflikte.", "Zusammenführen machst du nicht mit Strg+Z rückgängig, sondern über das Backup."] },
   { id: "report", t: "Bericht & Export", tag: "beide", img: [["41-bericht-dialog.png", "Bericht-Dialog: Übersicht oder vollständig"], ["33-bericht-randspalte-a4.png", "Bericht mit Randspalte, druckfertig auf A4"]], txt: "<b>Bericht</b> öffnet einen kleinen Dialog: eine <b>Übersicht</b> (Codesystem mit Häufigkeiten, Codebuch, Memos, codierte Stellen, Grafiken, Intercoder-Ergebnisse) oder den <b>vollständigen</b> Bericht mit allen Interviews und Randspalte – druckfertig auf A4, mit Fortschrittsbalken bei großen Projekten. Das <b>Export</b>-Menü liefert CSV, Excel, Word und <b>REFI-QDA (.qdpx)</b> für MAXQDA, ATLAS.ti, NVivo und QualCoder.",
     r: 'qda_export("all")       # CSV/Excel/Word/HTML nach exports/\nqda_export("codebook")  # Codebuch für den Anhang\nqda_export("report", report_documents = FALSE)  # nur die Übersicht\nqda_export_qdpx()       # Austauschdatei für andere QDA-Software', tips: ["Die .qdpx-Datei ist auch ein gutes Langzeitarchiv deiner Analyse – ein offener Standard, nicht an jellyqda gebunden.", "Gib Codebuch und Kodierleitfaden in den Anhang – das erfüllt gleich mehrere Gütekriterien."] },
   { id: "undo", t: "Rückgängig, Backup & Protokoll", tag: "start", img: [["17-rueckgaengig.png", "Rückgängig und Wiederholen für alles"]], txt: "<b>Strg+Z / Strg+Y</b> für alles. Backups automatisch alle 25 Aktionen und per Klick, als ZIP außerhalb des Projektordners. Das Protokoll hält jede Aktion mit Zeitstempel fest.",
@@ -905,7 +956,7 @@ const TOUR = [
 const CHECK = [
   { id: "vor", t: "Vor der Erhebung", em: "📝", items: ["Forschungsfrage(n) schriftlich und präzise formuliert", "Interviewform begründet gewählt (Kompass!)", "Sampling: Wer, wie viele, warum? Zugang geklärt", "Leitfaden entwickelt (SPSS-Prinzip) und im Pretest erprobt", "Einwilligungserklärung und Informationsblatt vorbereitet", "Aufnahmegerät getestet, Ersatz-Akku dabei", "Postskript-Vorlage bereit", "Vorwissen notiert (wird ein Projekt-Memo)"] },
   { id: "trans", t: "Transkription", em: "⌨️", items: ["Transkriptionsregeln festgelegt und notiert", "Einheitliche Sprecherkürzel (I, B1, B2 …)", "Zeitmarken im Format [hh:mm:ss] am Beitragsanfang", "Namen, Orte, Organisationen pseudonymisiert", "Zuordnungsliste getrennt und sicher gespeichert", "Transkript gegen Audio korrekturgehört"] },
-  { id: "ana", t: "Analyse in jellyqda", em: "🪼", items: ["Projekt angelegt, Transkripte importiert", "Dokument-Variablen (Rolle, Gruppe …) gesetzt", "Postskripte als Dokument-Memos übernommen", "Analyseeinheiten festgelegt", "Kategoriensystem mit Kodierleitfaden dokumentiert", "Probekodierung gemacht und Leitfaden überarbeitet", "Intercoder-Prüfung oder konsensuelles Kodieren an einem Teil des Materials", "Methodische Entscheidungen in Projekt-Memos festgehalten", "Material vollständig kodiert (Fortschritt: qda_stats())", "Backup an einem zweiten Ort"] },
+  { id: "ana", t: "Analyse in jellyqda", em: "🪼", items: ["Projekt angelegt, Transkripte importiert", "Dokument-Variablen (Rolle, Gruppe …) gesetzt", "Geklärt, was ein Fall ist – bei mehreren Dokumenten je Person oder Gruppeninterviews Fälle angelegt", "Postskripte als Dokument-Memos übernommen", "Analyseeinheiten festgelegt", "Kategoriensystem mit Kodierleitfaden dokumentiert", "Probekodierung gemacht und Leitfaden überarbeitet", "Intercoder-Prüfung oder konsensuelles Kodieren an einem Teil des Materials", "Im Team: Kopien zusammengeführt, Vorschau und Konflikte geprüft", "Methodische Entscheidungen in Projekt-Memos festgehalten", "Material vollständig kodiert (Fortschritt: qda_stats())", "Backup an einem zweiten Ort"] },
   { id: "bericht", t: "Bericht & Methodenteil", em: "📄", items: ["Vorgehen Schritt für Schritt beschrieben (Verfahren + Quelle)", "Herkunft der Kategorien offengelegt (deduktiv/induktiv)", "Codebuch und Kodierleitfaden im Anhang", "Intercoder-Übereinstimmung mit Vorgehen berichtet (oder konsensuelles Kodieren beschrieben)", "Projekt als REFI-QDA-Datei (.qdpx) archiviert", "Befunde mit Zitaten belegt (Interview, Absatz/Zeitmarke)", "Häufigkeiten vorsichtig interpretiert", "Grenzen der Studie benannt", "Eigene Rolle reflektiert"] }
 ];
 
@@ -930,6 +981,10 @@ const GLOSS = [
   ["Deduktiv", "Kategorien werden vorab aus Theorie, Forschungsstand oder Leitfaden abgeleitet und am Material angewendet."],
   ["Deutungswissen", "Subjektive Relevanzen, Sichtweisen und Interpretationen von Expert:innen – Gegenstand des theoriegenerierenden Experteninterviews."],
   ["Erzählaufforderung", "Offene Frage, die eine Erzählung anregen soll („Erzählen Sie doch mal …“)."],
+  ["Fall", "Die Einheit, die du vergleichst: Person, Team, Organisation. In jellyqda ein ganzes Dokument, mehrere Dokumente oder Textstellen (z. B. eine Person im Gruppeninterview)."],
+  ["Fallvariable", "Merkmal eines Falls (z. B. Standort, Altersgruppe), unabhängig von den Dokumentvariablen."],
+  ["Zusammenführen (Projekte)", "Die Arbeit aus der Projektkopie eines Teammitglieds ins eigene Projekt holen – nichts doppelt, Konflikte werden angezeigt."],
+  ["Zuordnungsliste", "Liste „echter Name = Ersatz“ für die Pseudonymisierung; getrennt von den Daten aufbewahren."],
   ["Fallvergleich", "Vergleich von Codehäufigkeiten oder Inhalten zwischen Gruppen von Fällen, z. B. nach Rolle. In jellyqda in der Code-Matrix."],
   ["Generalisierung", "Mayring: Paraphrase auf ein festgelegtes Abstraktionsniveau heben."],
   ["Grounded Theory", "Forschungsstil, in dem Theorie im ständigen Vergleich aus den Daten entwickelt wird (Glaser & Strauss)."],
@@ -1037,7 +1092,7 @@ function PRWHY(sel, p) {
 function PLAN(sel) {
   const st = ST[sel.st], L = [];
   L.push({ t: "Projekt anlegen & Vorwissen festhalten", d: "Bevor du kodierst, schreib ein Projekt-Memo „Mein Vorwissen & Annahmen“. Das ist die Basis für reflektierte Subjektivität.", r: 'library(jellyqda)\nqda_open("meine-arbeit.jellyqda")\nqda_memo_add("Vorwissen: …", title = "Mein Vorwissen")' });
-  L.push({ t: "Transkripte importieren", d: "Segmente nach " + (st.segmode === "speaker" ? "Sprecherwechsel" : "Absätzen") + ". Variablen (z. B. Rolle) gleich mit anlegen; Postskripte als Dokument-Memos.", r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '")\nqda_source_set_var(1, "Rolle", "…")' });
+  L.push({ t: "Transkripte importieren", d: "Segmente nach " + (st.segmode === "speaker" ? "Sprecherwechsel" : "Absätzen") + ". Variablen (z. B. Rolle) gleich mit anlegen; Postskripte als Dokument-Memos. Namen ersetzt du direkt beim Import mit einer Zuordnungsliste (Pseudonymisieren …)." + (sel.iv === "gruppe" ? " Danach legst du einen Fall je Sprecher*in an (Fälle …)." : ""), r: 'key <- qda_pseudonyms("zuordnung.csv")\nqda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '", pseudonyms = key)' + (sel.iv === "gruppe" ? '\nqda_cases_from_speakers(1)' : '') + '\nqda_source_set_var(1, "Rolle", "…")' });
   if (sel.lg === "de") {
     L.push({ t: "Kategoriensystem aus der Theorie anlegen", d: "Leg Hauptkategorien und ggf. Ausprägungen als Subcodes an – dazu eine Restkategorie „Sonstiges“ für Unerwartetes.", r: 'qda_code_add("Kategorie A")\nqda_code_add("Ausprägung 1", parent = "Kategorie A")\nqda_code_add("Sonstiges")' });
     L.push({ t: "Kodierleitfaden schreiben", d: "Schreib für jede Kategorie Definition, Ankerbeispiel und Kodierregel (Buch-Symbol).", r: 'qda_code_guide("Kategorie A", definition = "…", rule = "…")' });
@@ -1075,7 +1130,7 @@ function METHOD(sel) {
     "Die Interviews waren " + st.name.toLowerCase().replace(" (", ", ").replace(")", "") + " angelegt und dauerten zwischen [x] und [y] Minuten. " +
     "Sie wurden aufgezeichnet, nach [Transkriptionsregeln] transkribiert und pseudonymisiert. " +
     "Die Auswertung erfolgte " + lgTxt + ", orientiert an der " + pr.name + " nach " + pr.by + ". " +
-    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.9.4). " +
+    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.10.0). " +
     (sel.lg === "de" || sel.lg === "mix" ? "Die Intercoder-Übereinstimmung wurde an [n] Interviews geprüft, die eine zweite Person unabhängig kodierte (Cohens κ = [x], Krippendorffs α = [x]); Abweichungen wurden besprochen und der Kodierleitfaden überarbeitet. " : "") +
     "Kodierleitfaden, Memos und ein vollständiges Änderungsprotokoll der Analyse sind im Anhang dokumentiert.";
 }
@@ -1230,6 +1285,71 @@ Object.assign(VISTX, {
       { em: "🪞", t: "Reflektierte Subjektivität", what: "Du bist Teil des Forschungsprozesses – dein Vorwissen und deine Rolle prägen, was du siehst.",
         how: "Halte dein Vorwissen fest, notiere Irritationen und überlege, wie deine Rolle das Gespräch beeinflusst hat.", jq: "Projekt-Memo „Mein Vorwissen“, Postskripte" }
     ]
+  }
+});
+
+/* jellyqda Assistant :: content/de/12-diagram-texts-team.js
+   Texte der Schaubilder zu jellyqda 0.10 (Zeichnung: js/08-diagrams-team.js):
+     faelle  drei Situationen (modes): Dokumente (docs) mit Fall (c) oder mit
+             Beiträgen (turns: [Kürzel, Fall, Text]), die Fälle, eine kleine
+             Code-Matrix (matrix: Zeile je Code, Spalte je Fall), Bildunterschrift
+             (cap) und wie es in jellyqda geht (how); colors: Farbe je Fall
+     team    vier Schritte: t Titel, cols [Überschrift, [[Text, Klasse, Schild]]],
+             d Erklärung; Klassen: new (neu), old (schon da), conf (Konflikt)
+     pseudo  Beispiel-Zuordnungsliste (key), Beispiel-Transkript (text) und
+             die Beschriftungen
+   Die englische Fassung hat dieselbe Struktur und dieselben Zahlen. */
+
+Object.assign(VISTX, {
+  faelle: {
+    caseL: "Fall", matrixT: "Was die Code-Matrix dann vergleicht", howT: "So geht’s in jellyqda",
+    codes: ["Belastung", "Führung", "Team"],
+    colors: { A: "#E69F00", B: "#56B4E9", C: "#009E73", P1: "#E69F00", P2: "#56B4E9", B1: "#E69F00", B2: "#56B4E9", B3: "#009E73" },
+    modes: {
+      doc: { label: "Fall = Dokument",
+        docs: [{ name: "Interview_A.docx", c: "A" }, { name: "Interview_B.docx", c: "B" }, { name: "Interview_C.docx", c: "C" }],
+        cases: ["A", "B", "C"], matrix: [[3, 1, 2], [2, 0, 1], [1, 2, 0]],
+        cap: "Der Normalfall: Jedes Interview ist eine Person. Dafür brauchst du keine eigenen Fälle – Dokumentvariablen wie Rolle oder Alter reichen.",
+        how: "Nichts extra zu tun: Setz Variablen am Dokument und wähl in der Code-Matrix unter „Spalten“ den Fallvergleich nach dieser Variable." },
+      multi: { label: "Mehrere Dokumente je Fall",
+        docs: [{ name: "P1_Welle1.docx", c: "P1" }, { name: "P1_Welle2.docx", c: "P1" }, { name: "P2_Welle1.docx", c: "P2" }, { name: "P2_Feldnotizen.md", c: "P2" }],
+        cases: ["P1", "P2"], matrix: [[4, 2], [2, 3], [1, 1]],
+        cap: "Längsschnitt oder Interview plus Feldnotizen: Eine Person (oder ein Team) steckt in mehreren Dateien. Der Fall bündelt sie – gezählt wird je Person, nicht je Datei.",
+        how: "Gib den Dokumenten eine Variable wie Person = P1 und klick unter „Fälle …“ auf „Ein Fall je Wert“ – oder ordne die Dokumente von Hand zu. In R: <code>qda_cases_from_variable(\"Person\")</code>." },
+      group: { label: "Mehrere Fälle in einem Dokument",
+        docs: [{ name: "Gruppendiskussion.txt", turns: [["I", "", "Wie plant ihr eure Schichten?"], ["B1", "B1", "Wir planen zusammen."],
+          ["B2", "B2", "Meistens macht das die Leitung."], ["B3", "B3", "Bei uns gar nicht."], ["B1", "B1", "Tauschen geht aber immer."]] }],
+        cases: ["B1", "B2", "B3"], matrix: [[2, 1, 0], [1, 2, 1], [1, 0, 0]],
+        cap: "Gruppeninterview oder Fokusgruppe: Jede Person ist ein eigener Fall – ihre Beiträge sind Textstellen im selben Dokument. Wer interviewt, gehört zu keinem Fall.",
+        how: "Teil das Dokument nach Sprecherwechseln ein und klick unter „Fälle …“ auf „Ein Fall je Sprecher*in“. In R: <code>qda_cases_from_speakers(\"Gruppendiskussion.txt\")</code>." }
+    }
+  },
+
+  team: {
+    steps: [
+      { t: "Aufsetzen", cols: [["Dein Projekt", [["📄 3 Interviews (A, B, C)"], ["🏷️ Codes: Team, Belastung"], ["📖 Kodierleitfaden"]]]],
+        d: "Eine Person legt das Projekt an: Dokumente, Codesystem, Kodierleitfaden. Je klarer der Leitfaden, desto weniger Konflikte später." },
+      { t: "Kopien verteilen", cols: [["Dein Projekt", [["📄 3 Interviews (A, B, C)"], ["🏷️ Codes: Team, Belastung"], ["📖 Kodierleitfaden"]]],
+          ["Kopie für Ben", [["📄 3 Interviews (A, B, C)"], ["🏷️ Codes: Team, Belastung"], ["📖 Kodierleitfaden"]]]],
+        d: "Gib Ben eine Kopie – einfach die Datei oder eine Blind-Kopie ohne deine Codings (Analyse → Intercoder). Ihr teilt die Interviews auf: du A, Ben B und C." },
+      { t: "Kodieren", cols: [["Dein Projekt", [["✏️ A · Seg. 2: Team"], ["✏️ A · Seg. 5: Belastung"], ["🔖 A: Rolle = Pflege"]]],
+          ["Kopie von Ben", [["✏️ A · Seg. 2: Team"], ["✏️ B · Seg. 3: Belastung"], ["🏷️ neuer Code: Belastung › Schichtarbeit"], ["✏️ C · Seg. 7: Schichtarbeit"], ["🔖 A: Rolle = Ärztin"], ["📝 Memo „B wirkt erschöpft“"]]]],
+        d: "Jede Person kodiert in ihrer eigenen Datei – ohne Server, auch offline. Ben hat nebenbei einen Subcode angelegt, eine Stelle in A genauso kodiert wie du und bei A eine andere Rolle eingetragen." },
+      { t: "Zusammenführen", cols: [["Kopie von Ben", [["✏️ A · Seg. 2: Team"], ["✏️ B · Seg. 3: Belastung"], ["🏷️ Belastung › Schichtarbeit"], ["✏️ C · Seg. 7: Schichtarbeit"], ["🔖 A: Rolle = Ärztin"], ["📝 Memo „B wirkt erschöpft“"]]],
+          ["Dein Projekt danach", [["✏️ A · Seg. 2: Team", "old", "schon da"], ["✏️ B · Seg. 3: Belastung", "new", "neu"], ["🏷️ Belastung › Schichtarbeit", "new", "neu"],
+            ["✏️ C · Seg. 7: Schichtarbeit", "new", "neu"], ["🔖 A: Rolle bleibt „Pflege“", "conf", "Konflikt"], ["📝 Memo „B wirkt erschöpft“", "new", "neu"]]]],
+        d: "Export → „Projekt zusammenführen …“: Die Vorschau zeigt, was neu ist, was schon da ist und wo es Konflikte gibt. Bei einem Konflikt behält dein Projekt seinen Wert – sprecht kurz darüber. Vorher legt jellyqda automatisch ein Backup an." }
+    ]
+  },
+
+  pseudo: {
+    keyL: "Zuordnungsliste – eine Zeile je Name, Original = Ersatz. Probier’s aus und ändere etwas:",
+    key: "Anna Schmidt = [Person A]\nAnna = [Person A]\nHamburg = [Stadt 1]\nKlinikum Nord = [Arbeitgeber 1]\nBen = [Person B]",
+    text: ["I: Anna, wie bist du nach Hamburg gekommen?", "B: Ich bin Anna Schmidt und arbeite seit 2019 am Klinikum Nord.",
+      "B: Mein Kollege Ben hat mich damals eingearbeitet.", "I: Und wie war der Anfang?", "B: Schwer. Ohne Ben hätte ich es in Hamburg nicht geschafft."],
+    wholeL: "nur ganze Wörter", caseL: "Groß-/Kleinschreibung ignorieren", outL: "So kommt das Transkript in jellyqda an",
+    ok: "Alle Namen der Liste wurden gefunden. Genau das passiert in jellyqda beim Import – bevor der Text eingefroren wird, auch im Dokumentnamen.",
+    zero: "Ein Name mit 0 Treffern ist vielleicht anders geschrieben – oder schon Teil eines längeren Namens (längere Namen werden zuerst ersetzt)."
   }
 });
 
@@ -1440,6 +1560,29 @@ ${box("jq", "🪼", "In jellyqda", "<b>Analyse → Abfrage</b>: drei Felder (UND
     ] }
 );
 
+/* jellyqda Assistant :: content/de/basics/105-faelle.js
+   Grundlagen-Modul „Fälle: Was vergleichst du eigentlich?“. Felder: siehe basics/00-list.js.
+   Schaubild: vis("faelle") – drei Situationen zum Umschalten
+   (Texte: content/de/12-diagram-texts-team.js, VISTX.faelle). */
+
+MOD.push(
+  { id: "faelle", icon: "🧩", color: "#f97316", title: "Fälle: Was vergleichst du eigentlich?", blurb: "Ein Interview, eine Person, ein Team? Wann ein Fall mehr ist als ein Dokument – zum Umschalten.",
+    body: () => `
+<div class="md"><p>Ein <b>Fall</b> ist die Einheit, die du vergleichst: eine Person, ein Team, eine Organisation, eine Schule. Oft ist das einfach ein Interview. Aber nicht immer – und dann vergleichst du ohne Fälle aus Versehen <i>Dateien</i> statt <i>Personen</i>. Schalte zwischen den drei Situationen um:</p></div>
+${vis("faelle")}
+${usePanel({
+  when: ["Wenn eine Person mehrfach interviewt wurde (Längsschnitt, mehrere Wellen)", "Wenn zu einem Fall verschiedene Materialien gehören (Interview, Feldnotizen, Protokoll)", "Bei Gruppeninterviews und Fokusgruppen, wenn du die Teilnehmenden vergleichen willst"],
+  gain: ["Zahlen und Vergleiche beziehen sich auf das, was dich interessiert – Personen, nicht Dateien", "Fallvariablen (Standort, Altersgruppe …) gelten für alle Dokumente eines Falls", "Im Gruppeninterview siehst du, wer welche Themen einbringt"],
+  next: ["Leg vor dem Kodieren fest, was in deiner Studie ein Fall ist – und schreib es in den Methodenteil", "Vergleiche Fälle in der Code-Matrix und lies die Stellen dahinter", "Im Gruppeninterview: Unterschiede zwischen Personen sind nicht gleich Unterschiede zwischen Gruppen – bei der dokumentarischen Methode zählt die Gruppe als Ganzes"]
+})}
+${box("warn", "⚠️", "Fall ist nicht gleich Stichprobe", "Fälle machen Vergleiche sauberer, aber nicht repräsentativ. Drei Personen aus Team Nord gegen zwei aus Team Süd sind ein Hinweis, kein Beleg für „die“ Teams.")}
+${box("jq", "🪼", "In jellyqda", "<b>Fälle …</b> im Dokumente-Bereich: Fall anlegen, Dokumente oder markierte Stellen zuordnen, Fallvariablen setzen – oder viele Fälle auf einmal (je Sprecher*in, je Wert einer Variable). Jeder Schritt lässt sich mit Strg+Z rückgängig machen.<br>" + tourLink("cases"))}`,
+    quiz: [
+      { q: "Du hast jede Person zweimal interviewt (vorher/nachher). Was ist dein Fall?", o: ["Jedes Interview", "Die Person – mit beiden Interviews", "Jede Antwort", "Das ganze Projekt"], a: 1, ex: "Die Person ist die Vergleichseinheit. Ein Fall mit beiden Dokumenten verhindert, dass du dieselbe Person doppelt zählst." },
+      { q: "In einer Fokusgruppe sprechen B1, B2 und B3. Wie vergleichst du die drei?", o: ["Gar nicht, es ist ja ein Dokument", "Ein Fall je Sprecher*in – ihre Beiträge sind Textstellen im selben Dokument", "Drei Kopien des Dokuments importieren", "Nur über Worthäufigkeiten"], a: 1, ex: "Fälle können Textstellen sein. jellyqda legt sie dir aus den Sprecherkürzeln automatisch an." }
+    ] }
+);
+
 /* jellyqda Assistant :: content/de/basics/110-grafiken.js
    Grundlagen-Modul „Grafiken: Überschneidungen, Netzwerk, Portraits“. Felder: siehe basics/00-list.js.
    Schaubild: vis("grafiken") – drei Reiter auf dem Beispiel aus content/de/10-example.js. */
@@ -1492,6 +1635,29 @@ ${box("jq", "🪼", "In jellyqda", "<b>Analyse → Intercoder</b>: <b>Blind-Kopi
     ] }
 );
 
+/* jellyqda Assistant :: content/de/basics/125-teamarbeit.js
+   Grundlagen-Modul „Im Team auswerten“. Felder: siehe basics/00-list.js.
+   Schaubild: vis("team") – der Ablauf in vier Schritten
+   (Texte: content/de/12-diagram-texts-team.js, VISTX.team). */
+
+MOD.push(
+  { id: "teamarbeit", icon: "👯", color: "#14b8a6", title: "Im Team auswerten", blurb: "Aufteilen, unabhängig kodieren, wieder zusammenführen – in vier Schritten zum Durchklicken.",
+    body: () => `
+<div class="md"><p>Zu zweit oder in einer Forschungsgruppe auswerten heißt: Ihr teilt das Material auf, jede Person kodiert für sich, und am Ende kommt alles in ein Projekt. jellyqda braucht dafür keinen Server – jede Person hat ihre eigene Projektdatei. Klick dich durch die vier Schritte:</p></div>
+${vis("team")}
+${usePanel({
+  when: ["Bei vielen Interviews, die eine Person allein nicht schafft", "In Forschungsgruppen und Lehrforschungsprojekten", "Wenn zwei Personen sich gegenseitig prüfen sollen (dann mit Intercoder-Übereinstimmung)"],
+  gain: ["Ihr arbeitet parallel, auch offline und ohne gemeinsames Konto", "Alles landet in einem Projekt: Codings, neue Codes, Memos, Variablen, Fälle", "Konflikte werden sichtbar statt still überschrieben"],
+  next: ["Einigt euch vorher auf Codesystem und Kodierleitfaden – das spart die meisten Konflikte", "Prüft an zwei, drei Interviews gemeinsam die Übereinstimmung, bevor ihr den Rest aufteilt", "Nach dem Zusammenführen: doppelte Codes (z. B. „Unterstützung“ und „unterstützung“) zusammenführen und die Konflikte besprechen"]
+})}
+${box("warn", "⚠️", "Zusammenführen ist kein Strg+Z-Schritt", "Weil dabei viel auf einmal passiert, lässt es sich nicht einfach rückgängig machen. jellyqda legt deshalb direkt davor ein Backup an – zurück geht es über dieses Backup. Schau dir vorher die Vorschau an.")}
+${box("jq", "🪼", "In jellyqda", "<b>Export → Projekt zusammenführen …</b>: Datei eines Teammitglieds wählen, Vorschau prüfen, zusammenführen. Dokumente werden am Text erkannt, Codes am Pfad; nichts kommt doppelt. Kopien gibt’s unter <b>Analyse → Intercoder → Blind-Kopie herunterladen</b> – oder du kopierst einfach die Datei.<br>" + tourLink("team"))}`,
+    quiz: [
+      { q: "Ben hat bei Interview A die Rolle „Ärztin“ eingetragen, du „Pflege“. Was passiert beim Zusammenführen?", o: ["Bens Wert überschreibt deinen", "Dein Projekt behält „Pflege“; die Abweichung wird als Konflikt angezeigt", "Beide Werte werden gelöscht", "Das Zusammenführen bricht ab"], a: 1, ex: "Bei Konflikten behält das offene Projekt seinen Wert – die Vorschau zeigt sie, damit ihr darüber sprechen könnt." },
+      { q: "Du führst dieselbe Kopie versehentlich zweimal zusammen. Was passiert?", o: ["Alle Codings sind doppelt", "Nichts Neues – was schon da ist, wird nicht noch einmal übernommen", "Das Projekt wird beschädigt", "jellyqda löscht die Kopie"], a: 1, ex: "jellyqda erkennt Dokumente am Text und Codings an Dokument, Code und Textstelle – doppelt kommt nichts dazu." }
+    ] }
+);
+
 /* jellyqda Assistant :: content/de/basics/130-guete.js
    Grundlagen-Modul „Gütekriterien & Reflexivität“. Felder: siehe basics/00-list.js.
    Schaubild: vis("guete") – die sieben Kernkriterien nach Steinke zum Antippen. */
@@ -1515,7 +1681,7 @@ ${box("jq", "🪼", "Dokumentation gibt’s gratis", "Jede Aktion steht mit Zeit
     ] }
 );
 
-/* jellyqda Assistant :: content/de/basics/110-ethik.js
+/* jellyqda Assistant :: content/de/basics/140-ethik.js
    Grundlagen-Modul „Transkription, Datenschutz & Ethik“. Felder: siehe basics/00-list.js. */
 
 MOD.push(
@@ -1528,7 +1694,10 @@ MOD.push(
 <div class="md"><p><b>Transkriptformat</b>, mit dem jellyqda Segmente nach Sprecherwechsel erkennt:</p></div>
 ${vis("transkript")}
 ${box("tip", "💡", "Transkriptionsregeln festlegen", "Einfaches oder erweitertes Transkript? Dialekt glätten? Pausen notieren? Leg die Regeln vorab fest (z. B. nach Dresing & Pehl) und nenne sie im Methodenteil. Für rekonstruktive Verfahren brauchst du mehr Details als für eine Inhaltsanalyse.")}
-${box("jq", "🪼", "Warum jellyqda hier hilft", "Komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.")}`,
+<div class="md"><p><b>Pseudonymisieren in der Praxis:</b> jellyqda kann Namen beim Import ersetzen – mit einer Zuordnungsliste, die nur bei dir bleibt. Probier es aus:</p></div>
+${vis("pseudo")}
+${box("warn", "⚠️", "Die Liste ersetzt kein Nachdenken", "Eine Zuordnungsliste findet nur, was du einträgst. Lies das Transkript trotzdem einmal durch: Spitznamen, Abteilungen, seltene Jobtitel oder eine sehr bestimmte Geschichte können eine Person ebenso verraten.")}
+${box("jq", "🪼", "Warum jellyqda hier hilft", "<b>Pseudonymisieren …</b> unter dem Import-Knopf ersetzt Namen, bevor der Text eingefroren wird – mit Vorschau der Treffer. Die Liste wird nicht im Projekt gespeichert, die Originaldateien werden nicht kopiert. Außerdem komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.<br>" + tourLink("pseudo"))}`,
     quiz: [
       { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." }
     ] }
@@ -2177,6 +2346,89 @@ function glossList(q) {
     .sort((a, b) => a[0].localeCompare(b[0], UI.lang, { sensitivity: "base" }));
   return r.length ? r.map((g) => '<div class="gl"><b>' + hl(g[0]) + "</b><div>" + hl(g[1]) + "</div></div>").join("") : '<div class="gl muted">' + UI.more.noHit + "</div>";
 }
+
+/* jellyqda Assistant :: js/08-diagrams-team.js
+   Interactive diagrams for the features of jellyqda 0.10:
+     faelle   what a case can be: one document, several documents, or the
+              speakers of a group interview -- and what the code matrix
+              then compares
+     team     team work in four steps: set up, hand out copies, code,
+              merge (with "new / already there / conflict")
+     pseudo   pseudonymising: type a key list, see the transcript change
+   Texts: VISTX.faelle / .team / .pseudo in content/<lang>/12-diagram-texts-team.js.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+Object.assign(VS, {
+  fa: "doc",                                              // faelle: doc | multi | group
+  tm: 0,                                                  // team: step 0-3
+  ps: { key: null, whole: true, nocase: false }           // pseudo: key list text (null = the example), options
+});
+
+Object.assign(VIS, {
+  // cases: documents as boxes, their parts coloured by the case they belong to
+  faelle: () => {
+    const X = VISTX.faelle, m = X.modes[VS.fa];
+    const col = (k) => X.colors[k] || "var(--line2)";
+    let h = '<div class="seg">' + Object.keys(X.modes).map((k) => '<button data-act="vis-fa" data-k="' + k + '" class="' + (VS.fa === k ? "on" : "") + '">' + X.modes[k].label + "</button>").join("") + "</div>";
+    h += '<div class="fadocs">' + m.docs.map((d) => '<div class="fadoc"' + (d.c ? ' style="--fc:' + col(d.c) + '"' : "") + "><b>📄 " + d.name + "</b>" +
+      (d.turns ? '<div class="faturns">' + d.turns.map((t) => '<span class="faturn" style="--fc:' + col(t[1]) + '"><i>' + t[0] + "</i> " + t[2] + "</span>").join("") + "</div>" : "") +
+      (d.c ? '<span class="facase" style="--fc:' + col(d.c) + '">' + X.caseL + " " + d.c + "</span>" : "") + "</div>").join("") + "</div>";
+    h += '<div class="falegend">' + m.cases.map((c) => '<span class="cchip" style="--cc:' + col(c) + '">' + X.caseL + " " + c + "</span>").join("") + "</div>";
+    h += '<div class="cap">' + m.cap + "</div>";
+    h += '<h4 class="vh">' + X.matrixT + '</h4><div class="tblwrap"><table class="tbl famx"><tr><th>Code</th>' + m.cases.map((c) => '<th><span class="cchip" style="--cc:' + col(c) + '">' + c + "</span></th>").join("") + "</tr>" +
+      X.codes.map((code, i) => "<tr><td>" + code + "</td>" + m.matrix[i].map((n) => "<td>" + (n || "–") + "</td>").join("") + "</tr>").join("") + "</table></div>";
+    return h + box("jq", "🪼", X.howT, m.how);
+  },
+
+  // team work: four steps; step 4 is the merge result
+  team: () => {
+    const X = VISTX.team, s = VS.tm, st = X.steps[s];
+    let h = '<div class="seg">' + X.steps.map((p, i) => '<button data-act="vis-tm" data-k="' + i + '" class="' + (s === i ? "on" : "") + '">' + (i + 1) + ". " + p.t + "</button>").join("") + "</div>";
+    const col = (who, items) => '<div class="tmcol"><h4>' + who + "</h4><ul>" + items.map((it) => '<li class="' + (it[1] || "") + '">' + it[0] + (it[2] ? ' <span class="tmbadge ' + it[1] + '">' + it[2] + "</span>" : "") + "</li>").join("") + "</ul></div>";
+    h += '<div class="tmcols">' + st.cols.map((c) => col(c[0], c[1])).join(s < 3 ? '<div class="tmarrow">' + (s === 1 ? "⇢" : "") + "</div>" : '<div class="tmarrow">⇨</div>') + "</div>";
+    return h + '<div class="panel detail" style="margin:10px 0 0"><p style="margin:0">' + st.d + "</p></div>";
+  },
+
+  // pseudonymising: key list in, transcript out (output redrawn while typing)
+  pseudo: () => {
+    const X = VISTX.pseudo, P = VS.ps;
+    if (P.key === null) P.key = X.key;
+    return '<label class="vh" for="ps-key">' + X.keyL + '</label><textarea id="ps-key" class="pskey" rows="5" spellcheck="false">' + esc(P.key) + "</textarea>" +
+      '<div class="psopts"><label class="tog"><input type="checkbox" data-act="vis-pswhole"' + (P.whole ? " checked" : "") + "> " + X.wholeL + '</label><label class="tog"><input type="checkbox" data-act="vis-pscase"' + (P.nocase ? " checked" : "") + "> " + X.caseL + "</label></div>" +
+      '<div id="ps-out">' + pseudoOut() + "</div>";
+  }
+});
+
+/* The replacement, the same rules as qda_pseudonyms() in jellyqda: longest
+   names first, whole words, replacements are never replaced again. */
+function pseudoOut() {
+  const X = VISTX.pseudo, P = VS.ps;
+  const pairs = P.key.split("\n").map((l) => l.split("=")).filter((p) => p.length >= 2 && p[0].trim())
+    .map((p) => [p[0].trim(), p.slice(1).join("=").trim()]).sort((a, b) => b[0].length - a[0].length);
+  const re = (s) => new RegExp((P.whole ? "(?<![\\p{L}\\p{N}])" : "") + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (P.whole ? "(?![\\p{L}\\p{N}])" : ""), "gu" + (P.nocase ? "i" : ""));
+  const counts = pairs.map(() => 0);
+  let lines = X.text.map((l) => esc(l));
+  pairs.forEach((p, k) => { lines = lines.map((l) => l.replace(re(esc(p[0])), () => { counts[k]++; return "\u0001" + k + "\u0002"; })); });
+  lines = lines.map((l) => l.replace(/\u0001(\d+)\u0002/g, (_, k) => '<mark class="psrep">' + esc(pairs[+k][1]) + "</mark>"));
+  return '<h4 class="vh">' + X.outL + '</h4><div class="transcript">' + lines.map((l) => "<div>" + l + "</div>").join("") + "</div>" +
+    '<div class="chips small mt">' + pairs.map((p, k) => '<span class="fit ' + (counts[k] ? "g" : "b") + '">' + esc(p[0]) + ": " + counts[k] + "</span>").join("") + "</div>" +
+    '<div class="cap">' + (pairs.some((p, k) => !counts[k]) ? X.zero : X.ok) + "</div>";
+}
+
+Object.assign(VIS_ACT, {
+  fa: (k) => { VS.fa = k; return "faelle"; },
+  tm: (k) => { VS.tm = +k; return "team"; },
+  pswhole: () => { VS.ps.whole = !VS.ps.whole; return "pseudo"; },
+  pscase: () => { VS.ps.nocase = !VS.ps.nocase; return "pseudo"; }
+});
+
+// typing in the key list redraws only the output, so the cursor stays where it is
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "ps-key") return;
+  VS.ps.key = e.target.value;
+  const out = document.getElementById("ps-out");
+  if (out) out.innerHTML = pseudoOut();
+});
 
 /* jellyqda Assistant :: js/09-router.js
    Router (#/...), click / change / input handlers, start-up.

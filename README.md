@@ -20,6 +20,7 @@ src/
     03-components.css          chips, compass, decision thread, text, code boxes, screenshots
     04-visuals.css             diagrams of the basics, quizzes
     05-diagrams-analysis.css   newer diagrams (process, words, query, graphics, kappa, criteria)
+    05-diagrams-team.css       diagrams of jellyqda 0.10 (cases, team work, pseudonymisation)
     06-chrome.css              checklists, settings, tab bar, notices
     07-print.css               print / PDF (A4)
   js/                        app logic, shared by both languages
@@ -30,6 +31,7 @@ src/
     05-diagrams-analysis.js    diagrams: research process, word frequencies + KWIC, query,
                                graphics, intercoder calculator, quality criteria
     06-compass.js              research compass and roadmap
+    08-diagrams-team.js        diagrams: cases, team work, pseudonymisation (jellyqda 0.10)
     07-views.js                home, basics, tour, "More"
     09-router.js               router and click handling
   content/en/  content/de/   all texts of one language – same file names in both
@@ -42,6 +44,7 @@ src/
     09-roadmap.js              roadmap steps and the methods-section text
     10-example.js              the made-up example used by the newer diagrams
     11-diagram-texts-analysis.js  texts of the newer diagrams
+    12-diagram-texts-team.js   texts of the diagrams on cases, team work, pseudonymisation
     basics/                    one file per basics module (order = file name)
 img/                         screenshots used in the tour (EN), img/de/ (DE)
 build.py                     builds index.html (EN) and de/index.html (DE)

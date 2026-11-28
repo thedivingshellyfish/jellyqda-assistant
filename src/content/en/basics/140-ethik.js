@@ -1,4 +1,4 @@
-/* jellyqda Assistant :: content/en/basics/110-ethik.js
+/* jellyqda Assistant :: content/en/basics/140-ethik.js
    Basics module 'Transcription, data protection & ethics'. Fields: see basics/00-list.js. */
 
 MOD.push(
@@ -11,7 +11,10 @@ MOD.push(
 <div class="md"><p><b>Transcript format</b> from which jellyqda builds segments by speaker turn:</p></div>
 ${vis("transkript")}
 ${box("tip", "💡", "Fix transcription rules", "Simple or detailed transcript? Smooth out dialect? Note pauses? Fix the rules in advance (e.g. after Dresing & Pehl) and state them in the methods section. Reconstructive methods need more detail than a content analysis.")}
-${box("jq", "🪼", "Why jellyqda helps here", "Fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.")}`,
+<div class="md"><p><b>Pseudonymising in practice:</b> jellyqda can replace names while importing – with a key list that stays with you. Try it:</p></div>
+${vis("pseudo")}
+${box("warn", "⚠️", "The list doesn’t replace thinking", "A key list only finds what you enter. Still read the transcript once: nicknames, departments, rare job titles or a very particular story can give a person away just as well.")}
+${box("jq", "🪼", "Why jellyqda helps here", "<b>Pseudonymise …</b> under the import button replaces names before the text is frozen – with a preview of the hits. The list is not stored in the project, the original files are not copied. Besides, fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.<br>" + tourLink("pseudo"))}`,
     quiz: [
       { q: "What needs especially thorough pseudonymisation in expert interviews?", o: ["Only the name", "Name, organisation, position and recognisable anecdotes", "Nothing, experts speak publicly", "Only the timestamps"], a: 1, ex: "In small fields, the position alone often identifies a person." }
     ] }

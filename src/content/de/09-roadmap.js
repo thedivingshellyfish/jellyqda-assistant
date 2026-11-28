@@ -18,7 +18,7 @@ function PRWHY(sel, p) {
 function PLAN(sel) {
   const st = ST[sel.st], L = [];
   L.push({ t: "Projekt anlegen & Vorwissen festhalten", d: "Bevor du kodierst, schreib ein Projekt-Memo „Mein Vorwissen & Annahmen“. Das ist die Basis für reflektierte Subjektivität.", r: 'library(jellyqda)\nqda_open("meine-arbeit.jellyqda")\nqda_memo_add("Vorwissen: …", title = "Mein Vorwissen")' });
-  L.push({ t: "Transkripte importieren", d: "Segmente nach " + (st.segmode === "speaker" ? "Sprecherwechsel" : "Absätzen") + ". Variablen (z. B. Rolle) gleich mit anlegen; Postskripte als Dokument-Memos.", r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '")\nqda_source_set_var(1, "Rolle", "…")' });
+  L.push({ t: "Transkripte importieren", d: "Segmente nach " + (st.segmode === "speaker" ? "Sprecherwechsel" : "Absätzen") + ". Variablen (z. B. Rolle) gleich mit anlegen; Postskripte als Dokument-Memos. Namen ersetzt du direkt beim Import mit einer Zuordnungsliste (Pseudonymisieren …)." + (sel.iv === "gruppe" ? " Danach legst du einen Fall je Sprecher*in an (Fälle …)." : ""), r: 'key <- qda_pseudonyms("zuordnung.csv")\nqda_import(c("interview_01.docx", "interview_02.docx"), segments = "' + st.segmode + '", pseudonyms = key)' + (sel.iv === "gruppe" ? '\nqda_cases_from_speakers(1)' : '') + '\nqda_source_set_var(1, "Rolle", "…")' });
   if (sel.lg === "de") {
     L.push({ t: "Kategoriensystem aus der Theorie anlegen", d: "Leg Hauptkategorien und ggf. Ausprägungen als Subcodes an – dazu eine Restkategorie „Sonstiges“ für Unerwartetes.", r: 'qda_code_add("Kategorie A")\nqda_code_add("Ausprägung 1", parent = "Kategorie A")\nqda_code_add("Sonstiges")' });
     L.push({ t: "Kodierleitfaden schreiben", d: "Schreib für jede Kategorie Definition, Ankerbeispiel und Kodierregel (Buch-Symbol).", r: 'qda_code_guide("Kategorie A", definition = "…", rule = "…")' });
@@ -56,7 +56,7 @@ function METHOD(sel) {
     "Die Interviews waren " + st.name.toLowerCase().replace(" (", ", ").replace(")", "") + " angelegt und dauerten zwischen [x] und [y] Minuten. " +
     "Sie wurden aufgezeichnet, nach [Transkriptionsregeln] transkribiert und pseudonymisiert. " +
     "Die Auswertung erfolgte " + lgTxt + ", orientiert an der " + pr.name + " nach " + pr.by + ". " +
-    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.9.4). " +
+    "Kodiert wurde computergestützt mit dem R-Paket jellyqda (Version 0.10.0). " +
     (sel.lg === "de" || sel.lg === "mix" ? "Die Intercoder-Übereinstimmung wurde an [n] Interviews geprüft, die eine zweite Person unabhängig kodierte (Cohens κ = [x], Krippendorffs α = [x]); Abweichungen wurden besprochen und der Kodierleitfaden überarbeitet. " : "") +
     "Kodierleitfaden, Memos und ein vollständiges Änderungsprotokoll der Analyse sind im Anhang dokumentiert.";
 }

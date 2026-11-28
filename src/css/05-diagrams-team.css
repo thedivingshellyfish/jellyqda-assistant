@@ -1,0 +1,41 @@
+/* jellyqda Assistant :: css/05-diagrams-team.css
+   Diagrams for jellyqda 0.10 (js/08-diagrams-team.js): cases, team work,
+   pseudonymisation. Joined in file-name order by build.py into the <style>
+   of each page (after 05-diagrams-analysis.css). */
+
+/* Cases: documents as boxes, parts coloured by their case */
+.fadocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0 8px; }
+.fadoc { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 30px; font-size: 13px; }
+.fadoc[style*="--fc"] { border: 2px solid var(--fc); }
+.fadoc b { display: block; font-size: 12.5px; word-break: break-all; }
+.facase { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 999px; color: #10131f; background: var(--fc); }
+.faturns { display: grid; gap: 4px; margin-top: 8px; }
+.faturn { display: block; padding: 4px 8px; border-radius: 8px; border-left: 4px solid var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--card)); font-size: 12.5px; }
+.faturn i { font-style: normal; font-weight: 800; }
+.falegend { display: flex; flex-wrap: wrap; gap: 6px; }
+.famx td, .famx th { text-align: center; }
+.famx td:first-child { text-align: left; }
+
+/* Team work: two columns of items, badges after merging */
+.tmcols { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 6px; align-items: start; margin-top: 12px; }
+.tmcols > .tmcol:only-child { grid-column: 1 / -1; }
+.tmcol { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.tmcol h4 { margin: 0 0 6px; font-size: 13px; }
+.tmcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+.tmcol li { padding: 4px 6px; border-radius: 8px; background: var(--card2); }
+.tmcol li.new { background: color-mix(in srgb, var(--good) 14%, var(--card2)); }
+.tmcol li.conf { background: color-mix(in srgb, var(--warn) 18%, var(--card2)); }
+.tmarrow { align-self: center; text-align: center; font-size: 20px; color: var(--muted); }
+.tmbadge { float: right; font-size: 10.5px; font-weight: 800; padding: 0 7px; border-radius: 999px; background: var(--line); color: var(--text2); }
+.tmbadge.new { background: var(--good); color: #04261a; }
+.tmbadge.conf { background: var(--warn); color: #2a1d00; }
+@media (max-width: 520px) { .tmcols { grid-template-columns: 1fr; } .tmarrow { transform: rotate(90deg); } }
+
+/* Pseudonymisation: key list in, transcript out */
+.pskey { width: 100%; box-sizing: border-box; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-text);
+  border: 1px solid var(--line2); border-radius: 12px; padding: 8px 10px; resize: vertical; }
+.psopts { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 4px; }
+mark.psrep { background: color-mix(in srgb, var(--good) 30%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; font-weight: 700; }
+
+/* long code in hint boxes must not widen the page on phones */
+.box code { overflow-wrap: anywhere; }
