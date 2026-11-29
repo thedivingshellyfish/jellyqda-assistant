@@ -9,7 +9,7 @@
 .ck span { font-size: 14px; }
 .ck.on span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
 .bar { height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--brand)); transition: width .4s; }
 .searchbox { position: relative; margin-bottom: 14px; }
 .searchbox input { width: 100%; border-radius: 14px; border: 1px solid var(--line2); background: var(--card); color: var(--text); padding: 13px 14px 13px 42px; font: inherit; outline: none; }
 .searchbox input:focus { border-color: var(--accent); }

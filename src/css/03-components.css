@@ -25,7 +25,7 @@
 .stepper button { flex: 1; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--muted); font-size: 10.5px; font-weight: 700; min-width: 0; }
 .stepper button i { display: block; height: 6px; border-radius: 999px; background: var(--line); margin-bottom: 5px; transition: background .3s; }
 .stepper button.done i { background: color-mix(in srgb, var(--accent) 60%, var(--line)); }
-.stepper button.on i { background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+.stepper button.on i { background: linear-gradient(90deg, var(--accent), var(--brand)); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
 .stepper button.on { color: var(--text); }
 .stepper button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .q { font-size: clamp(19px, 5vw, 23px); font-weight: 800; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 4px; }

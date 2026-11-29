@@ -49,6 +49,8 @@ src/
 img/                         screenshots used in the tour (EN), img/de/ (DE)
 build.py                     builds index.html (EN) and de/index.html (DE)
 index.html, de/index.html    generated – do not edit by hand
+jellyqda-logo.svg            logo of the Assistant (violet → coral → yellow), tab icon; also inline in js/02-helpers.js
+apple-touch-icon.png, icon-192.png, icon-512.png, manifest.webmanifest   app icon for the home screen
 ```
 
 Every file starts with a comment on what it contains; the German content files

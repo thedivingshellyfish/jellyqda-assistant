@@ -18,5 +18,5 @@ function applyTheme() {
   const sys = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   const th = S.theme || sys;
   document.documentElement.setAttribute("data-theme", th);
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", th === "light" ? "#f5f6fb" : "#0b1020");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", th === "light" ? "#f5eef5" : "#231d2f");   // browser bar: page colour with a hint of the logo's coral
 }
