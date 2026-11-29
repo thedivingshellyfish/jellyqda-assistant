@@ -10,7 +10,7 @@ const UI = {
   tabs: ["Start", "Kompass", "Grundlagen", "jellyqda", "Mehr"],
   fit: ["eher nicht", "möglich", "passt gut"], rec: "empfohlen", toGoal: "zu deinem Ziel",
   sup: ["nur unterstützend", "teilweise", "gut unterstützt"], supPre: "jellyqda: ",
-  back: "Zurück", next: "Weiter", copy: "Kopieren", copied: "Kopiert ✓", themeToggle: "Hell/Dunkel umschalten", textLabel: "Text",
+  back: "Zurück", next: "Weiter", copy: "Kopieren", copied: "Kopiert ✓", themeDive: "Abtauchen: dunkles Design", themeSurface: "Auftauchen: helles Design", textLabel: "Text",
   shotMissing: "Screenshot erscheint auf der Projektseite",
   steps: ["Ziel", "Interview", "Offenheit", "Logik", "Verfahren", "Fahrplan"],
   komp: {
@@ -37,7 +37,7 @@ const UI = {
     stepsT: "🪜 Schritte: ", jq: "🪼 Dein Weg in jellyqda", allSteps: "Alle Funktionen Schritt für Schritt mit Screenshots →",
     method: "✍️ Baustein für den Methodenteil", methodNote: "Ein Startpunkt, kein fertiger Text. Ersetze die Platzhalter in [eckigen Klammern] und beleg sie mit Quellen.",
     lit: "📚 Zum Weiterlesen", litNote: "Prüf bitte die Auflage, bevor du zitierst.",
-    printTitle: "Forschungs-Fahrplan", printMade: "Erstellt mit der jellyqda Assistenz am ", printUrl: "thedivingshellyfish.github.io/jellyqda/de/assistenz/"
+    printTitle: "Forschungs-Fahrplan", printMade: "Erstellt mit der jellyqda Assistenz am ", printUrl: "thedivingshellyfish.github.io/jellyqda-assistant/de/"
   },
   home: {
     progress: "geschafft", heroDone: "Dein Fahrplan steht 🎉", heroNew: "Wo stehst du gerade?",
@@ -48,7 +48,7 @@ const UI = {
     faq: "Beliebte Fragen",
     faqs: [["#/basics/intercoder", "🤝", "Intercoder-Übereinstimmung – brauche ich das?", "mit Kappa-Rechner zum Ausprobieren"], ["#/basics/logik", "🔁", "Induktiv oder deduktiv – was passt zu mir?", "mit interaktivem Schaubild"], ["#/basics/interviews", "🎙️", "Offen, halboffen, leitfadengestützt – was ist der Unterschied?", "Interviewformen im Überblick"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz oder Meuser & Nagel?", "Verfahren-Landkarte"], ["#/basics/mayring", "🪜", "Wie geht Paraphrase → Generalisierung → Reduktion?", "zum Durchklicken"], ["#/more/glossar", "🔤", "Was heißt eigentlich …?", " Begriffe im Glossar"]]
   },
-  foot: 'jellyqda ist frei (MIT) und läuft komplett offline · <a href="https://thedivingshellyfish.github.io/jellyqda/de/">Projektseite</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="#/more/set">Datenschutz</a>',
+  foot: 'jellyqda ist frei (MIT) und läuft komplett offline · <a href="https://thedivingshellyfish.github.io/jellyqda/de/">Projektseite</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-converter/de/">Converter</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-drift-and-play/">drift &amp; play</a> · <a href="#/more/set">Datenschutz</a>',
   basics: { title: "Grundlagen", read: (a, b) => a + " von " + b + " gelesen", quiz: "Quiz", quizT: "🎯 Kurz geprüft", right: "Richtig! ", wrong: "Nicht ganz. ", mark: " Als gelesen markieren", isRead: " Gelesen", good: "Gut gemacht ✓", crumb: "Grundlagen" },
   tour: { title: "jellyqda Schritt für Schritt", done: (a, b) => a + " von " + b + " erledigt", step: "Schritt", asR: "Dasselbe als R-Code:", tip: "Tipp", isDone: " Erledigt", doneNext: " Erledigt & weiter",
     more: 'Ausführlich mit allen Details: <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda/dev/reference/">R-Referenz</a>',
