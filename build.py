@@ -55,7 +55,7 @@ def build(lang):
 for out, lang, title, desc, icon in PAGES:
     shell, js = build(lang)
     html = shell
-    for key, val in (("@LANG@", lang), ("@TITLE@", title), ("@DESC@", desc), ("@ICON@", icon)):
+    for key, val in (("@LANG@", lang), ("@TITLE@", title), ("@DESC@", desc), ("@ICON@", icon), ("@ROOT@", icon[: -len("jellyqda-logo.svg")])):
         html = html.replace(key, val)
     html = html.replace("@JS@", js)          # last, so the placeholders are not searched in the scripts
     target = ROOT / out
