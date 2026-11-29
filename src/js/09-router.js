@@ -50,7 +50,9 @@ document.addEventListener("click", (e) => {
     const i = +k, was = S.tour[i]; S.tour[i] = !was; save();
     if (!was && i < TOUR.length - 1) location.hash = "#/tool/" + (i + 2); else render(true);
   } else if (a === "theme") {
-    S.theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; save(); applyTheme(); render(true);
+    // no re-render: the jellyfish dives / surfaces by CSS, only its label changes
+    S.theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; save(); applyTheme();
+    el.title = diveLabel(); el.setAttribute("aria-label", el.title); el.setAttribute("aria-pressed", String(S.theme === "dark"));
   } else if (a === "settheme") {
     S.theme = k === "auto" ? null : k; save(); applyTheme(); render(true);
   } else if (a === "notice-ok") {

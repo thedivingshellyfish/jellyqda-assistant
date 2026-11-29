@@ -17,7 +17,7 @@ function noticeBar() {
 function vHome() {
   const P = progress(), sel = S.sel, H = UI.home;
   const th = document.documentElement.getAttribute("data-theme");
-  let h = '<div class="top">' + LOGO + '<div class="grow"><h1>' + UI.title + "</h1><p>" + UI.tagline + '</p></div><a class="iconbtn langbtn" href="' + UI.other.href + location.hash + '" title="' + UI.other.title + '" lang="' + UI.other.label.toLowerCase() + '">' + UI.other.label + '</a><button class="iconbtn" data-act="theme" aria-label="' + UI.themeToggle + '">' + (th === "light" ? ICON.moon : ICON.sun) + "</button></div>";
+  let h = '<div class="top">' + LOGO + '<div class="grow"><h1>' + UI.title + "</h1><p>" + UI.tagline + '</p></div><a class="iconbtn langbtn" href="' + UI.other.href + location.hash + '" title="' + UI.other.title + '" lang="' + UI.other.label.toLowerCase() + '">' + UI.other.label + '</a><button class="iconbtn divebtn" data-act="theme" title="' + diveLabel() + '" aria-label="' + diveLabel() + '" aria-pressed="' + (th === "dark") + '">' + DIVE + "</button></div>";
   h += noticeBar();
   h += '<div class="hero"><div class="row"><div class="ring">' + ring(P.p) + '<div class="v"><div>' + Math.round(P.p * 100) + "%<small>" + H.progress + "</small></div></div></div><div><h3>" +
     (sel.pr ? H.heroDone : H.heroNew) + "</h3><p>" + (sel.pr ? IV[sel.iv].name + " · " + LG[sel.lg].name + " · " + PR[sel.pr].name : H.heroText) + "</p></div></div>" +

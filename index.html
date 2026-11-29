@@ -62,6 +62,27 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", "Cascadi
 .top .grow { flex: 1; min-width: 0; }
 .iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); display: inline-grid; place-items: center; cursor: pointer; flex: none; color: var(--text2); }
 .iconbtn svg { width: 20px; height: 20px; }
+/* theme button = diving jellyfish (svg in js/02-helpers.js DIVE), taken from
+   jellyqda drift & play; dark: it dives (rotated, deep water), light: it
+   surfaces. Bubbles rise, the bell squashes a little to swim. */
+.divebtn { padding: 0; overflow: hidden; }
+.iconbtn.divebtn svg { width: 38px; height: 38px; }
+.divebtn .tw { fill: #bfeaf7; transition: fill .6s; }
+.divebtn .tbell { fill: #fff; stroke: #4c3fb0; stroke-width: 2; }
+.divebtn .ttent { stroke: #7a6ee0; stroke-width: 3; fill: none; stroke-linecap: round; }
+.divebtn .teye { fill: #4c3fb0; }
+.divebtn .tbubs circle { fill: none; stroke: #2a9ac6; stroke-width: 1.4; animation: tbub 2.6s linear infinite; }
+.divebtn .tbubs circle:nth-child(2) { animation-delay: -.9s; }
+.divebtn .tbubs circle:nth-child(3) { animation-delay: -1.7s; }
+@keyframes tbub { from { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
+.divebtn .tj { transform-box: view-box; transform-origin: 32px 32px; transition: transform .8s cubic-bezier(.5,-0.3,.4,1.4); transform: translateY(-3px); }
+.divebtn .tj-in { animation: tjswim 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 32px 32px; }
+@keyframes tjswim { 50% { transform: translateY(-2.5px) scale(1.04, .96); } }
+:root:not([data-theme="light"]) .divebtn .tj { transform: translateY(4px) rotate(180deg); }
+:root:not([data-theme="light"]) .divebtn .tw { fill: #0b2a4a; }
+:root:not([data-theme="light"]) .divebtn .tbubs circle { stroke: #6fc6ef; }
+:root:not([data-theme="light"]) .divebtn .tbell { fill: #e8e4ff; }
+@media (prefers-reduced-motion: reduce) { .divebtn .tbubs circle, .divebtn .tj-in { animation: none; } .divebtn .tj, .divebtn .tw { transition: none; } }
 .pagehead { display: flex; align-items: center; gap: 10px; margin: 2px 0 16px; }
 .pagehead h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
 .pagehead .sub { color: var(--muted); font-size: 13px; }
@@ -570,7 +591,7 @@ const UI = {
   tabs: ["Home", "Compass", "Basics", "jellyqda", "More"],
   fit: ["rather not", "possible", "good fit"], rec: "recommended", toGoal: "matches your aim",
   sup: ["support only", "partly", "well supported"], supPre: "jellyqda: ",
-  back: "Back", next: "Next", copy: "Copy", copied: "Copied ✓", themeToggle: "Switch light/dark", textLabel: "Text",
+  back: "Back", next: "Next", copy: "Copy", copied: "Copied ✓", themeDive: "Dive: dark theme", themeSurface: "Surface: light theme", textLabel: "Text",
   shotMissing: "Screenshot appears on the project website",
   steps: ["Aim", "Interview", "Openness", "Logic", "Method", "Roadmap"],
   komp: {
@@ -597,7 +618,7 @@ const UI = {
     stepsT: "🪜 Steps: ", jq: "🪼 Your path in jellyqda", allSteps: "All functions step by step with screenshots →",
     method: "✍️ Building block for your methods section", methodNote: "A starting point, not a finished text. Replace placeholders in [square brackets] and back them up with sources.",
     lit: "📚 Further reading", litNote: "Please check editions before citing.",
-    printTitle: "Research roadmap", printMade: "Created with the jellyqda Assistant on ", printUrl: "thedivingshellyfish.github.io/jellyqda/assistant/"
+    printTitle: "Research roadmap", printMade: "Created with the jellyqda Assistant on ", printUrl: "thedivingshellyfish.github.io/jellyqda-assistant/"
   },
   home: {
     progress: "done", heroDone: "Your roadmap is ready 🎉", heroNew: "Where are you right now?",
@@ -608,7 +629,7 @@ const UI = {
     faq: "Popular questions",
     faqs: [["#/basics/intercoder", "🤝", "Intercoder agreement – do I need it?", "with a kappa calculator to try out"], ["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
   },
-  foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="#/more/set">Privacy</a>',
+  foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-converter/">Converter</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-drift-and-play/">drift &amp; play</a> · <a href="#/more/set">Privacy</a>',
   basics: { title: "Basics", read: (a, b) => a + " of " + b + " read", quiz: "Quiz", quizT: "🎯 Quick check", right: "Correct! ", wrong: "Not quite. ", mark: " Mark as read", isRead: " Read", good: "Well done ✓", crumb: "Basics" },
   tour: { title: "jellyqda step by step", done: (a, b) => a + " of " + b + " done", step: "Step", asR: "The same as R code:", tip: "Tip", isDone: " Done", doneNext: " Done & next",
     more: 'In full detail: <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda/dev/reference/">R reference</a>',
@@ -899,10 +920,10 @@ const ZI = {
 const TOUR = [
   { id: "install", t: "Install", tag: "start", img: [], txt: "You need R 4.0 or later, ideally with RStudio (both free). Then one single line in the R console – the script installs everything, checks the installation and tells you what to do next.",
     r: 'source("https://raw.githubusercontent.com/thedivingshellyfish/jellyqda/main/install_jellyqda.R")',
-    tips: ["On Linux, PDF/Word import needs system libraries once – the script names the right command."] },
+    tips: ["R and RStudio not installed yet? The <a href=\"https://thedivingshellyfish.github.io/jellyqda/#install\">install guide</a> shows every step for your system – Debian, Ubuntu, Pop!_OS, openSUSE, Fedora, Arch, NixOS, macOS, Windows and FreeBSD –, with every command ready to copy.", "On Linux, PDF/Word import needs system libraries once – the script names the right command."] },
   { id: "project", t: "Create a project & start the app", tag: "start", img: [["01-uebersicht.png", "The interface: documents, code system, document browser, memos"]], txt: "A project is one single file (<code>*.jellyqda</code>). Every action is saved immediately.",
     r: 'library(jellyqda)\nqda_open("my-thesis.jellyqda")  # create or reopen\nqda_app(lang = "en")              # start the app in the browser',
-    tips: ["To try it without your own data: the example interview in the package or the fictitious transcripts in the <code>demo/</code> folder."] },
+    tips: ["<b>Layout:</b> documents and code system on the left, the text in the middle, memos on the right. Below the text, collapsed: <b>All Codings</b>, <b>summary grid</b> and <b>code matrix</b> – click a header to open or close a panel. All Codings opens by itself as soon as you click a code.", "Change the width and height of the panels with the handles between them; drag a panel by its header into another column. <b>Export → Reset layout</b> brings back the default.", "In the toolbar at the top right: the <b>compass</b> and the <b>arrows</b> open this assistant and the converter, the little <b>jellyfish</b> switches dark mode (it dives).", "To try it without your own data: the example interview in the package or the fictitious transcripts in the <code>demo/</code> folder."] },
   { id: "import", t: "Import transcripts & variables", tag: "beide", img: [["03-dokumente-import.png", "Import by dialog or drag and drop"]], txt: "Import on the left under <b>Documents</b> (.txt, .md, .docx, .pdf). The text is “frozen” at import – markings never drift. You need variables such as role, sector or age group later for case comparison.",
     r: 'qda_import(c("interview_01.docx", "interview_02.docx"), segments = "speaker")\nqda_source_set_var(1, "Role", "Project lead")',
     tips: ["Set variables right at import – adding them later for 20 interviews is tedious.", "Pseudonymise <b>before</b> importing: the text is deliberately unchangeable afterwards."] },
@@ -924,11 +945,11 @@ const TOUR = [
     r: 'qda_code_guide("Support",\n  definition = "Concrete help from colleagues, actually experienced",\n  rule = "Only experienced help; wishes -> Need for support")', tips: ["After the trial run (10–50 % of the material), revise the guideline – the audit trail documents the change."] },
   { id: "condense", t: "Condense inductively", tag: "in", img: [["27-codes-zusammenfuehren.png", "Merge codes"]], txt: "<b>In vivo</b> in the coding bar turns the marked text itself into a code. Later: rename, move under another code as a subcode, merge similar codes (arrow icon). Everything reversible with Ctrl+Z.",
     r: 'qda_code_move("missing mentor", parent = "Need for support")\nqda_code_merge("nobody to ask", into = "missing mentor")', tips: ["Condense regularly – tidy up after every second or third interview."] },
-  { id: "autocode", t: "Code search hits", tag: "de", img: [["28-auto-codieren.png", "Code all hits at once"]], txt: "Search at the bottom centre, then “Code all N hits with …” – just the word or the whole segment. One Ctrl+Z takes them all back.",
+  { id: "autocode", t: "Code search hits", tag: "de", img: [["28-auto-codieren.png", "Code all hits at once"]], txt: "Search in <b>All Codings</b> (in the middle below the text; click its header if it is collapsed), then “Code all N hits with …” – just the word or the whole segment. One Ctrl+Z takes them all back.",
     r: 'qda_autocode("colleague", code = "Team climate", scope = "segment")', tips: ["Don’t trust it blindly: review the hits via the code afterwards and delete what doesn’t fit. Auto-coding doesn’t replace reading."] },
   { id: "mayring", t: "Mayring table", tag: "in", img: [["32-mayring.png", "Paraphrase and generalisation for all codings"]], txt: "<b>Analysis → Summary (Mayring)</b>: all codings with their passage and one field each for paraphrase and generalisation. Saved when you leave a field; exportable as CSV for Excel.",
     r: 'qda_coding_set_summary(12, paraphrase = "Would quit without her colleagues",\n                       generalization = "Team as a reason to stay")', tips: ["Paraphrases also appear in the report’s margin column next to the interview."] },
-  { id: "compare", t: "Compare & summarise cases", tag: "beide", img: [["29-fallvergleich.png", "Case comparison in the code matrix"], ["16-summary-grid.png", "Summary grid: one summary per code and document"]], txt: "<b>Code matrix</b> (codes × documents); under “Columns” a case comparison by variable, e.g. role. The <b>summary grid</b> holds thematic summaries per code and case – ideal for Kuckartz and Flick.",
+  { id: "compare", t: "Compare & summarise cases", tag: "beide", img: [["29-fallvergleich.png", "Case comparison in the code matrix"], ["16-summary-grid.png", "Summary grid: one summary per code and document"]], txt: "<b>Code matrix</b> (codes × documents; below the text, click its header to open it); under “Columns” a case comparison by variable, e.g. role. The <b>summary grid</b> holds thematic summaries per code and case – ideal for Kuckartz and Flick.",
     r: 'qda_matrix()\nqda_case_matrix("Role")\nqda_summary_set("Team climate", 1, "R1 experiences the team as a key resource …")', tips: ["Matrix numbers show where to read more closely – not what “holds true”."] },
   { id: "cases", t: "Cases: more than one document", tag: "beide", img: [["47-faelle.png", "Create cases, assign documents and passages, case variables"], ["48-matrix-faelle.png", "Code matrix by a case variable"]], txt: "If a person was interviewed twice or several people speak in a group interview, create <b>cases</b>: <b>Cases …</b> in the documents panel. A case bundles whole documents or passages and has its own variables. In the code matrix you then choose “Cases” or “Case variable: …” as columns.",
     r: 'qda_cases_from_speakers("group_1.txt")      # group interview: one case per speaker\nqda_cases_from_variable("person")            # several interviews per person\nqda_case_set_var("P1", "site", "North")\nqda_case_matrix("site", unit = "case")',
@@ -1748,6 +1769,17 @@ const ICON = {
   moon: I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'), reset: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
   lock: I('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
 };
+// Theme button: the diving jellyfish, as in jellyqda (app + website) and
+// jellyqda drift & play. Light: it floats near the surface; dark: it turns
+// over and dives into deep blue water. Animation in pure CSS
+// (css/02-layout.css, keyed on data-theme), so no re-render is needed.
+const DIVE = '<svg class="dive" viewBox="0 0 64 64" aria-hidden="true"><rect class="tw" x="2" y="2" width="60" height="60" rx="16"/>' +
+  '<g class="tbubs"><circle cx="14" cy="50" r="2.4"/><circle cx="50" cy="44" r="1.8"/><circle cx="46" cy="56" r="1.5"/></g>' +
+  '<g class="tj"><g class="tj-in"><path class="tbell" d="M16 30c0-9 7-16 16-16s16 7 16 16c0 2-1.5 3-3 3H19c-1.5 0-3-1-3-3z"/>' +
+  '<path class="ttent" d="M22 35c0 6-3 8-3 12M28 35c0 6 2 8 0 13M36 35c0 6-2 8 0 13M42 35c0 6 3 8 3 12"/>' +
+  '<circle class="teye" cx="27" cy="25" r="2.3"/><circle class="teye" cx="37" cy="25" r="2.3"/></g></g></svg>';
+// tooltip of the jellyfish: what a click will do
+const diveLabel = () => document.documentElement.getAttribute("data-theme") === "light" ? UI.themeDive : UI.themeSurface;
 const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
   '<rect width="64" height="64" rx="18" fill="url(#lg)"/><rect width="64" height="64" rx="18" fill="url(#gl)"/><path d="M16 32c0-9 7-16 16-16s16 7 16 16c0 2-1.5 3-3 3H19c-1.5 0-3-1-3-3z" fill="#fff"/>' +
   '<path d="M22 37c0 6-3 8-3 12M28 37c0 6 2 8 0 13M36 37c0 6-2 8 0 13M42 37c0 6 3 8 3 12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>' +
@@ -2256,7 +2288,7 @@ function noticeBar() {
 function vHome() {
   const P = progress(), sel = S.sel, H = UI.home;
   const th = document.documentElement.getAttribute("data-theme");
-  let h = '<div class="top">' + LOGO + '<div class="grow"><h1>' + UI.title + "</h1><p>" + UI.tagline + '</p></div><a class="iconbtn langbtn" href="' + UI.other.href + location.hash + '" title="' + UI.other.title + '" lang="' + UI.other.label.toLowerCase() + '">' + UI.other.label + '</a><button class="iconbtn" data-act="theme" aria-label="' + UI.themeToggle + '">' + (th === "light" ? ICON.moon : ICON.sun) + "</button></div>";
+  let h = '<div class="top">' + LOGO + '<div class="grow"><h1>' + UI.title + "</h1><p>" + UI.tagline + '</p></div><a class="iconbtn langbtn" href="' + UI.other.href + location.hash + '" title="' + UI.other.title + '" lang="' + UI.other.label.toLowerCase() + '">' + UI.other.label + '</a><button class="iconbtn divebtn" data-act="theme" title="' + diveLabel() + '" aria-label="' + diveLabel() + '" aria-pressed="' + (th === "dark") + '">' + DIVE + "</button></div>";
   h += noticeBar();
   h += '<div class="hero"><div class="row"><div class="ring">' + ring(P.p) + '<div class="v"><div>' + Math.round(P.p * 100) + "%<small>" + H.progress + "</small></div></div></div><div><h3>" +
     (sel.pr ? H.heroDone : H.heroNew) + "</h3><p>" + (sel.pr ? IV[sel.iv].name + " · " + LG[sel.lg].name + " · " + PR[sel.pr].name : H.heroText) + "</p></div></div>" +
@@ -2483,7 +2515,9 @@ document.addEventListener("click", (e) => {
     const i = +k, was = S.tour[i]; S.tour[i] = !was; save();
     if (!was && i < TOUR.length - 1) location.hash = "#/tool/" + (i + 2); else render(true);
   } else if (a === "theme") {
-    S.theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; save(); applyTheme(); render(true);
+    // no re-render: the jellyfish dives / surfaces by CSS, only its label changes
+    S.theme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; save(); applyTheme();
+    el.title = diveLabel(); el.setAttribute("aria-label", el.title); el.setAttribute("aria-pressed", String(S.theme === "dark"));
   } else if (a === "settheme") {
     S.theme = k === "auto" ? null : k; save(); applyTheme(); render(true);
   } else if (a === "notice-ok") {

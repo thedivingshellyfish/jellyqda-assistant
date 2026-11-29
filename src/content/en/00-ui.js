@@ -10,7 +10,7 @@ const UI = {
   tabs: ["Home", "Compass", "Basics", "jellyqda", "More"],
   fit: ["rather not", "possible", "good fit"], rec: "recommended", toGoal: "matches your aim",
   sup: ["support only", "partly", "well supported"], supPre: "jellyqda: ",
-  back: "Back", next: "Next", copy: "Copy", copied: "Copied ✓", themeToggle: "Switch light/dark", textLabel: "Text",
+  back: "Back", next: "Next", copy: "Copy", copied: "Copied ✓", themeDive: "Dive: dark theme", themeSurface: "Surface: light theme", textLabel: "Text",
   shotMissing: "Screenshot appears on the project website",
   steps: ["Aim", "Interview", "Openness", "Logic", "Method", "Roadmap"],
   komp: {
@@ -37,7 +37,7 @@ const UI = {
     stepsT: "🪜 Steps: ", jq: "🪼 Your path in jellyqda", allSteps: "All functions step by step with screenshots →",
     method: "✍️ Building block for your methods section", methodNote: "A starting point, not a finished text. Replace placeholders in [square brackets] and back them up with sources.",
     lit: "📚 Further reading", litNote: "Please check editions before citing.",
-    printTitle: "Research roadmap", printMade: "Created with the jellyqda Assistant on ", printUrl: "thedivingshellyfish.github.io/jellyqda/assistant/"
+    printTitle: "Research roadmap", printMade: "Created with the jellyqda Assistant on ", printUrl: "thedivingshellyfish.github.io/jellyqda-assistant/"
   },
   home: {
     progress: "done", heroDone: "Your roadmap is ready 🎉", heroNew: "Where are you right now?",
@@ -48,7 +48,7 @@ const UI = {
     faq: "Popular questions",
     faqs: [["#/basics/intercoder", "🤝", "Intercoder agreement – do I need it?", "with a kappa calculator to try out"], ["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
   },
-  foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="#/more/set">Privacy</a>',
+  foot: 'jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-converter/">Converter</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-drift-and-play/">drift &amp; play</a> · <a href="#/more/set">Privacy</a>',
   basics: { title: "Basics", read: (a, b) => a + " of " + b + " read", quiz: "Quiz", quizT: "🎯 Quick check", right: "Correct! ", wrong: "Not quite. ", mark: " Mark as read", isRead: " Read", good: "Well done ✓", crumb: "Basics" },
   tour: { title: "jellyqda step by step", done: (a, b) => a + " of " + b + " done", step: "Step", asR: "The same as R code:", tip: "Tip", isDone: " Done", doneNext: " Done & next",
     more: 'In full detail: <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda/dev/reference/">R reference</a>',
