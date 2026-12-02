@@ -11,8 +11,8 @@ ${vis("kappa")}
 <div class="tblwrap"><table class="tbl"><tr><th>Maß</th><th>Was es tut</th><th>Faustregel</th></tr>
 <tr><td><b>Prozentuale Übereinstimmung</b></td><td>Anteil der Segmente, die beide gleich kodiert haben</td><td>leicht verständlich, berücksichtigt aber keinen Zufall</td></tr>
 <tr><td><b>Cohens Kappa</b></td><td>Übereinstimmung, bereinigt um das, was schon durch Zufall passen würde</td><td>ab .61 „substanziell“, ab .81 „fast vollkommen“ (Landis & Koch)</td></tr>
-<tr><td><b>Brennan & Prediger</b></td><td>wie Kappa, aber mit gleich verteiltem Zufall – robust bei seltenen Codes</td><td>wie Kappa</td></tr>
-<tr><td><b>Krippendorffs Alpha</b></td><td>zufallsbereinigt, auch für mehr Personen und fehlende Werte</td><td>≥ .80 verlässlich, ≥ .667 vorläufig (Krippendorff)</td></tr></table></div>
+<tr><td><b>Brennan & Prediger</b></td><td>wie Kappa, aber mit gleich verteiltem Zufall – robust bei seltenen Codes</td><td>Skala wie Kappa. Aber Vorsicht: Bei zwei Kategorien (Code vergeben: ja/nein) ist es nur die umgerechnete Prozent-Übereinstimmung (2 × Prozent − 1) und fällt daher oft schmeichelhaft aus</td></tr>
+<tr><td><b>Krippendorffs Alpha</b></td><td>zufallsbereinigt, auch für mehr Personen und fehlende Werte</td><td>≥ .800 verlässlich, ≥ .667 vorläufig (Krippendorff 2004). Diese Grenzen gelten nur für Alpha, nicht für Kappa</td></tr></table></div>
 ${usePanel({
   when: ["Bei deduktivem Vorgehen mit Kodierleitfaden – vor allem nach dem Probedurchlauf", "Wenn deine Betreuung oder ein Journal einen Wert verlangt", "Wenn mehrere Personen das Material aufteilen und gleich kodieren sollen"],
   gain: ["Du erfährst, ob deine Kategorien für andere verständlich sind – nicht nur für dich", "Die Abweichungen zeigen dir genau, wo Definition oder Kodierregel unklar sind", "Ein berichteter Wert stärkt die Nachvollziehbarkeit deiner Arbeit"],

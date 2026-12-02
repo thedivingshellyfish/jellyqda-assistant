@@ -21,6 +21,7 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 .gl div { font-size: 13.8px; color: var(--text2); }
 .lit { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13.8px; }
 .lit:last-child { border-bottom: 0; }
+.lit a, .panel .small a { overflow-wrap: anywhere; }
 .lit .chips { margin-top: 6px; gap: 5px; }
 .setrow { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); }
 .setrow:last-child { border-bottom: 0; }
