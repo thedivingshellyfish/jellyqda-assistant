@@ -435,6 +435,31 @@ table.heat th .cchip { font-size: 10.5px; }
 
 @media print { .use { grid-template-columns: 1fr; } .qc, .hc, .icc, .bar, .crit button, .phases button { cursor: default; } }
 
+/* reliability as a path (js/08a-reliability.js) */
+.relsteps { margin-top: 4px; }
+.vis .btn svg { width: 18px; height: 18px; margin: 0; }
+.relhead { border-top: 1px solid var(--line); padding-top: 10px; }
+.relhead h3 { margin: 0 0 4px; }
+.relcard { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.relcard > p:first-child { margin: 0 0 8px; }
+.relopts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.relsrc { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
+.relsrc b { color: var(--text2); }
+.relmore { margin-top: 10px; font-size: 13.5px; }
+.relmore summary { cursor: pointer; font-weight: 750; }
+.relmore ol, .relmore ul { padding-left: 20px; }
+.icgrid.ro .icc { cursor: default; display: grid; place-items: center; }
+.tbl.four td, .tbl.four th { text-align: center; }
+.relband { position: relative; display: flex; height: 30px; border-radius: 9px; overflow: visible; margin: 6px 0 4px; font-size: 10.5px; font-weight: 750; }
+.relband span { display: grid; place-items: center; text-align: center; color: #1f2937; line-height: 1.1; padding: 0 2px; min-width: 0; overflow: hidden; }
+.relband span:first-child { border-radius: 9px 0 0 9px; } .relband span:last-child { border-radius: 0 9px 9px 0; }
+.relband.lk span:nth-child(1) { background: #fca5a5; } .relband.lk span:nth-child(2) { background: #fdba74; } .relband.lk span:nth-child(3) { background: #fde68a; }
+.relband.lk span:nth-child(4) { background: #bef264; } .relband.lk span:nth-child(5) { background: #6ee7b7; }
+.relband.ka span:nth-child(1) { background: #fca5a5; } .relband.ka span:nth-child(2) { background: #fde68a; } .relband.ka span:nth-child(3) { background: #6ee7b7; }
+.relband i { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--card); }
+.reldev { border-top: 1px solid var(--line); padding: 8px 0; display: grid; gap: 6px; }
+@media print { .relsteps { display: none; } }
+
 /* jellyqda Assistant :: css/05-diagrams-team.css
    Diagrams for jellyqda 0.10 (js/08-diagrams-team.js): cases, team work,
    pseudonymisation. Joined in file-name order by build.py into the <style>
@@ -974,9 +999,9 @@ const ZI = {
    img = [[file in IMG, caption], ...], txt = text, r = the same as R code, tips. */
 
 const TOUR = [
-  { id: "install", t: "Install", tag: "start", img: [], txt: "You need R 4.0 or later, ideally with RStudio (both free). Then one single line in the R console – the script installs everything, checks the installation and tells you what to do next.",
-    r: 'source("https://raw.githubusercontent.com/thedivingshellyfish/jellyqda/main/install_jellyqda.R")',
-    tips: ["R and RStudio not installed yet? The <a href=\"https://thedivingshellyfish.github.io/jellyqda/#install\">install guide</a> shows every step for your system – Debian, Ubuntu, Pop!_OS, openSUSE, Fedora, Arch, NixOS, macOS, Windows and FreeBSD –, with every command ready to copy.", "On Linux, PDF/Word import needs system libraries once – the script names the right command."] },
+  { id: "install", t: "Install", tag: "start", img: [], txt: "You need R 4.0 or later, ideally with RStudio (both free). Then one line in the R console: it installs jellyqda from <a href=\"https://thedivingshellyfish.r-universe.dev\">r-universe</a> (ready-made packages for Windows and macOS) and everything the app needs from CRAN.",
+    r: 'install.packages("jellyqda",\n  repos = c("https://thedivingshellyfish.r-universe.dev",\n            "https://cloud.r-project.org"),\n  dependencies = TRUE)',
+    tips: ["R and RStudio not installed yet? The <a href=\"https://thedivingshellyfish.github.io/jellyqda/#install\">install guide</a> shows every step for your system – Debian, Ubuntu, Pop!_OS, openSUSE, Fedora, Arch, NixOS, macOS, Windows and FreeBSD –, with every command ready to copy.", "<b>Linux:</b> here R builds the packages itself. So install the system libraries once <b>first</b> – the install guide has the one command for your system.", "Prefer checks and explanations? The install script installs everything, checks the installation, names missing libraries on Linux and tells you what to do next: <code>source('https://raw.githubusercontent.com/thedivingshellyfish/jellyqda/main/install_jellyqda.R')</code>"] },
   { id: "project", t: "Create a project & start the app", tag: "start", img: [["01-uebersicht.png", "The interface: documents, code system, document browser, memos"]], txt: "A project is one single file (<code>*.jellyqda</code>). Every action is saved immediately.",
     r: 'library(jellyqda)\nqda_open("my-thesis.jellyqda")  # create or reopen\nqda_app(lang = "en")              # start the app in the browser',
     tips: ["<b>Layout:</b> documents and code system on the left, the text in the middle, memos on the right. Below the text, collapsed: <b>All Codings</b>, <b>summary grid</b> and <b>code matrix</b> – click a header to open or close a panel. All Codings opens by itself as soon as you click a code.", "Change the width and height of the panels with the handles between them; drag a panel by its header into another column. <b>Export → Reset layout</b> brings back the default.", "In the toolbar at the top right: the <b>compass</b> and the <b>arrows</b> open this assistant and the converter, the little <b>jellyfish</b> switches dark mode (it dives).", "To try it without your own data: the example interview in the package or the fictitious transcripts in the <code>demo/</code> folder."] },
@@ -989,7 +1014,7 @@ const TOUR = [
   { id: "survey", t: "Import open survey answers", tag: "beide", img: [["45-fragebogen-import.png", "Survey import: column roles are suggested, with a preview"]], txt: "Open answers from an online survey (SoSci Survey, LimeSurvey, Qualtrics, Google Forms …) as CSV or Excel: <b>Import a survey</b> in the documents panel. Each respondent becomes a document, each open answer a segment, chosen columns (age, programme …) become variables. Optionally every answer is pre-coded with its question.",
     r: 'qda_survey_columns("survey.csv")             # which column is what?\nqda_import_survey("survey.csv", code_questions = TRUE)',
     tips: ["Short answers suit content analysis (structuring, evaluative) – less so reconstructive methods.", "Re-importing skips respondents who are already there, so you can add late answers."] },
-  { id: "segments", t: "Check segments", tag: "beide", img: [["09-segmentleiste.png", "Split and merge segments"]], txt: "Segments are the basic units of your text: by paragraphs or by speaker turns (<code>[00:01:12] R: …</code>). Splitting and merging takes one click into the text.",
+  { id: "segments", t: "Check segments", tag: "beide", img: [["09-segmentleiste.png", "Split and merge segments"]], txt: "Segments are the basic units of your text. Three rules: by paragraphs (blank lines), by speaker turns (<code>[00:01:12] R: …</code>) or every line on its own (for lists). Splitting and merging takes one click into the text.",
     r: 'qda_segments_set(1, "speaker")   # change the rule for document 1', tips: ["Open interviews: rather paragraphs. Semi-structured interviews: speaker turns."] },
   { id: "codesystem", t: "Build the code system", tag: "de", img: [["05-codesystem.png", "Code tree with codes, subcodes and thread"]], txt: "In the <b>Code System</b>, create main categories with “+ Code” and below them “+ Subcode”. Double-click renames, the colour dot colours the whole family. With a deductive approach this is where your category system from theory or guide takes shape.",
     r: 'qda_code_add("Team climate")\nqda_code_add("Support", parent = "Team climate")\nqda_code_set_color("Team climate", "#009E73")', tips: ["With an inductive approach you start almost empty – codes emerge while reading."] },
@@ -1444,6 +1469,138 @@ Object.assign(VISTX, {
   }
 });
 
+/* jellyqda Assistant :: content/en/13-reliability.js
+   Texts for "Reliability as a path" (roadmap A3); logic in js/08a-reliability.js.
+   Every statement has a source (src at the end of each step; reference list: 07-literature.js).
+   German sources are paraphrased (no quotation marks); English sources are quoted verbatim.
+   "The Assistant recommends" = our own recommendation, deliberately without a source claim.
+   Functions get (already formatted) numbers and return text. */
+
+VISTX.rel = {
+  goalL: "What it is about:", srcL: "Sources:",
+  steps: [
+    { t: "Does it fit?", goal: "A coefficient fits some methods and not others." },
+    { t: "Decide", goal: "Unit, category level and minimum change the result – so you decide them beforehand." },
+    { t: "Code", goal: "Only material coded independently can be compared meaningfully." },
+    { t: "Measure", goal: "With rare codes, kappa and alpha drop although almost everything agrees." },
+    { t: "Read", goal: "Scales are conventions, and agreement does not mean correctness." },
+    { t: "Act", goal: "Disagreements are material for improving the coding guide." }
+  ],
+
+  s1: {
+    opts: [["meas", "Measure"], ["cons", "Discuss together"], ["both", "Both"]],
+    right: "Fits.", wrong: (x) => "Rather: " + x + ".", open: "It depends.",
+    cards: [
+      { q: "You use qualitative content analysis. Category system and coding guide are in place, two people split the material.", a: "meas",
+        ex: "Intercoder agreement belongs to the tradition of (qualitative) content analysis.",
+        src: "Rädiker & Kuckartz (2019, p. 288)" },
+      { q: "You work with an interpretive-reconstructive method or grounded theory.", a: "cons",
+        ex: "With these methods the question of intercoder agreement arises rarely or not at all. In interpretive social research, quality shows in other criteria, such as appropriateness to the subject, closeness to the data, transparency and reflection on one’s own positionality.",
+        src: "Rädiker & Kuckartz (2019, p. 288); Birkholz, Bochmann & Schank (2020, p. 331)" },
+      { q: "You are building categories inductively from the material.", a: "cons",
+        ex: "While categories are still emerging, computing coefficients makes no sense. Better: several people make suggestions independently, then you compare and discuss them.",
+        src: "Rädiker & Kuckartz (2019, pp. 102–103)" },
+      { q: "A research group builds categories inductively, codes in a team of three and still wants to know whether it is on course.", a: "both",
+        ex: "This is what one research group did: they coded by consensus, used percent agreement repeatedly as a “compass” and finally computed kappa with external coders. It is an experience report, not a rule – and the numbers served as a compass, not as proof of quality.",
+        src: "Becker et al. (2019, paras. 8, 10, 15)" },
+      { q: "Thesis: you code on your own.", a: "any",
+        ex: "There is no single answer. Theses are often solo work; agree with your supervisor whether you can do without intercoder agreement (Eickenberg). For qualitative content analysis, Rädiker & Kuckartz advise against dropping it entirely: a little is better than nothing. Kempny et al. describe the problem: students often work alone, so mutual validation is missing.",
+        src: "Eickenberg (2026, pp. 4–5); Rädiker & Kuckartz (2019, p. 290); Kempny et al. (2026, pp. 162–163)" }
+    ]
+  },
+
+  s2: {
+    data: "Example: three interviews with four segments each, the code family “Team” with the subcodes “Help” and “Conflict”. Persons A and B coded independently.",
+    minQ: "First, set your minimum for Krippendorff’s alpha:",
+    mins: [[0.667, "α ≥ .667 (tentative conclusions)"], [0.8, "α ≥ .800 (reliable conclusions)"]],
+    minWhy: "<b>The Assistant recommends:</b> set the minimum before measuring – otherwise it can be chosen to fit the result. Krippendorff (2004) advises choosing it by the costs of drawing wrong conclusions; Rädiker & Kuckartz (2019, p. 298) recommend justifying it on substantive grounds.",
+    locked: "Set. Now choose unit and category level – your minimum stays.",
+    units: [["seg", "Unit: segments"], ["doc", "Unit: documents"]],
+    lvls: [["code", "each code"], ["fam", "code families"]],
+    head: ["Category", "Percent", "Kappa", "Alpha"],
+    cats: { h: "Team › Help", k: "Team › Conflict", T: "Team (whole family)" },
+    decT: "The smallest value decides",
+    dec: (v, min, pass) => "The smallest alpha is " + v + ", your minimum " + min + ": " + (pass ? "reached." : "not reached – back to the coding guide.") +
+      " Krippendorff (2004) recommends testing each category on its own: averages hide unreliable categories.",
+    none: "By documents, both assigned the code family in all three interviews: 100 % agreement, but no chance-corrected value can be computed. The same codings can give very different percentages depending on the unit (Rädiker & Kuckartz 2019, pp. 292–295), and with small numbers a single disagreement costs many percentage points (p. 297).",
+    afterT: "And if you had chosen the minimum only now?",
+    after: "Same codings, four analyses. With “segments · code families” you would pass .667, with “segments · each code” you would not. Whoever chooses unit, level and minimum after measuring can pick the result. So: decide beforehand and state it in the methods section.",
+    notComp: "cannot be computed",
+    jq: "<b>Analysis → Intercoder</b>: unit of analysis <i>segments</i> or <i>documents</i>, categories <i>each code and subcode</i> or <i>code families</i>. The segments (e.g. speaker turns) are fixed beforehand; a segment counts as coded as soon as a coding touches it. Chance-corrected measures need such units fixed in advance (Rädiker & Kuckartz 2019, p. 303).",
+    src: "Krippendorff (2004), Recommendations (iii) and (iv); Rädiker & Kuckartz (2019, p. 291: do not test all codes at once, first themes, then subcodes; pp. 292–295: unit document or segment; pp. 297–298; p. 303); Hutter (2020, pp. 846–847: test the delimitation of units, too); Becker et al. (2019, para. 8: forming the units needs practice); jellyqda wiki “Intercoder agreement”."
+  },
+
+  s3: {
+    round: (n) => "Probe " + n,
+    start: "A and B coded independently. What happens if B looks at A’s codings while coding?",
+    peek: "B peeks at A", reset: "Independent again",
+    rising: "The values rise – but not because the coding guide got better.",
+    bannerT: "What is measured now is the agreement between you, not the guide",
+    banner: "Perfect agreement can also come from coders who “agreed in advance of the coding effort to make their task easy” – then it is no evidence of reliability (Krippendorff 2004). For percent, kappa and alpha, independent coding is generally mandatory (Rädiker & Kuckartz 2019, p. 289).",
+    jqT: "In jellyqda",
+    jq: "The <b>blind copy</b> gives the second person the same documents and the same code system with the coding guide, but without your codings.",
+    src: "Rädiker & Kuckartz (2019, p. 289); Krippendorff (2004), Relation Between Agreement and Reliability and Consequences of Lombard et al.’s Reliability Standards; Brennan & Prediger (1981, p. 688: “the assigners operate independently”); Becker et al. (2019, para. 8: even with consensual coding, code independently first, then compare)."
+  },
+
+  s4: {
+    q: "How common is the code?",
+    how: "100 segments. A and B assign the code equally often and disagree in exactly 8 segments (4 + 4) – agreement always stays at 92 %.",
+    high: "With common codes, kappa and Brennan & Prediger are close. Choose 10 % or 5 %.",
+    low: "Kappa and alpha collapse although 92 % agree: the kappa paradox (Feinstein & Cicchetti 1990). With rare codes, “neither assigned it” is the normal case, so the formula already expects a lot of agreement by chance. Unequal marginal distributions can make Cohen’s kappa absurd and paradoxical (Rädiker & Kuckartz 2019, p. 301). Brennan & Prediger stays at .84: with two categories it is just rescaled percent agreement (2 × .92 − 1) and does not respond to rare codes (Krippendorff 2004).",
+    wayT: "Step-by-step calculation",
+    aYes: "A: yes", aNo: "A: no", bYes: "B: yes", bNo: "B: no",
+    way: (r, p, a1, b1, pe, k) => [
+      "Observed agreement: p₀ = (" + r.both + " + " + r.none + ") / 100 = " + p,
+      "A assigns the code in " + a1 + " of the segments, B in " + b1 + ".",
+      "Expected chance agreement: pₑ = " + a1 + " × " + b1 + " + (1 − " + a1 + ") × (1 − " + b1 + ") = " + pe,
+      "Cohen’s kappa: κ = (p₀ − pₑ) / (1 − pₑ) = " + k,
+      "Brennan & Prediger: with two categories pₑ = 1/2, so κₙ = (p₀ − 0.5) / 0.5."
+    ],
+    maxqda: "If you know MAXQDA: it computes κₙ differently. MAXQDA counts only coded segments and, for a single code, sets Pc = n/(n+1)² (Rädiker & Kuckartz 2019, p. 302). Here every segment has a fixed yes/no decision, so Pc = 1/2 after Brennan & Prediger (1981). Both are right – for different situations.",
+    tryT: "Try it yourself: 12 segments",
+    src: "Cohen (1960); Brennan & Prediger (1981, pp. 690–694); Feinstein & Cicchetti (1990); Rädiker & Kuckartz (2019, pp. 300–302); Krippendorff (2004), A Comparison of Seven Agreement Coefficients."
+  },
+
+  s5: {
+    from: (prev, k, a) => "The markers show the values from step ④ (code in " + prev + " % of the segments): kappa " + k + ", alpha " + a + ".",
+    lkT: "Kappa – words after Landis & Koch (1977)",
+    kaT: "Alpha – limits after Krippendorff (2004)",
+    ka: ["too low", "tentative", "reliable"],
+    conv: "Such scales are conventions. Rädiker & Kuckartz (2019, p. 303) consider the Landis & Koch benchmarks highly questionable; Krippendorff (2004): “there are no magical numbers”. His limits apply to alpha only, and he rejects Cohen’s kappa as a reliability measure. Different scales give different words: following Mayring, one research group calls kappa values of .823 to .910 very good (Becker et al. 2019, para. 10); after Landis & Koch they would be “almost perfect”. Measures should not be “blindly chosen because of tradition and convention” (Brennan & Prediger 1981, p. 698). <b>The Assistant recommends:</b> report several values and say what each one stands for.",
+    qT: "Mini quiz: uniform = correct?",
+    model: "Model",
+    qtxt: (k, p) => "Imagine there were a model answer. A and B code exactly alike: kappa = " + k + ". But they agree with the model answer in only " + p + ". Did they code well?",
+    qo: ["Yes – kappa is 1", "Not necessarily"],
+    no: "Not quite.",
+    ex: "Both can be wrong in the same way. “agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004, p. 414). Reliability studies have “no criterion for the ‘correctness’ of judgments” (Cohen, quoted in Brennan & Prediger 1981, p. 692). Whether the categories capture what is meant is a question of validity.",
+    src: "Landis & Koch (1977); Krippendorff (2004), Recommendations (iii), endnote 14, Common Misinterpretations of π and κ, p. 414; Rädiker & Kuckartz (2019, p. 303); Brennan & Prediger (1981, pp. 692, 698); Becker et al. (2019, para. 10)."
+  },
+
+  s6: {
+    intro: (n, k) => n ? "The " + n + (n === 1 ? " disagreement" : " disagreements") + " from step ③, coded independently (kappa = " + k + "). How do you deal with each one?" : "",
+    noneT: "No disagreements left", none: "In this game the guide now holds. Adapt the text block below.",
+    seg: (i) => "Segment " + i + ":", who: (a) => a ? "A coded it, B did not." : "B coded it, A did not.",
+    acts: [["take", "Agree"], ["sharp", "Sharpen the guide"], ["open", "Open → main category"]],
+    why: {
+      take: "You discuss the passage, agree on one coding and record the agreement (Rädiker & Kuckartz 2019, pp. 296–297).",
+      sharp: "You sharpen definition, coding rule or anchor example. Changes to the category system belong in the research log (Becker et al. 2019, paras. 6, 16).",
+      open: "If you cannot agree, the passage stays in the main category for now, until a fitting subcategory is found – this is what one research group did (Becker et al. 2019, para. 9)."
+    },
+    afterT: "What does this change about the measured value?",
+    after: (k, rest) => "Nothing: kappa stays " + k + ". Resolving disagreements after measuring “does not affect the measured reliability” (Krippendorff 2004, Recommendations iv) – it improves your analysis, not the value. A coefficient should not make you lose sight of improving the category system (Rädiker & Kuckartz 2019, p. 303). So test early and more than once: two documents, discuss the disagreements, two more (pp. 290–291). In this game, " + rest + (rest === 1 ? " disagreement remains" : " disagreements remain") + " in the next probe: only where you sharpened the guide is the cause removed.",
+    loop: "Code a new probe (back to ③)",
+    textT: "Text block for the methods section",
+    textHow: "Built from your settings in ② and the values from ③. The numbers in [square brackets] come from the game – put in your own. Report not just one overall value but also minimum and maximum per code, the number of codings and disagreements, and the causes of remaining differences (Rädiker & Kuckartz 2019, pp. 297–298).",
+    textL: "Text",
+    text: (o) => "To check the category system, a second person coded [number] of [number] interviews independently, based on the coding guide (blind copy in jellyqda). The units of analysis were " +
+      (o.unit === "seg" ? "the segments fixed in advance (speaker turns, n = [number])" : "the documents (n = [number])") + "; we compared " + (o.lvl === "code" ? "each code and subcode separately" : "at the level of code families") +
+      ". We set the minimum in advance: Krippendorff’s α ≥ " + (o.min || "[value]") + ". In probe " + o.round + ", percent agreement was [" + o.p + "], Cohen’s κ = [" + o.k + "] and Krippendorff’s α = [" + o.a + "]" +
+      " (per code: minimum [value] for “[code]”, maximum [value] for “[code]”; [number] codings, [number] disagreements). We discussed the disagreements together, agreed on one coding, sharpened the coding guide and recorded the changes in the log. [Causes of remaining disagreements.]",
+    print: "Print / save as PDF",
+    src: "Krippendorff (2004), Recommendations (iv); Rädiker & Kuckartz (2019, pp. 290–291, 296–298, 303); Becker et al. (2019, paras. 6, 9, 16)."
+  }
+};
+
 /* jellyqda Assistant :: content/en/basics/00-list.js
    The basics: one file per module, shown in file-name order.
    Each file adds one module with MOD.push({...}):
@@ -1706,8 +1863,8 @@ MOD.push(
   { id: "intercoder", icon: "🤝", color: "#22c55e", title: "Intercoder agreement", blurb: "Do two people code the same way? Kappa & co. to try out – and what you do with the result.",
     body: () => `
 <div class="md"><p>If your categories are well described, a second person should code the same passages in a similar way. <b>Intercoder agreement</b> measures exactly that: two people code the same material independently, then the codings are compared.</p>
-<p>Play with the calculator: tap fields as if you or the second person had coded a segment. Also try “Rare code” – something surprising happens there.</p></div>
-${vis("kappa")}
+<p>The path below takes you through an intercoder check in six steps, each with a small game. What you choose in one step carries over into the next. The sources are listed under each step.</p></div>
+${vis("rel")}
 <div class="tblwrap"><table class="tbl"><tr><th>Measure</th><th>What it does</th><th>Rough guide</th></tr>
 <tr><td><b>Percent agreement</b></td><td>share of segments both coded the same way</td><td>easy to understand, but ignores chance</td></tr>
 <tr><td><b>Cohen’s kappa</b></td><td>agreement, corrected for what would match by chance anyway</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
@@ -1716,13 +1873,17 @@ ${vis("kappa")}
 ${usePanel({
   when: ["With a deductive approach and a coding guideline – above all after the trial run", "When your supervisor or a journal asks for a value", "When several people split the material and should code the same way"],
   gain: ["You find out whether your categories are understandable for others – not just for you", "The disagreements show you exactly where definition or coding rule are unclear", "A reported value strengthens the comprehensibility of your work"],
-  next: ["From about .80: go on with the main run, report the value in the methods section", "Between .60 and .80: go through the disagreements together, sharpen the coding rule, add anchor examples", "Below that: revise the category and do a new trial run"]
+  next: ["Above the minimum you set beforehand: go on with the main run, report the values in the methods section", "Below it: go through the disagreements together, sharpen the coding rule, add anchor examples", "Then: a new probe with further documents – test early and more than once (Rädiker & Kuckartz 2019, pp. 290–291)"]
 })}
-${box("tip", "💡", "Consensual coding as an alternative", "With inductive and reconstructive methods a coefficient often makes little sense – the categories only emerge as you go. Then you code in pairs, discuss every disagreement and agree on one version. The conversation about disagreements is often worth more than any number.")}
+${box("tip", "💡", "Consensual coding as an alternative", "While categories emerge inductively, and with interpretive-reconstructive methods, a coefficient usually makes little sense (Rädiker & Kuckartz 2019, pp. 102–103, 288). Then you code independently, discuss every disagreement and agree on one version. In any case, a coefficient should not make you lose sight of improving the category system (ibid., p. 303).")}
 ${box("jq", "🪼", "In jellyqda", "<b>Analysis → Intercoder</b>: <b>Download blind copy</b> and hand it over, load the second person’s file back, see all four measures per code and overall, and go through the disagreements with “Show” and “Take over”. The results also go into the report.<br>" + tourLink("intercoder"))}`,
     quiz: [
       { q: "You agree on 96 % of the segments, but kappa for a rare code is only .45. Why?", o: ["The software miscalculated", "Kappa corrects for chance – with rare codes, agreement by chance alone is already very high", "96 % is too low", "Kappa only works with three coders"], a: 1, ex: "With a rare code, “neither of us coded it” is the normal case. Report percent agreement, kappa and Brennan & Prediger together and look at the disagreements." },
-      { q: "Kappa is .55. What is the best next step?", o: ["Code on and keep quiet about the value", "Discuss the disagreements together, revise coding rule and anchor examples, new trial run", "Create more codes", "Replace the second coder"], a: 1, ex: "A low value shows that you understand the category differently – you settle that on the material and in the coding guideline." }
+      { q: "Kappa is .55. What is the best next step?", o: ["Code on and keep quiet about the value", "Discuss the disagreements together, revise coding rule and anchor examples, new trial run", "Create more codes", "Replace the second coder"], a: 1, ex: "A low value shows that you understand the category differently – you settle that on the material and in the coding guideline." },
+      { q: "You are building categories inductively from the material. Is this the right moment for kappa?", o: ["Yes – the earlier, the better", "No – now rather make suggestions independently and discuss them together", "Yes, but only with three people", "Kappa is only for questionnaires"], a: 1, ex: "While categories are being built, computing coefficients makes no sense; better, several people make suggestions independently and compare them (Rädiker & Kuckartz 2019, pp. 102–103)." },
+      { q: "Why do you decide unit, category level and minimum before measuring?", o: ["Because jellyqda requires it", "Because otherwise you can pick the analysis that gives the nicest result", "So that kappa gets higher", "It does not matter as long as you report the value"], a: 1, ex: "The same codings give very different values depending on the unit (Rädiker & Kuckartz 2019, pp. 292–295). Setting the minimum beforehand is the Assistant’s recommendation; what counts then is the smallest value of any category (Krippendorff 2004)." },
+      { q: "A and B coded exactly alike, kappa = 1. What do you know now?", o: ["That the coding is correct", "That both coded alike – not whether it is correct", "That the coding guide is finished", "That no further probe is needed"], a: 1, ex: "“agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004, p. 414). Whether the coding is right is a question of validity." },
+      { q: "After measuring, you agree on all disagreements. What happens to the measured value?", o: ["It rises to 1", "Nothing – agreeing improves the analysis, not the value", "It drops", "You recompute and report the higher value"], a: 1, ex: "Resolving disagreements afterwards does not affect the measured reliability (Krippendorff 2004). The value only improves in a new probe with a sharpened guide." }
     ] }
 );
 
@@ -2533,6 +2694,225 @@ document.addEventListener("input", (e) => {
   VS.ps.key = e.target.value;
   const out = document.getElementById("ps-out");
   if (out) out.innerHTML = pseudoOut();
+});
+
+/* jellyqda Assistant :: js/08a-reliability.js
+   "Reliability as a path" (roadmap A3): six steps inside the basics module
+   "Intercoder agreement", each with a small game:
+     1 fit      scenario cards: measure, code by consensus, or both?
+     2 rules    fix a minimum first, then switch unit (segments | documents)
+                and level (each code | code families) on a mini data set
+     3 code     "agreement while coding": B copies A, the values rise to 1
+     4 measure  how rare is the code? the kappa paradox with 100 segments,
+                plus the 12-segment calculator vis("kappa")
+     5 read     scales as colour bands, and "uniform is not correct"
+     6 act      consensus round on the deviations of step 3, loop back to
+                step 3, and a text block for the methods section
+   Texts and sources: VISTX.rel (content/<lang>/13-reliability.js).
+   Named 08a so that it loads before 09-router.js, where the app starts.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+/* ---------- State (VS: not saved; only the current step is saved in S.relStep) ---------- */
+Object.assign(VS, {
+  rel: {
+    fit: {},                                   // 1: answer per scenario
+    min: null, unit: "seg", lvl: "code",       // 2: minimum (locked once chosen), unit, level
+    agree: 0,                                  // 3: how many deviations B has copied from A
+    prev: 20,                                  // 4: how common the code is (% of segments)
+    same: null,                                // 5: answer of the mini quiz
+    dec: {}, round: 1, devs: [3, 5, 8, 10]     // 6: decision per deviation, probe round, deviating segments of step 3
+  }
+});
+
+/* ---------- Data ---------- */
+// 2: three documents with four segments each; h and k are two subcodes of one code family
+const REL_MINI = {
+  a: ["h", "h", "", "k", "", "k", "h", "", "h", "", "k", ""],
+  b: ["h", "", "", "k", "", "h", "h", "", "h", "", "k", "h"]
+};
+// 3 and 6: person A, twelve segments; B = A with the segments in VS.rel.devs flipped
+const REL_A = [1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0];
+
+// the agreement table of step 2 for one unit and level: [[category, stats], ...]
+function relMiniStats(unit, lvl) {
+  const cats = lvl === "code" ? ["h", "k"] : ["T"];
+  const pick = (row, c) => row.map((s) => (c === "T" ? s !== "" : s.includes(c)) ? 1 : 0);
+  const byDoc = (v) => [0, 1, 2].map((d) => v.slice(d * 4, d * 4 + 4).some(Boolean) ? 1 : 0);
+  return cats.map((c) => {
+    let a = pick(REL_MINI.a, c), b = pick(REL_MINI.b, c);
+    if (unit === "doc") { a = byDoc(a); b = byDoc(b); }
+    return [c, kappaStats(a, b)];
+  });
+}
+// the decisive value: the smallest alpha (Krippendorff 2004, recommendation iv); null if none can be computed
+function relDecisive(rows) {
+  const v = rows.map((r) => r[1].a).filter((x) => x != null);
+  return v.length ? Math.min(...v) : null;
+}
+// 3: B as it is after `agree` copied deviations
+function relB() {
+  const B = REL_A.map((v, i) => VS.rel.devs.includes(i) ? 1 - v : v);
+  VS.rel.devs.slice(0, VS.rel.agree).forEach((i) => { B[i] = REL_A[i]; });
+  return B;
+}
+// 4: 100 segments, the code in `prev` % of them for both persons, 4 + 4 deviations
+function relRare(prev) {
+  const n1 = prev, A = [], B = [];
+  for (let i = 0; i < 100; i++) A.push(i < n1 ? 1 : 0);
+  for (let i = 0; i < 100; i++) B.push(i < n1 - 4 || (i >= n1 && i < n1 + 4) ? 1 : 0);
+  return { A, B, both: n1 - 4, onlyA: 4, onlyB: 4, none: 100 - n1 - 4 };
+}
+
+/* ---------- Small pieces ---------- */
+const relF = (v) => v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2).replace(".", VISTX.kappa.dec);
+const relF3 = (v) => v == null ? "–" : (Math.round(v * 1000) / 1000).toFixed(3).replace(".", VISTX.kappa.dec);
+const relPct = (p) => Math.round(p * 100) + " %";
+const relSrc = (s) => '<p class="relsrc"><b>' + VISTX.rel.srcL + "</b> " + s + "</p>";
+function relMetrics(m) {
+  const X = VISTX.kappa, bar = (v) => '<span class="mbar"><i style="width:' + Math.max(0, v == null ? 0 : v) * 100 + "%;background:" + (v == null ? "var(--line)" : v >= .8 ? "var(--good)" : v >= .6 ? "var(--warn)" : "var(--bad)") + '"></i></span>';
+  return '<div class="metrics">' + [["p", m.p], ["k", m.k], ["bp", m.bp], ["a", m.a]].map(([key, v]) =>
+    '<div class="met"><span>' + X.m[key] + "</span><b>" + (key === "p" ? relPct(v) : relF(v)) + "</b>" + bar(v) + "</div>").join("") + "</div>";
+}
+// a read-only row of segments (✓ = coded), deviations outlined in red
+function relRows(rows, cmp) {
+  const n = rows[0][1].length;
+  return '<div class="icgrid ro" style="--n:' + n + '"><span></span>' + rows[0][1].map((_, i) => '<span class="ich">' + (i + 1) + "</span>").join("") +
+    rows.map(([lbl, row]) => '<span class="icr">' + lbl + "</span>" + row.map((v, i) => '<span class="icc' + (v ? " on" : "") + (cmp && rows[0][1][i] !== rows[1][1][i] ? " diff" : "") + '">' + (v ? "✓" : "") + "</span>").join("")).join("") + "</div>";
+}
+
+/* ---------- The six steps ---------- */
+const REL_STEP = [
+  // 1 fit: measure, consensus or both?
+  () => {
+    const X = VISTX.rel.s1;
+    return X.cards.map((c, ci) => {
+      const ans = VS.rel.fit[ci], ok = c.a === "any" || ans === c.a;
+      return '<div class="relcard"><p><b>' + c.q + "</b></p>" +
+        '<div class="seg">' + X.opts.map((o) => '<button data-act="vis-relfit" data-k="' + ci + ":" + o[0] + '" class="' + (ans === o[0] ? "on" : "") + '">' + o[1] + "</button>").join("") + "</div>" +
+        (ans ? '<div class="verdict"><b class="' + (ok ? "ok" : "no") + '">' + (c.a === "any" ? X.open : ok ? X.right : X.wrong(X.opts.find((o) => o[0] === c.a)[1])) + "</b> " + c.ex + relSrc(c.src) + "</div>" : "") + "</div>";
+    }).join("");
+  },
+
+  // 2 rules first: minimum, then unit and level
+  () => {
+    const X = VISTX.rel.s2, R = VS.rel;
+    let h = '<p class="small">' + X.data + '</p><div class="mt"><b>' + X.minQ + '</b><div class="seg mt">' + X.mins.map((m) => '<button data-act="vis-relmin" data-k="' + m[0] + '" class="' + (R.min === m[0] ? "on" : "") + '"' + (R.min != null ? " disabled" : "") + ">" + m[1] + "</button>").join("") + "</div>" +
+      (R.min != null ? '<div class="cap">🔒 ' + X.locked + "</div>" : '<div class="cap">' + X.minWhy + "</div>") + "</div>";
+    if (R.min == null) return h;
+    h += '<div class="relopts"><div class="seg">' + X.units.map((u) => '<button data-act="vis-relunit" data-k="' + u[0] + '" class="' + (R.unit === u[0] ? "on" : "") + '">' + u[1] + "</button>").join("") + "</div>" +
+      '<div class="seg">' + X.lvls.map((u) => '<button data-act="vis-rellvl" data-k="' + u[0] + '" class="' + (R.lvl === u[0] ? "on" : "") + '">' + u[1] + "</button>").join("") + "</div></div>";
+    const rows = relMiniStats(R.unit, R.lvl), dv = relDecisive(rows), pass = dv != null && dv >= R.min;
+    h += '<div class="tblwrap mt"><table class="tbl"><tr>' + X.head.map((t) => "<th>" + t + "</th>").join("") + "</tr>" +
+      rows.map(([c, m]) => "<tr><td><b>" + X.cats[c] + "</b></td><td>" + relPct(m.p) + "</td><td>" + relF(m.k) + "</td><td>" + relF3(m.a) + "</td></tr>").join("") + "</table></div>";
+    h += box(dv == null ? "warn" : pass ? "tip" : "warn", dv == null ? "❔" : pass ? "✅" : "⚠️", X.decT, dv == null ? X.none : X.dec(relF3(dv), relF3(R.min), pass));
+    // all four combinations: what one could pick afterwards
+    const combos = [["seg", "code"], ["seg", "fam"], ["doc", "code"], ["doc", "fam"]].map(([u, l]) => [u, l, relDecisive(relMiniStats(u, l))]);
+    h += '<details class="relmore"><summary>' + X.afterT + "</summary><p>" + X.after + '</p><ul class="small">' + combos.map(([u, l, v]) =>
+      "<li>" + X.units.find((x) => x[0] === u)[1] + " · " + X.lvls.find((x) => x[0] === l)[1] + ": <b>" + (v == null ? X.notComp : "α = " + relF3(v)) + "</b>" + (v != null && v >= R.min ? " ✅" : "") + "</li>").join("") + "</ul></details>";
+    return h + box("jq", "🪼", VISTX.rel.s3.jqT, X.jq) + relSrc(X.src);
+  },
+
+  // 3 code independently: what happens when B looks at A's codings
+  () => {
+    const X = VISTX.rel.s3, B = relB(), m = kappaStats(REL_A, B), n = VS.rel.devs.length, all = VS.rel.agree >= n;
+    let h = (VS.rel.round > 1 ? '<p class="small"><span class="tag n">' + X.round(VS.rel.round) + "</span></p>" : "") +
+      relRows([[VISTX.kappa.rows[0], REL_A], [VISTX.kappa.rows[1], B]], true) + relMetrics(m);
+    h += '<div class="btnrow"><button class="btn small" data-act="vis-relagree" data-k="1"' + (all ? " disabled" : "") + ">🤫 " + X.peek + "</button>" +
+      (VS.rel.agree ? '<button class="btn small" data-act="vis-relagree" data-k="0">↺ ' + X.reset + "</button>" : "") + "</div>";
+    h += VS.rel.agree === 0 ? '<div class="cap">' + X.start + "</div>" : all ? box("warn", "🚩", X.bannerT, X.banner) : '<div class="cap">' + X.rising + "</div>";
+    return h + box("jq", "🪼", X.jqT, X.jq + "<br>" + tourLink("intercoder")) + relSrc(X.src);
+  },
+
+  // 4 measure: the kappa paradox, then the calculator
+  () => {
+    const X = VISTX.rel.s4, r = relRare(VS.rel.prev), m = kappaStats(r.A, r.B), N = 100;
+    const a1 = (r.both + r.onlyA) / N, b1 = (r.both + r.onlyB) / N, pe = a1 * b1 + (1 - a1) * (1 - b1);
+    let h = '<p class="mt"><b>' + X.q + '</b></p><div class="seg">' + [50, 30, 20, 10, 5].map((p) => '<button data-act="vis-relprev" data-k="' + p + '" class="' + (VS.rel.prev === p ? "on" : "") + '">' + p + " %</button>").join("") + "</div>";
+    h += '<div class="cap">' + X.how + "</div>" + relMetrics(m);
+    h += '<div class="cap">' + (VS.rel.prev <= 10 ? X.low : X.high) + "</div>";
+    const c = (v) => "<td>" + v + "</td>";
+    h += '<details class="relmore"><summary>' + X.wayT + '</summary><div class="tblwrap"><table class="tbl four"><tr><th></th><th>' + X.bYes + "</th><th>" + X.bNo + "</th></tr>" +
+      "<tr><th>" + X.aYes + "</th>" + c(r.both) + c(r.onlyA) + "</tr><tr><th>" + X.aNo + "</th>" + c(r.onlyB) + c(r.none) + "</tr></table></div>" +
+      '<ol class="small">' + X.way(r, relF3(m.p), relF3(a1), relF3(b1), relF3(pe), relF3(m.k)).map((s) => "<li>" + s + "</li>").join("") + "</ol>" +
+      '<p class="small">' + X.maxqda + "</p></details>";
+    h += relSrc(X.src) + '<h4 class="vh">' + X.tryT + "</h4>" + vis("kappa");
+    return h;
+  },
+
+  // 5 read: scales are conventions; uniform is not correct
+  () => {
+    const X = VISTX.rel.s5, r = relRare(VS.rel.prev), m = kappaStats(r.A, r.B);
+    const band = (cuts, labels, v, cls) => '<div class="relband ' + cls + '">' + labels.map((l, i) => '<span style="flex:' + (cuts[i + 1] - cuts[i]) + '">' + l + "</span>").join("") +
+      (v == null ? "" : '<i style="left:' + Math.max(0, Math.min(1, v)) * 100 + '%"></i>') + "</div>";
+    let h = '<p class="small">' + X.from(VS.rel.prev, relF(m.k), relF(m.a)) + "</p>";
+    h += '<h4 class="vh">' + X.lkT + "</h4>" + band([0, .2, .4, .6, .8, 1], VISTX.kappa.rate.slice(1), m.k, "lk") +
+      '<h4 class="vh">' + X.kaT + "</h4>" + band([0, .667, .8, 1], X.ka, m.a, "ka");
+    h += '<div class="cap">' + X.conv + "</div>";
+    // mini quiz: A and B agree completely, but both miss the model answer
+    const M = [1, 0, 1, 1, 0, 0, 1, 0], AB = [1, 0, 0, 1, 1, 0, 0, 0];
+    h += '<div class="relcard mt"><p><b>' + X.qT + "</b></p>" + relRows([[X.model, M], [VISTX.kappa.rows[0], AB], [VISTX.kappa.rows[1], AB]], false) +
+      '<p class="small">' + X.qtxt(relF(kappaStats(AB, AB).k), relPct(kappaStats(M, AB).p)) + '</p><div class="seg">' +
+      X.qo.map((o, i) => '<button data-act="vis-relsame" data-k="' + i + '" class="' + (VS.rel.same === i ? "on" : "") + '">' + o + "</button>").join("") + "</div>" +
+      (VS.rel.same != null ? '<div class="verdict"><b class="' + (VS.rel.same === 1 ? "ok" : "no") + '">' + (VS.rel.same === 1 ? VISTX.rel.s1.right : X.no) + "</b> " + X.ex + "</div>" : "") + "</div>";
+    return h + relSrc(X.src);
+  },
+
+  // 6 act: consensus round, loop, text block
+  () => {
+    const X = VISTX.rel.s6, R = VS.rel, B = REL_A.map((v, i) => R.devs.includes(i) ? 1 - v : v), m = kappaStats(REL_A, B);
+    let h = '<p class="small">' + X.intro(R.devs.length, relF(m.k)) + "</p>";
+    if (!R.devs.length) h += box("tip", "🎉", X.noneT, X.none);
+    h += R.devs.map((i) => {
+      const d = R.dec[i];
+      return '<div class="reldev"><span><b>' + X.seg(i + 1) + "</b> " + X.who(REL_A[i]) + '</span><div class="seg">' + X.acts.map((a) =>
+        '<button data-act="vis-reldec" data-k="' + i + ":" + a[0] + '" class="' + (d === a[0] ? "on" : "") + '">' + a[1] + "</button>").join("") + "</div>" +
+        (d ? '<div class="cap">' + X.why[d] + "</div>" : "") + "</div>";
+    }).join("");
+    const done = R.devs.length && R.devs.every((i) => R.dec[i]);
+    if (done) {
+      const sharp = R.devs.filter((i) => R.dec[i] === "sharp").length;
+      h += box("tip", "📌", X.afterT, X.after(relF(m.k), R.devs.length - sharp));
+      h += '<div class="btnrow"><button class="btn small primary" data-act="vis-relnext">↻ ' + X.loop + "</button></div>";
+    }
+    // the text block for the methods section
+    const S2 = VISTX.rel.s2, unit = S2.units.find((u) => u[0] === R.unit)[1], lvl = S2.lvls.find((u) => u[0] === R.lvl)[1];
+    h += '<h4 class="vh">' + X.textT + '</h4><p class="small muted">' + X.textHow + "</p>" +
+      codeBox(X.text({ unit: R.unit, lvl: R.lvl, unitT: unit, lvlT: lvl, min: R.min == null ? null : relF3(R.min), k: relF(m.k), a: relF(m.a), p: relPct(m.p), round: R.round }), X.textL, true) +
+      '<div class="btnrow noprint"><button class="btn small" data-act="print">' + ICON.pdf + " " + X.print + "</button></div>";
+    return h + relSrc(X.src);
+  }
+];
+
+/* ---------- The path ---------- */
+Object.assign(VIS, {
+  rel: () => {
+    const X = VISTX.rel, st = Math.max(0, Math.min(5, S.relStep || 0)), s = X.steps[st];
+    let h = '<div class="stepper relsteps">' + X.steps.map((x, i) => '<button data-act="vis-relstep" data-k="' + i + '" class="' + (i === st ? "on" : i < st ? "done" : "") + '"><i></i><span>' + "①②③④⑤⑥"[i] + " " + x.t + "</span></button>").join("") + "</div>";
+    h += '<div class="relhead"><h3>' + "①②③④⑤⑥"[st] + " " + s.t + '</h3><p class="small"><b>' + X.goalL + "</b> " + s.goal + "</p></div>";
+    h += REL_STEP[st]();
+    h += '<div class="btnrow noprint">' + (st > 0 ? '<button class="btn small" data-act="vis-relstep" data-k="' + (st - 1) + '">' + ICON.left + " " + X.steps[st - 1].t + "</button>" : "") +
+      (st < 5 ? '<button class="btn small primary" data-act="vis-relstep" data-k="' + (st + 1) + '">' + X.steps[st + 1].t + " " + ICON.right + "</button>" : "") + "</div>";
+    return h;
+  }
+});
+
+/* ---------- Clicks ---------- */
+Object.assign(VIS_ACT, {
+  relstep: (k) => { S.relStep = +k; save(); setTimeout(() => { const e = document.getElementById("vis-rel"); if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: "start" }); }); return "rel"; },
+  relfit: (k) => { const [i, a] = k.split(":"); VS.rel.fit[i] = a; return "rel"; },
+  relmin: (k) => { if (VS.rel.min == null) VS.rel.min = +k; return "rel"; },
+  relunit: (k) => { VS.rel.unit = k; return "rel"; },
+  rellvl: (k) => { VS.rel.lvl = k; return "rel"; },
+  relagree: (k) => { VS.rel.agree = k === "0" ? 0 : Math.min(VS.rel.devs.length, VS.rel.agree + 1); return "rel"; },
+  relprev: (k) => { VS.rel.prev = +k; return "rel"; },
+  relsame: (k) => { VS.rel.same = +k; return "rel"; },
+  reldec: (k) => { const [i, a] = k.split(":"); VS.rel.dec[i] = a; return "rel"; },
+  // next probe: only deviations whose rule was sharpened disappear (a consensus fixes the case, not the rule)
+  relnext: () => {
+    const R = VS.rel;
+    R.devs = R.devs.filter((i) => R.dec[i] !== "sharp"); R.dec = {}; R.agree = 0; R.round += 1;
+    S.relStep = 2; save(); return "rel";
+  }
 });
 
 /* jellyqda Assistant :: js/09-router.js
