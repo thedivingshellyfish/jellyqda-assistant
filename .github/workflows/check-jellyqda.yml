@@ -1,0 +1,32 @@
+# Checks "jellyqda step by step" against the current state of jellyqda:
+# R functions and arguments, screenshots and the install line of the website.
+# Changes no texts - if something differs, the run fails (GitHub sends an email);
+# adapting the tour stays a decision with source checking.
+name: check-jellyqda
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays, after the week's jellyqda changes
+
+permissions:
+  contents: read
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: thedivingshellyfish/jellyqda
+          path: _jellyqda
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Tour vs. jellyqda
+        run: python3 tools/check_tour.py _jellyqda
