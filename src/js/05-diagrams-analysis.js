@@ -190,8 +190,10 @@ function kappaStats(A, B) {
   const a = n0 * n1 === 0 ? null : 1 - (n - 1) * d / (n0 * n1);       // Krippendorff's alpha, nominal, two coders
   return { p, k, bp, a, d };
 }
-// verbal rating after Landis & Koch (1977): index into VISTX.kappa.rate
-const landisKoch = (k) => k < 0 ? 0 : k <= .2 ? 1 : k <= .4 ? 2 : k <= .6 ? 3 : k <= .8 ? 4 : 5;
+// verbal rating after Landis & Koch (1977): index into VISTX.kappa.rate.
+// Same limits as jellyqda (R/intercoder_stats.R, .ic_rating): the bands of the paper apply to
+// values rounded to two places, so e.g. .204 is still "slight" and .205 already "fair".
+const landisKoch = (k) => k < 0 ? 0 : k < .205 ? 1 : k < .405 ? 2 : k < .605 ? 3 : k < .805 ? 4 : 5;
 const IC_PRESETS = {
   good: [[1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]],
   chance: [[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]],

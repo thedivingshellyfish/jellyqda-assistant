@@ -11,8 +11,8 @@ ${vis("kappa")}
 <div class="tblwrap"><table class="tbl"><tr><th>Measure</th><th>What it does</th><th>Rough guide</th></tr>
 <tr><td><b>Percent agreement</b></td><td>share of segments both coded the same way</td><td>easy to understand, but ignores chance</td></tr>
 <tr><td><b>Cohen’s kappa</b></td><td>agreement, corrected for what would match by chance anyway</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
-<tr><td><b>Brennan & Prediger</b></td><td>like kappa, but with uniform chance – robust with rare codes</td><td>as kappa</td></tr>
-<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, also for more people and missing values</td><td>≥ .80 reliable, ≥ .667 tentative (Krippendorff)</td></tr></table></div>
+<tr><td><b>Brennan & Prediger</b></td><td>like kappa, but with uniform chance – robust with rare codes</td><td>same scale as kappa. But note: with two categories (code assigned: yes/no) it is just rescaled percent agreement (2 × percent − 1), so it often flatters</td></tr>
+<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, also for more people and missing values</td><td>≥ .800 reliable, ≥ .667 tentative (Krippendorff 2004). These limits apply to alpha only, not to kappa</td></tr></table></div>
 ${usePanel({
   when: ["With a deductive approach and a coding guideline – above all after the trial run", "When your supervisor or a journal asks for a value", "When several people split the material and should code the same way"],
   gain: ["You find out whether your categories are understandable for others – not just for you", "The disagreements show you exactly where definition or coding rule are unclear", "A reported value strengthens the comprehensibility of your work"],

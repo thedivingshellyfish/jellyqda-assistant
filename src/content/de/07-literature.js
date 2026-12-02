@@ -1,6 +1,11 @@
 /* jellyqda Assistant :: content/de/07-literature.js
    Literatur: Schlüssel → Angabe (HTML). IVLIT: Literatur je Interviewform. */
 
+/* Links: lnk(url) zeigt die Adresse als Link, lnk(url, text) mit eigenem Text.
+   Ein Link lädt nichts nach; erst ein Klick öffnet die Seite (neuer Tab, ohne Referrer). */
+const lnk = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (t || u) + "</a>";
+const doi = (d) => lnk("https://doi.org/" + d);
+
 const LIT = {
   mayring: "Mayring, P. (2022). <i>Qualitative Inhaltsanalyse. Grundlagen und Techniken</i> (13. Aufl.). Beltz.",
   kuckartz: "Kuckartz, U. & Rädiker, S. (2022). <i>Qualitative Inhaltsanalyse. Methoden, Praxis, Computerunterstützung</i> (5. Aufl.). Beltz Juventa.",
@@ -13,14 +18,22 @@ const LIT = {
   flick: "Flick, U. (2011). <i>Das Episodische Interview</i>. In G. Oelerich & H.-U. Otto (Hrsg.), Empirische Forschung und Soziale Arbeit. VS Verlag.",
   merton: "Merton, R. K. & Kendall, P. L. (1946). The focused interview. <i>American Journal of Sociology, 51</i>(6), 541–557.",
   strauss: "Strauss, A. & Corbin, J. (1996). <i>Grounded Theory: Grundlagen Qualitativer Sozialforschung</i>. Beltz.",
-  braun: "Braun, V. & Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101.",
+  braun: "Braun, V. & Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101. " + doi("10.1191/1478088706qp063oa"),
   bohnsack: "Bohnsack, R. (2014). <i>Rekonstruktive Sozialforschung. Einführung in qualitative Methoden</i> (9. Aufl.). Budrich.",
   steinke: "Steinke, I. (1999). <i>Kriterien qualitativer Forschung</i>. Juventa.",
-  cohen: "Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37–46.",
-  brennan: "Brennan, R. L. & Prediger, D. J. (1981). Coefficient kappa: Some uses, misuses, and alternatives. <i>Educational and Psychological Measurement, 41</i>(3), 687–699.",
-  krippendorff: "Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4. Aufl.). Sage.",
-  landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174.",
+  cohen: "Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37–46. " + doi("10.1177/001316446002000104"),
+  brennan: "Brennan, R. L. & Prediger, D. J. (1981). Coefficient kappa: Some uses, misuses, and alternatives. <i>Educational and Psychological Measurement, 41</i>(3), 687–699. " + doi("10.1177/001316448104100307"),
+  krippendorff: "Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4. Aufl.). Sage. " + doi("10.4135/9781071878781"),
+  landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174. " + doi("10.2307/2529310"),
   dresing: "Dresing, T. & Pehl, T. (2018). <i>Praxisbuch Interview, Transkription & Analyse</i> (8. Aufl.). Eigenverlag, Marburg.",
-  kruse: "Kruse, J. (2015). <i>Qualitative Interviewforschung. Ein integrativer Ansatz</i> (2. Aufl.). Beltz Juventa."
+  kruse: "Kruse, J. (2015). <i>Qualitative Interviewforschung. Ein integrativer Ansatz</i> (2. Aufl.). Beltz Juventa.",
+  krippendorff2004: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. <i>Human Communication Research, 30</i>(3), 411–433. " + doi("10.1111/j.1468-2958.2004.tb00738.x") + " · Manuskriptfassung frei zugänglich: " + lnk("https://core.ac.uk/download/76383381.pdf"),
+  feinstein: "Feinstein, A. R. & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. <i>Journal of Clinical Epidemiology, 43</i>(6), 543–549. " + doi("10.1016/0895-4356(90)90158-L"),
+  raediker: "Rädiker, S. & Kuckartz, U. (2019). <i>Analyse qualitativer Daten mit MAXQDA. Text, Audio und Video</i>. Springer VS. " + doi("10.1007/978-3-658-22095-2"),
+  becker: "Becker, J., Moser, F., Fleßner, M. & Hannover, B. (2019). Die Beobachter_innenübereinstimmung als Kompass bei der induktiven Kategorienbildung? Erfahrungen einer Forschungsgruppe mit der Auswertung von Interviewtranskripten. <i>Forum Qualitative Sozialforschung, 20</i>(3), Art. 28. " + doi("10.17169/fqs-20.3.3383") + " · frei zugänglich: " + lnk("https://www.ssoar.info/ssoar/handle/document/65015", "SSOAR"),
+  birkholz: "Birkholz, S., Bochmann, A. & Schank, J. (2020). Ethnografie und Teilnehmende Beobachtung. In C. Wagemann, A. Goerres & M. B. Siewert (Hrsg.), <i>Handbuch Methoden der Politikwissenschaft</i> (S. 325–350). Springer VS. " + doi("10.1007/978-3-658-16936-7_21"),
+  hutter: "Hutter, S. (2020). Quantitative Inhaltsanalyse. In C. Wagemann, A. Goerres & M. B. Siewert (Hrsg.), <i>Handbuch Methoden der Politikwissenschaft</i> (S. 837–859). Springer VS. " + doi("10.1007/978-3-658-16936-7_39"),
+  kempny: "Kempny, C., Annac, K., Yilmaz-Aslan, Y. & Brzoska, P. (2026). <i>KI in der qualitativen Forschung. Von der Studienplanung bis zur Datenauswertung</i>. Springer. " + doi("10.1007/978-3-662-73089-8"),
+  eickenberg: "Eickenberg, V. (2026). <i>Qualitative Interviews. Von der Themenfindung bis zur Hypothesenableitung</i>. Springer Gabler. " + doi("10.1007/978-3-658-52033-5")
 };
 const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "kruse"], gruppe: ["bohnsack"] };
