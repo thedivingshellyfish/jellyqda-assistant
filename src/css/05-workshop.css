@@ -1,0 +1,33 @@
+/* jellyqda Assistant :: css/05-workshop.css
+   Research workshop (js/08c-workshop.js): questions, inputs, drafts with gaps, print.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+.wsq { padding: 12px 0; border-top: 1px solid var(--line); }
+.wsq:first-of-type { border-top: 0; padding-top: 4px; }
+.wsl { display: block; font-weight: 700; margin-bottom: 4px; }
+.wsl b { color: var(--accent); margin-right: 4px; font-size: 12px; }
+.wsdocs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.wsin { display: block; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--text);
+  padding: 10px 12px; font: inherit; font-size: 14px; outline: none; margin-top: 6px; resize: vertical; }
+.wsin:focus { border-color: var(--accent); }
+.wsq .seg { margin-top: 2px; }
+.wswhy { margin-top: 8px; font-size: 13px; }
+.wswhy summary { color: var(--accent2); font-size: 12.5px; }
+.wswhy p { margin: 6px 0 0; }
+.vis .relcard .btn.small { margin-top: 8px; }
+.gap { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--text); border-radius: 4px; padding: 0 3px; font-style: italic; }
+.wsgaps { margin: 4px 0 10px; }
+.wsdoc h3 { margin: 16px 0 6px; font-size: 15px; }
+.wsdoc section:first-of-type h3 { margin-top: 10px; }
+.wsdoc p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.wsck { padding-left: 2px; }
+.wssign { display: grid; gap: 22px; margin-top: 22px; }
+.wssign span { display: block; border-top: 1px solid var(--line2); padding-top: 4px; font-size: 12px; color: var(--muted); }
+
+@media print {
+  .wsdoc { border: 0 !important; padding: 0 !important; }
+  .wssec { break-inside: avoid-page; }
+  .wsdoc h3 { break-after: avoid; font-size: 12pt; }
+  .gap { background: #fff3c4 !important; }
+  .wssign { gap: 30px; margin-top: 26px; break-inside: avoid; }
+}

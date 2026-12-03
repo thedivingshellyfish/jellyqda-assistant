@@ -6,9 +6,10 @@
    S.sel    compass choices (zi aim, iv interview, st openness, lg logic, pr method)
    S.step   current compass step (0-5)   S.read   basics read (by module id)
    S.quiz   chosen quiz answers           S.tour   tour steps done (by index)
-   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark" */
+   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark"
+   S.ws     answers in the research workshop (js/08c-workshop.js) */
 const KEY = "jellyqda-assistenz-v1";
-const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, notice: false });
+const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, ws: {}, notice: false });
 let S = DEF(), CAN_STORE = true;
 try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { CAN_STORE = false; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { CAN_STORE = false; } }

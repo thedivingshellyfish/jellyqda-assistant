@@ -15,6 +15,7 @@ ${box("tip", "💡", "Fix transcription rules", "Simple or detailed transcript? 
 ${vis("pseudo")}
 ${box("warn", "⚠️", "The list doesn’t replace thinking", "A key list only finds what you enter. Still read the transcript once: nicknames, departments, rare job titles or a very particular story can give a person away just as well.")}
 ${box("jq", "🪼", "Why jellyqda helps here", "<b>Pseudonymise …</b> under the import button replaces names before the text is frozen – with a preview of the hits. The list is not stored in the project, the original files are not copied. Besides, fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.<br>" + tourLink("pseudo"))}
+${box("tip", "🛠️", "Research workshop", "Prepare consent, a data protection concept and the ethics review: ask once, use three times. <a href=\"#/workshop\">Go to the workshop →</a>")}
 ${transpSection()}`,
     quiz: [
       { q: "What needs especially thorough pseudonymisation in expert interviews?", o: ["Only the name", "Name, organisation, position and recognisable anecdotes", "Nothing, experts speak publicly", "Only the timestamps"], a: 1, ex: "In small fields, the position alone often identifies a person." },
