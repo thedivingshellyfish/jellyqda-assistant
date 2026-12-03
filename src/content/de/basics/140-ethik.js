@@ -15,6 +15,7 @@ ${box("tip", "💡", "Transkriptionsregeln festlegen", "Einfaches oder erweitert
 ${vis("pseudo")}
 ${box("warn", "⚠️", "Die Liste ersetzt kein Nachdenken", "Eine Zuordnungsliste findet nur, was du einträgst. Lies das Transkript trotzdem einmal durch: Spitznamen, Abteilungen, seltene Jobtitel oder eine sehr bestimmte Geschichte können eine Person ebenso verraten.")}
 ${box("jq", "🪼", "Warum jellyqda hier hilft", "<b>Pseudonymisieren …</b> unter dem Import-Knopf ersetzt Namen, bevor der Text eingefroren wird – mit Vorschau der Treffer. Die Liste wird nicht im Projekt gespeichert, die Originaldateien werden nicht kopiert. Außerdem komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.<br>" + tourLink("pseudo"))}
+${box("tip", "🛠️", "Forschungs-Werkstatt", "Einwilligung, Datenschutzkonzept und Ethik-Prüfung vorbereiten: einmal fragen, dreimal nutzen. <a href=\"#/workshop\">Zur Werkstatt →</a>")}
 ${transpSection()}`,
     quiz: [
       { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." },

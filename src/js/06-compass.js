@@ -88,6 +88,7 @@ function vPlan() {
   h += '<div class="panel"><h3>' + P.method + '</h3><p class="small muted" style="margin:0">' + P.methodNote + "</p>" + codeBox(METHOD(sel), UI.textLabel, true) + "</div>";
   const keys = [].concat(IVLIT[sel.iv] || [], pr.lit || [], ["steinke"]).filter((v, i, a) => a.indexOf(v) === i);
   h += '<div class="panel"><h3>' + P.lit + "</h3>" + keys.map((k) => '<p class="small" style="margin:0 0 8px">' + LIT[k] + "</p>").join("") + '<p class="small muted" style="margin:0">' + P.litNote + "</p></div>";
+  h += '<div class="panel noprint"><h3>🛠️ ' + P.wsT + '</h3><p class="small">' + P.ws + '</p><div class="btnrow"><a class="btn primary" href="#/workshop">' + P.wsBtn + " " + ICON.right + "</a></div></div>";
   h += '<div class="printfoot">jellyqda · ' + P.printUrl + "</div>";
   return h;
 }

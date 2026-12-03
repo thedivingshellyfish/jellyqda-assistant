@@ -14,6 +14,7 @@ function render(keepScroll) {
   else if (r === "basics") html = parts[1] ? vModule(parts[1]) : vBasics();
   else if (r === "tool") html = parts[1] ? vTourStep(+parts[1]) : vTour();
   else if (r === "more") html = vMore(parts[1]);
+  else if (r === "workshop") html = vWorkshop(parts[1]);    // js/08c-workshop.js
   else html = vHome();
   const y = window.scrollY;
   document.getElementById("app").innerHTML = '<div class="view">' + html + "</div>";
@@ -61,6 +62,8 @@ document.addEventListener("click", (e) => {
     if (confirm(UI.more.wipeQ)) { wipe(); render(true); toast(UI.more.wiped); }
   } else if (a === "pick-iv") {
     S.sel.iv = k; S.step = 2; save();
+  } else if (a.startsWith("ws-")) {
+    wsAct(a.slice(3), k);                     // js/08c-workshop.js
   } else if (a.startsWith("vis-")) {
     const f = VIS_ACT[a.slice(4)];            // js/04-diagrams.js, js/05-diagrams-analysis.js
     if (f) rerenderVis(f(k, el));
@@ -68,10 +71,12 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if (el.id === "ws-file") wsImport(el);
   if (el.dataset && el.dataset.act === "check") { S.check[el.dataset.k] = el.checked; save(); el.closest(".ck").classList.toggle("on", el.checked); }
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "gq") { VS.gq = e.target.value; document.getElementById("gl").innerHTML = glossList(VS.gq); }
+  if (e.target.dataset && e.target.dataset.ws) { S.ws[e.target.dataset.ws] = e.target.value; save(); }   // research workshop
 });
 function fallbackCopy(txt, cb) {
   const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";

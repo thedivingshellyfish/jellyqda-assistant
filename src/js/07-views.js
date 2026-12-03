@@ -25,7 +25,8 @@ function vHome() {
     '<div class="btnrow"><a class="btn primary" href="#/compass">' + ICON.compass + (sel.pr ? H.seePlan : sel.zi ? H.cont : H.start) + "</a></div></div>";
   h += '<div class="sectiontitle"><h3>' + H.startWith + '</h3></div><div class="tiles">' +
     tile("#/compass", "🧭", "#8b7cf6", H.tiles[0], sel.pr) + tile("#/basics", "📚", "#38bdf8", H.tiles[1], P.mods === MOD.length) +
-    tile("#/tool", "🪼", "#34d399", H.tiles[2], P.tour === TOUR.length) + tile("#/more/check", "✅", "#fbbf24", H.tiles[3], P.ck === P.ckTot) + "</div>";
+    tile("#/tool", "🪼", "#34d399", H.tiles[2], P.tour === TOUR.length) + tile("#/more/check", "✅", "#fbbf24", H.tiles[3], P.ck === P.ckTot) +
+    tile("#/workshop", "🛠️", "#f87171", H.tiles[4], false) + "</div>";
   h += '<div class="sectiontitle"><h3>' + H.faq + '</h3></div><div class="list">' + H.faqs.map((f, i) => li(f[0], f[1], f[2], i === H.faqs.length - 1 ? GLOSS.length + f[3] : f[3])).join("") + "</div>";
   return h + foot();
 }
@@ -48,17 +49,22 @@ function vModule(id) {
   if (!m) return vBasics();
   let h = head(m.icon + " " + m.title, B.crumb + " · " + (i + 1) + " / " + MOD.length, "#/basics");
   h += '<div class="panel">' + m.body() + "</div>";
-  h += '<div class="panel"><h3>' + B.quizT + "</h3>" + m.quiz.map((q, qi) => {
-    const k = m.id + qi, ans = S.quiz[k];
-    return '<div class="mt"><b>' + q.q + '</b><div class="opts">' + q.o.map((o, oi) => {
-      const cls = ans == null ? "" : oi === q.a ? " right" : oi === ans ? " wrong" : "";
-      return '<button class="opt' + cls + '" data-act="quiz" data-k="' + k + '" data-o="' + oi + '"' + (ans != null ? " disabled" : "") + '><span class="k">' + "ABCD"[oi] + "</span><span>" + o + "</span></button>";
-    }).join("") + "</div>" + (ans != null ? '<div class="verdict"><b class="' + (ans === q.a ? "ok" : "no") + '">' + (ans === q.a ? B.right : B.wrong) + "</b>" + q.ex + "</div>" : "") + "</div>";
-  }).join("") + "</div>";
+  h += '<div class="panel"><h3>' + B.quizT + "</h3>" + quizList(m.id, m.quiz) + "</div>";
   h += '<div class="btnrow">' + (i > 0 ? '<a class="btn" href="#/basics/' + MOD[i - 1].id + '">' + ICON.left + " " + UI.back + "</a>" : "") +
     '<button class="btn' + (S.read[id] ? "" : " primary") + '" data-act="read" data-k="' + id + '">' + ICON.check + (S.read[id] ? B.isRead : B.mark) + "</button>" +
     (i < MOD.length - 1 ? '<a class="btn" href="#/basics/' + MOD[i + 1].id + '">' + UI.next + " " + ICON.right + "</a>" : "") + "</div>";
   return h;
+}
+// multiple-choice questions; answers are saved in S.quiz under <id><index>
+function quizList(id, quiz) {
+  const B = UI.basics;
+  return quiz.map((q, qi) => {
+    const k = id + qi, ans = S.quiz[k];
+    return '<div class="mt"><b>' + q.q + '</b><div class="opts">' + q.o.map((o, oi) => {
+      const cls = ans == null ? "" : oi === q.a ? " right" : oi === ans ? " wrong" : "";
+      return '<button class="opt' + cls + '" data-act="quiz" data-k="' + k + '" data-o="' + oi + '"' + (ans != null ? " disabled" : "") + '><span class="k">' + "ABCD"[oi] + "</span><span>" + o + "</span></button>";
+    }).join("") + "</div>" + (ans != null ? '<div class="verdict"><b class="' + (ans === q.a ? "ok" : "no") + '">' + (ans === q.a ? B.right : B.wrong) + "</b>" + q.ex + "</div>" : "") + "</div>";
+  }).join("");
 }
 function vTour() {
   const T = UI.tour, n = TOUR.filter((t, i) => S.tour[i]).length;

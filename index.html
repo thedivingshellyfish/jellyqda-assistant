@@ -502,6 +502,40 @@ mark.psrep { background: color-mix(in srgb, var(--good) 30%, transparent); color
 /* long code in hint boxes must not widen the page on phones */
 .box code { overflow-wrap: anywhere; }
 
+/* jellyqda Assistant :: css/05-workshop.css
+   Research workshop (js/08c-workshop.js): questions, inputs, drafts with gaps, print.
+   Joined in file-name order by build.py into the <style> of each page. */
+
+.wsq { padding: 12px 0; border-top: 1px solid var(--line); }
+.wsq:first-of-type { border-top: 0; padding-top: 4px; }
+.wsl { display: block; font-weight: 700; margin-bottom: 4px; }
+.wsl b { color: var(--accent); margin-right: 4px; font-size: 12px; }
+.wsdocs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.wsin { display: block; width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--text);
+  padding: 10px 12px; font: inherit; font-size: 14px; outline: none; margin-top: 6px; resize: vertical; }
+.wsin:focus { border-color: var(--accent); }
+.wsq .seg { margin-top: 2px; }
+.wswhy { margin-top: 8px; font-size: 13px; }
+.wswhy summary { color: var(--accent2); font-size: 12.5px; }
+.wswhy p { margin: 6px 0 0; }
+.vis .relcard .btn.small { margin-top: 8px; }
+.gap { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--text); border-radius: 4px; padding: 0 3px; font-style: italic; }
+.wsgaps { margin: 4px 0 10px; }
+.wsdoc h3 { margin: 16px 0 6px; font-size: 15px; }
+.wsdoc section:first-of-type h3 { margin-top: 10px; }
+.wsdoc p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.wsck { padding-left: 2px; }
+.wssign { display: grid; gap: 22px; margin-top: 22px; }
+.wssign span { display: block; border-top: 1px solid var(--line2); padding-top: 4px; font-size: 12px; color: var(--muted); }
+
+@media print {
+  .wsdoc { border: 0 !important; padding: 0 !important; }
+  .wssec { break-inside: avoid-page; }
+  .wsdoc h3 { break-after: avoid; font-size: 12pt; }
+  .gap { background: #fff3c4 !important; }
+  .wssign { gap: 30px; margin-top: 26px; break-inside: avoid; }
+}
+
 /* jellyqda Assistant :: css/06-chrome.css
    Checklists, search, settings, tab bar, reduced motion, storage notice.
    Joined in file-name order by build.py into the <style> of each page. */
@@ -699,6 +733,7 @@ const UI = {
     stepsT: "🪜 Steps: ", jq: "🪼 Your path in jellyqda", allSteps: "All functions step by step with screenshots →",
     method: "✍️ Building block for your methods section", methodNote: "A starting point, not a finished text. Replace placeholders in [square brackets] and back them up with sources.",
     lit: "📚 Further reading", litNote: "Please check editions before citing.",
+    wsT: "Continue to the research workshop", ws: "From your roadmap you can now prepare consent, a data protection concept and the ethics review. The workshop already takes over your interview type and analysis method; you can change them there.", wsBtn: "Go to the research workshop",
     printTitle: "Research roadmap", printMade: "Created with the jellyqda Assistant on ", printUrl: "thedivingshellyfish.github.io/jellyqda-assistant/"
   },
   home: {
@@ -706,7 +741,7 @@ const UI = {
     heroText: "The compass guides you from your research question via the interview type to a fitting analysis method – and shows what that means in jellyqda.",
     kpi: ["Basics", "jellyqda steps", "Checklists"], start: " Start the compass", cont: " Continue the compass", seePlan: " View roadmap",
     startWith: "Where would you like to start?",
-    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, cases, queries, graphics, intercoder, team work, quality criteria – to try out, with mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."]],
+    tiles: [["Research compass", "Interview type, openness, logic, method – with a fit check and a roadmap as A4 PDF."], ["Basics", "Inductive & deductive, Mayring, Kuckartz, cases, queries, graphics, intercoder, team work, quality criteria – to try out, with mini quizzes."], ["jellyqda step by step", "From installation to the A4 report – with screenshots and R code."], ["Checklists", "Before data collection, transcription, analysis, methods section."], ["Research workshop", "Ask once, use three times: drafts for consent, a data protection concept and the ethics review."]],
     faq: "Popular questions",
     faqs: [["#/basics/intercoder", "🤝", "Intercoder agreement – do I need it?", "with a kappa calculator to try out"], ["#/basics/logik", "🔁", "Inductive or deductive – what suits me?", "with an interactive diagram"], ["#/basics/interviews", "🎙️", "Open, semi-open, guide-based – what’s the difference?", "interview types at a glance"], ["#/basics/verfahren", "🧭", "Mayring, Kuckartz or Meuser & Nagel?", "map of methods"], ["#/basics/mayring", "🪜", "How does paraphrase → generalisation → reduction work?", "click through"], ["#/more/glossar", "🔤", "What does … actually mean?", " terms in the glossary"]]
   },
@@ -721,7 +756,7 @@ const UI = {
     wipe: "Delete stored data", wipeSub: "Remove compass choices, quiz answers, checklists and completed steps from this browser", wipeBtn: " Delete",
     wipeQ: "Really delete all data this page has stored in your browser?", wiped: "Deleted",
     privT: "🔒 Where your data is kept",
-    priv: "<p>This page <b>sets no cookies</b> and has <b>no tracking</b>. So that your progress is still there next time, it is kept in your <b>browser’s local storage</b> (<code>localStorage</code>) – technically similar to a cookie, but it is never sent to a server.</p><p>Only this is stored: your compass choices, quiz answers, ticked checklists and steps, and the appearance (light/dark). No names, no research data.</p><p>The data stays on this device and in this browser. In a private window it is discarded when you close it. You can delete it at any time below or in your browser settings (“Clear site data”).</p><p><b>Hosting:</b> this page is served by <a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">GitHub Pages</a> (GitHub, Inc., USA). When you open it, GitHub logs your IP address for security purposes – we have no influence on this and no access to it (<a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub’s privacy statement</a>). The page itself loads nothing from other servers. Questions: jellyqda {@} systemli.org</p>",
+    priv: "<p>This page <b>sets no cookies</b> and has <b>no tracking</b>. So that your progress is still there next time, it is kept in your <b>browser’s local storage</b> (<code>localStorage</code>) – technically similar to a cookie, but it is never sent to a server.</p><p>Only this is stored: your compass choices, quiz answers, ticked checklists and steps, your answers in the research workshop, and the appearance (light/dark). No research data – and please don’t enter participants’ names in the workshop.</p><p>The data stays on this device and in this browser. In a private window it is discarded when you close it. You can delete it at any time below or in your browser settings (“Clear site data”).</p><p><b>Hosting:</b> this page is served by <a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">GitHub Pages</a> (GitHub, Inc., USA). When you open it, GitHub logs your IP address for security purposes – we have no influence on this and no access to it (<a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub’s privacy statement</a>). The page itself loads nothing from other servers. Questions: jellyqda {@} systemli.org</p>",
     noStore: "Your browser currently doesn’t allow local storage (e.g. private window). The page still works, but forgets your progress when you close it."
   },
   notice: { t: "No cookies, no tracking.", d: "Your progress is only stored locally in your browser.", ok: "Got it", more: "Learn more" },
@@ -1665,6 +1700,256 @@ VISTX.transp = {
   reflSrc: ETHIK_SRC + ", section “Up for discussion” (questions quoted verbatim)."
 };
 
+/* jellyqda Assistant :: content/en/15-workshop.js
+   Texts of the research workshop (roadmap A2): questions, "Why do we ask?", drafts, game, quiz.
+   Logic in js/08c-workshop.js. Source dossier approved by Shelly (December 2026).
+   As agreed, the English pages use the same legal framework (GDPR + German BDSG).
+   Short citations: RatSWD 2020 = Data Protection Guide (cited by section, same structure as the German
+   edition), RatSWD 2017 = research ethics principles (German only, cited by page), Qualiservice 2020 =
+   Kretzer et al., notes on the consent templates (German, cited by page). Full references in LIT below. */
+
+Object.assign(LIT, {
+  dsgvo: "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 (General Data Protection Regulation). <i>Official Journal of the EU, L 119</i>, 1–88. " + lnk("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679", "EUR-Lex"),
+  ratswd2020: "RatSWD [German Data Forum] (2020). <i>Data protection guide</i> (2nd fully revised ed.). RatSWD Output 8 (6). " + doi("10.17620/02671.57"),
+  ratswd2017: "RatSWD [German Data Forum] (2017). <i>Forschungsethische Grundsätze und Prüfverfahren in den Sozial- und Wirtschaftswissenschaften</i> [Research ethics principles and review procedures in the social and economic sciences]. RatSWD Output 9 (5). " + doi("10.17620/02671.1") + " (in German)",
+  qs2020: "Kretzer, S., Mozygemba, K., Heuer, J.-O. & Huber, E. (2020). <i>Erläuterungen zur Verwendung der von Qualiservice bereitgestellten Vorlagen für die informierte Einwilligung</i> [Notes on using the Qualiservice templates for informed consent]. Qualiservice Working Papers 2-2020. " + doi("10.26092/elib/192") + " (in German; templates also in English)",
+  qs2023: "Mozygemba, K. & Hollstein, B. (2023). <i>Anonymisierung und Pseudonymisierung qualitativer textbasierter Forschungsdaten – eine Handreichung</i> [Anonymising and pseudonymising qualitative text-based research data: a guide]. Qualiservice Working Papers 5-2023. " + doi("10.26092/elib/2525") + " (in German)",
+  dgsa2020: "DGSA [German Society for Social Work] (2020). <i>Forschungsethische Prinzipien und wissenschaftliche Standards für Forschung der Sozialen Arbeit. Forschungsethikkodex der DGSA</i> [Research ethics code of the DGSA]. " + lnk("https://www.dgsa.de/fileadmin/Dokumente/Forschungsethikkommission/Forschungsethikkodex_DGSA.pdf", "dgsa.de") + " (in German)",
+  dgs2017: "DGS & BSiD [German Sociological Association & Professional Association of German Sociologists] (2017). <i>Ethik-Kodex der DGS und des BSiD</i> [Code of ethics] (adopted 10 June 2017). " + lnk("https://soziologie.de/fileadmin/user_upload/dokumente/Ethik-Kodex_2017-06-10.pdf", "soziologie.de") + " (in German)",
+  vonunger2014: "von Unger, H., Narimani, P. & M'Bayo, R. (Eds.) (2014). <i>Forschungsethik in der qualitativen Forschung. Reflexivität, Perspektiven, Positionen</i> [Research ethics in qualitative research]. Springer VS. " + doi("10.1007/978-3-658-04289-9") + " (in German)"
+});
+
+const QS_URL = "https://www.qualiservice.org/en/the-helpdesk/data-protection.html";
+
+const WSTX = {
+  title: "Research workshop", sub: "Consent · data protection · ethics",
+  intro: "Ask once, use three times: many questions belong in all three documents. Answer them once and you get three drafts to print – and you see along the way how consent, data protection and ethics fit together. Informed consent is part of statutory data protection and, at the same time, a principle of research ethics.",
+  introSrc: "RatSWD 2017, p. 21 (section 3.3)",
+  draftT: "Drafts, not legal advice",
+  draft: "The workshop helps you think and phrase things. Your university’s templates and forms take precedence. Involve the data protection officer early. Checklists offer orientation but should not lead to an automatism.",
+  draftSrc: "RatSWD 2020, sec. 10.3; Qualiservice 2020, pp. 6–7; RatSWD 2017, p. 27",
+  lawT: "Which law applies here?",
+  law: "The workshop is based on the General Data Protection Regulation (GDPR) and, for German specifics, on Section 27 of the German Federal Data Protection Act (BDSG). The GDPR allows national additions, including for research. Public universities in Germany fall under the data protection acts of the federal states; they contain provisions parallel to Section 27 BDSG that are very similar in content. That is why we follow the RatSWD and use Section 27 BDSG as the example. We apply this framework on the English pages too. Where law and research ethics differ in strictness, the workshop follows the stricter standard. Outside Germany, also check your national rules.",
+  lawSrc: "RatSWD 2020, sec. 3.2",
+  privT: "Don’t enter participants’ names",
+  priv: "Your answers stay in this browser only (localStorage) and are never sent anywhere. With “Export” you save them as a file on your device, for example for another browser or for your supervisor.",
+  exp: "Export", imp: "Import", wipe: "Delete answers", wipeQ: "Delete all answers in the workshop?", wiped: "Answers deleted.",
+  impOk: "Answers imported.", impBad: "This file doesn’t match the workshop.",
+  fromKompass: "from the compass", answered: (n, t) => n + " of " + t + " questions answered",
+  why: "Why do we ask?", srcL: "Sources:",
+  docsL: { E: "Consent", D: "Data protection", K: "Ethics" },
+  yn: ["Yes", "No", "Not sure yet"],
+  detailL: "Describe briefly (no names)",
+
+  blocks: [
+    { id: "A", t: "Project", q: [
+      { k: "a1", t: "Project title", type: "text", docs: "EDK", ph: "e.g. Paths to independence after youth welfare",
+        why: "It goes at the top of every document; the templates start with title and short name.", src: "Qualiservice 2020, p. 10" },
+      { k: "a2", t: "Research question and aim", type: "area", docs: "EDK", ph: "What do you want to find out, and why?",
+        why: "Participants must be informed about the aims and procedure. Personal data may only be collected for specified, explicit purposes (purpose limitation).", src: "RatSWD 2017, p. 21 (3.3.1); GDPR Art. 5(1)(b), Art. 13(1)(c)" },
+      { k: "a3", t: "Type of work and duration", type: "text", docs: "EK", ph: "e.g. master’s thesis, March to August 2027",
+        why: "The templates ask for the duration. The type of work clarifies who supervises and who the contact person is.", src: "Qualiservice 2020, p. 10" },
+      { k: "a4", t: "Controller and contact person", type: "text", docs: "ED", ph: "University, supervisor, contact – ask your supervisor or data protection officer",
+        why: "The identity and contact details of the controller must be provided. Who counts as the controller in research is not easy to answer; at universities, central responsibility can often be assumed. So ask rather than guess.", src: "GDPR Art. 13(1)(a) and (b); RatSWD 2020, sec. 4.4" },
+      { k: "a5", t: "Which code of ethics fits your field?", type: "choice", multi: true, opts: ["DGSA (social work)", "DGS/BSiD (sociology)"], detail: "Another code?", docs: "K",
+        why: "Part of the research ethics self-check: which existing code of ethics or guideline is relevant for your research?", src: "RatSWD 2017, p. 26; DGSA 2020; DGS/BSiD 2017" }
+    ] },
+    { id: "B", t: "Participants", q: [
+      { k: "b1", t: "Who will you interview, and how many?", type: "text", docs: "DK", ph: "e.g. 8 practitioners from open youth work",
+        why: "Data minimisation: collect no more data than necessary. First check whether collecting data is needed for the research at all.", src: "GDPR Art. 5(1)(c); DGSA 2020, p. 4" },
+      { k: "b2", t: "How do you access the field?", type: "area", docs: "K", ph: "e.g. through the head of an organisation, through notices",
+        why: "Access, for example through gatekeepers, can reproduce power relations in the field and exclude certain groups.", src: "DGSA 2020, p. 5 (3.2)" },
+      { k: "b3", t: "Do participants belong to particularly vulnerable groups?", type: "yn", detail: "Which? (e.g. people in crisis)", docs: "EK",
+        why: "Then a review by an ethics committee is likely to be indicated. At the same time: don’t reduce people to their vulnerability, but recognise them as subjects who make their own assessments and decisions.", src: "RatSWD 2017, p. 27 (indicator 3); DGSA 2020, p. 4 (3.1)" },
+      { k: "b4", t: "Are there dependencies?", type: "yn", detail: "Which? (e.g. people you support at work)", docs: "EK",
+        why: "In a relationship of superiority and subordination, voluntariness is doubtful. Where there is a clear imbalance, consent is not a valid legal ground.", src: "RatSWD 2020, sec. 4.5 (example); RatSWD 2017, p. 22 (3.3.2); GDPR Recital 43" },
+      { k: "b5", t: "Minors or people who cannot consent?", type: "yn", detail: "Who? (age, situation)", docs: "EK",
+        why: "There is no fixed age limit; the capacity to understand is usually reached between 14 and 16. It is common to require consent from the young person and from the parents or guardians; parents cannot override a young person’s no.", src: "RatSWD 2020, sec. 4.5; RatSWD 2017, pp. 22–23 (3.3.3)" },
+      { k: "b6", t: "Will participants talk about third parties?", type: "yn", detail: "About whom? (e.g. relatives, colleagues)", docs: "ED",
+        why: "The respondents’ consent is not enough for data about third parties. According to the DGSA, such statements may be used without the third parties’ consent as long as their identity cannot be inferred.", src: "RatSWD 2020, sec. 6.1; DGSA 2020, p. 6 (fn. 25)" }
+    ] },
+    { id: "C", t: "Data collection", q: [
+      { k: "c1", t: "Interview type", type: "text", docs: "EK", ph: "e.g. guided interview", pre: () => S.sel.iv ? IV[S.sel.iv].name : "",
+        why: "Participants must be informed about the methodological procedure.", src: "RatSWD 2017, p. 21 (3.3.1); Qualiservice 2020, p. 10" },
+      { k: "c6", t: "Analysis method", type: "text", docs: "K", ph: "e.g. content-structuring qualitative content analysis", pre: () => S.sel.pr ? PR[S.sel.pr].name + " (" + PR[S.sel.pr].by + ")" : "",
+        why: "The ethics concept describes the project with its research question and method.", src: "RatSWD 2017, p. 26" },
+      { k: "c2", t: "Recording", type: "choice", multi: true, opts: ["Audio", "Video", "Notes"], docs: "ED",
+        why: "The templates explicitly list audio and video recordings as project data.", src: "Qualiservice 2020, p. 13" },
+      { k: "c3", t: "Duration and number of sessions", type: "text", docs: "E", ph: "e.g. one session, about 60 minutes",
+        why: "The scope and time required are stated.", src: "Qualiservice 2020, p. 10" },
+      { k: "c4", t: "Place or online service", type: "text", docs: "D", ph: "e.g. the organisation’s rooms; the university’s video conferencing service",
+        why: "Anyone processing data on your behalf must provide sufficient guarantees. Transfers outside the EU and EEA require a separate check.", src: "GDPR Art. 28(1); RatSWD 2020, sec. 10.2" },
+      { k: "c5", t: "Compensation", type: "text", docs: "E", ph: "e.g. none; or a €20 voucher",
+        why: "The templates have a section of their own for it.", src: "Qualiservice 2020, p. 11" }
+    ] },
+    { id: "D", t: "Data", q: [
+      { k: "d1", t: "Which personal data will be produced?", type: "area", docs: "ED", ph: "e.g. contact details, audio recording, transcript, short questionnaire",
+        why: "Personal data means any information relating to an identified or identifiable person. The templates separate contact data from project data.", src: "GDPR Art. 4(1); Qualiservice 2020, p. 13" },
+      { k: "d2", t: "Could special categories come up?", type: "yn", detail: "Which? (e.g. health, religion, sexual orientation)", docs: "EDK",
+        why: "Processing them is prohibited in principle. Exceptions include explicit consent or a legal basis for research purposes. For large-scale processing, check whether a data protection impact assessment is needed.", src: "GDPR Art. 9(1), 9(2)(a) and (j), Art. 35(3)(b); RatSWD 2020, sec. 10.1" },
+      { k: "d3", t: "Who transcribes, and with what?", type: "text", docs: "DK", ph: "e.g. myself, offline on my own computer",
+        why: "Confidentiality applies to everyone with access to the data, explicitly including typists. External services process data on your behalf and must provide sufficient guarantees.", src: "DGS/BSiD 2017, § 2 no. 7 (p. 3); GDPR Art. 28(1)" },
+      { k: "d4", t: "Pseudonymisation: when and how?", type: "text", docs: "ED", ph: "e.g. replace names when importing into jellyqda",
+        why: "Pseudonymisation is one of the safeguards named, but pseudonymised data remain personal data. Participants must be told about the limits of anonymisation.", src: "GDPR Art. 4(5), Art. 32(1)(a), Art. 89(1), Recital 26; DGSA 2020, p. 4" },
+      { k: "d5", t: "Where is the key list kept?", type: "text", docs: "D", ph: "e.g. encrypted, separate from the project",
+        why: "Pseudonymisation requires the additional information to be kept separately. The templates store contact data separately from project data.", src: "GDPR Art. 4(5); Qualiservice 2020, p. 14" },
+      { k: "d6", t: "Storage: where, and who has access?", type: "text", docs: "D", ph: "e.g. university storage, only me and my supervisor",
+        why: "Choose secure storage and limit access to those who need to work with the data.", src: "RatSWD 2020, sec. 10.2" },
+      { k: "d7", t: "Deletion: when?", type: "text", docs: "ED", ph: "e.g. recordings after transcription, transcripts after … years",
+        why: "The storage period must be provided; a maximum storage period should be set. The templates give ten years under the DFG guidelines as an example – only if that is what is planned.", src: "GDPR Art. 5(1)(e), Art. 13(2)(a); RatSWD 2020, sec. 10.2; Qualiservice 2020, p. 13" },
+      { k: "d8", t: "Are sharing or archiving planned?", type: "yn", detail: "With whom? (e.g. a research data centre)", docs: "ED",
+        why: "Any planned sharing with partners or repositories, or archiving, must already be covered in the consent. Qualiservice recommends a separate, later consent for it.", src: "RatSWD 2020, sec. 6.1; Qualiservice 2020, p. 5" }
+    ] },
+    { id: "E", t: "Consent", q: [
+      { k: "e1", t: "How do you inform participants?", type: "choice", multi: true, opts: ["in writing", "orally", "plain language", "language mediation"], docs: "EK",
+        why: "Information must be communicated in an understandable way, in plain language or several languages if needed. The information process should be personal, understandable and, where necessary, supported by assistance or language mediation.", src: "RatSWD 2017, p. 21 (3.3.1); DGSA 2020, p. 6 (3.3)" },
+      { k: "e2", t: "Form of consent", type: "choice", opts: ["written, with signature", "text form (e.g. digital)", "oral, documented"], docs: "E",
+        why: "The GDPR does not require written consent, but it does require proof; text form is advisable. Agree on forms other than written consent with the data protection officer.", src: "GDPR Art. 7(1); RatSWD 2020, sec. 4.5; Qualiservice 2020, p. 3" },
+      { k: "e3", t: "How, and with whom, can someone withdraw?", type: "text", docs: "ED", ph: "e.g. informally by email to …",
+        why: "Consent can be withdrawn at any time, and withdrawing must be as easy as giving consent; participants are told this beforehand. Those who don’t take part must not suffer any disadvantage.", src: "GDPR Art. 7(3); RatSWD 2020, sec. 6.1" },
+      { k: "e4", t: "Do you treat consent as a process?", type: "yn", detail: "How? (e.g. ask again before quoting)", docs: "EK",
+        why: "In qualitative studies the principle of openness applies; consent is understood as a dialogical process. It is not settled by a single signature at the start of the research.", src: "RatSWD 2017, p. 23 (3.3.4); DGSA 2020, p. 6 (3.3)" },
+      { k: "e5", t: "Do you need broad consent for an area of research?", type: "yn", detail: "Which area?", docs: "E",
+        why: "In research, consent can be given to certain areas of scientific research when in keeping with recognised ethical standards. It can still be withdrawn for the future.", src: "GDPR Recital 33; RatSWD 2020, sec. 4.5" }
+    ] },
+    { id: "F", t: "Protection", q: [
+      { k: "f1", t: "Could distressing topics come up?", type: "yn", detail: "Which?", docs: "EK",
+        why: "Risks and burdens must be kept to a minimum; risks beyond what is usual in everyday life must be explained to participants. Interviews about traumatic experiences are a sign to consult an ethics committee.", src: "DGSA 2020, p. 4 (3.1); DGS/BSiD 2017, § 2 no. 5 (p. 3); RatSWD 2017, p. 27 (indicator 5)" },
+      { k: "f2", t: "What will you do if someone is not doing well?", type: "area", docs: "EK", ph: "e.g. offer a break, stop, bring a list of counselling services",
+        why: "Researchers should take responsibility and refer people to appropriate support.", src: "DGSA 2020, p. 4" },
+      { k: "f6", t: "Could the study harm or benefit the participants’ group?", type: "area", docs: "K", ph: "e.g. risk of stigmatisation; benefit for practice",
+        why: "Part of the self-check: harm and benefit for the group, and whether risks and expected benefits are in balance. Also reflect on whether the research itself contributes to stigmatising labels.", src: "RatSWD 2017, p. 26; DGSA 2020, p. 4" },
+      { k: "f3", t: "Are there risks for you as a researcher?", type: "area", docs: "K", ph: "e.g. distressing accounts, interviews in unfamiliar places",
+        why: "Part of the self-check: risks for researchers beyond what is usual in everyday life, and how you reduce them.", src: "RatSWD 2017, p. 26" },
+      { k: "f4", t: "Feedback to participants", type: "text", docs: "K", ph: "e.g. a summary of the results by post",
+        why: "Leaving the field is a sensitive transition, for example regarding expectations of the research, and may need to be planned.", src: "DGSA 2020, p. 6 (fn. 23)" },
+      { k: "f5", t: "Who can advise you?", type: "text", docs: "K", ph: "e.g. supervisor, research workshop, data protection officer",
+        why: "Exchange with peers and supervisors supports reflection. Where reasonable doubts remain, seeking the opinion of an ethics committee is recommended.", src: "RatSWD 2017, pp. 25–26 (4.1.2)" }
+    ] }
+  ],
+
+  docsT: "Your three drafts",
+  docsIntro: "Each draft fills with your answers. Anything still missing appears as a [gap in square brackets].",
+  docTiles: [["consent", "📝", "Information and consent", "Structured like the four sections of the Qualiservice templates."], ["data", "🔒", "Data protection concept", "Structured like the checklist in the RatSWD guide."], ["ethics", "🧭", "Concept for the ethics review", "Structured like the RatSWD self-check questions."]],
+  docHead: "Your university’s forms take precedence.",
+  docMade: "Draft from the jellyqda research workshop · ",
+  gapsLeft: (n) => n ? n + " gaps are still open – they appear in [square brackets]." : "No gaps left. Still go through the draft with your supervisor.",
+  print: "Save as PDF (A4)", backWs: "Back to the workshop",
+  printUrl: "thedivingshellyfish.github.io/jellyqda-assistant/",
+
+  gameT: "Game: where does this question belong?",
+  gameIntro: "Assign each question to the documents it belongs in – often more than one.",
+  check: "Check", gameOk: "Exactly.", gameNo: (x) => "Correct would be: " + x + ".",
+  gameCards: ["d3", "b4", "d7", "f1", "c4", "a2"],
+
+  quizT: "Quiz",
+  quiz: [
+    { q: "Does the age limit of 16 in Art. 8 GDPR apply to interviews with young people?", o: ["Yes, always", "No, Art. 8 applies to information society services", "Only for video recordings", "Only in Bavaria"], a: 1,
+      ex: "Art. 8 covers information society services offered to children. For research there is no fixed limit; the capacity to understand is usually reached between 14 and 16. Sources: GDPR Art. 8(1); RatSWD 2020, sec. 4.5." },
+    { q: "Are pseudonymised transcripts still personal data?", o: ["No, the names are gone", "Yes, as long as additional information can link them to a person", "Only the audio recording", "Only if they are published"], a: 1,
+      ex: "Pseudonymised data that could be attributed to a person by using additional information count as information on an identifiable person. Sources: GDPR Recital 26; RatSWD 2020, sec. 4.5." },
+    { q: "Does consent have to be written and signed?", o: ["Yes, otherwise it is invalid", "No, but it must be demonstrable", "Only for minors", "No, oral consent is always enough, without documentation"], a: 1,
+      ex: "The GDPR does not require written consent. The controller must, however, be able to demonstrate it; text form is advisable. Sources: GDPR Art. 7(1); RatSWD 2020, sec. 4.5." },
+    { q: "A participant withdraws her consent. What applies?", o: ["Everything analysed so far becomes unlawful", "The withdrawal applies to the future; earlier processing remains lawful", "Withdrawal is no longer possible after the interview", "She has to give reasons"], a: 1,
+      ex: "Withdrawal does not affect the lawfulness of processing before it, and it must be as easy as giving consent. Source: GDPR Art. 7(3)." },
+    { q: "A social worker wants to interview clients she supports herself. What is the problem?", o: ["None, she knows the field well", "The dependency puts voluntariness at risk", "The interview gets too long", "There are too few participants"], a: 1,
+      ex: "In a relationship of dependency it is doubtful whether consent is voluntary; with a clear imbalance it is not a valid legal ground. Sources: RatSWD 2017, p. 22; GDPR Recital 43." }
+  ],
+  litT: "📚 Sources of the workshop",
+  litKeys: ["dsgvo", "ratswd2020", "ratswd2017", "qs2020", "qs2023", "dgsa2020", "dgs2017", "vonunger2014"],
+  litNote: "von Unger et al. (2014) and Mozygemba & Hollstein (2023) are further reading; no statement in the workshop relies on them.",
+
+  /* ---------- Drafts: g(k, gap) = answer or gap, y(k) = 0 yes / 1 no / 2 not sure, c(k) = chosen options ---------- */
+  docs: {
+    consent: { title: "Information sheet and consent form", src: "Structure: Qualiservice 2020, p. 4; checked templates to adapt (German and English): " + lnk(QS_URL, "qualiservice.org"), sections: [
+      { h: "1. Information about the research project", body: (g, y, c) =>
+        "<p>We would like to ask you to take part in the research project “" + g("a1", "title") + "”. It is " + g("a3", "type of work and duration") + ".</p>" +
+        "<p><b>What is it about?</b> " + g("a2", "research question and aim in plain language") + "</p>" +
+        "<p><b>What does taking part involve?</b> You take part in an interview (type: " + g("c1", "interview type") + "). Scope: " + g("c3", "duration and number of sessions") + ". Recorded: " + c("c2", "recording") + ". Place: " + g("c4", "place or online service") + ".</p>" +
+        "<p><b>Compensation:</b> " + g("c5", "compensation or “none”") + "</p>" +
+        (y("f1") === 0 ? "<p><b>Distressing topics:</b> The conversation may touch on " + g("f1_d", "topics") + ". You can take a break or end the conversation at any time. " + g("f2", "support services") + "</p>" : "") +
+        "<p><b>Voluntary participation:</b> Taking part is voluntary. You can stop at any time without giving reasons and without any disadvantage to you.</p>" +
+        (y("e4") === 0 ? "<p>If something important changes during the project, we will talk to you again: " + g("e4_d", "how and when") + "</p>" : ""),
+        src: "Qualiservice 2020, pp. 10–12; RatSWD 2017, p. 21; RatSWD 2020, sec. 6.1; DGS/BSiD 2017, § 2 no. 5; DGSA 2020, p. 6" },
+      { h: "2. What happens to your data?", body: (g, y, c) =>
+        "<p><b>Which data?</b> " + g("d1", "contact data and project data") + "</p>" +
+        (y("d2") === 0 ? "<p>The data may include special categories of personal data, such as " + g("d2_d", "which") + ".</p>" : "") +
+        "<p><b>How are they processed?</b> Transcription: " + g("d3", "who, with what") + ". Pseudonymisation: " + g("d4", "when and how") + ". The key list is kept separately: " + g("d5", "where") + ".</p>" +
+        (y("b6") === 0 ? "<p>If you talk about other people, their names and identifying details are replaced too.</p>" : "") +
+        "<p><b>Who has access?</b> " + g("d6", "storage and access") + "</p>" +
+        "<p><b>How long?</b> " + g("d7", "deletion periods") + "</p>" +
+        "<p><b>Sharing:</b> " + (y("d8") === 0 ? g("d8_d", "with whom, what for") + " We will ask for your consent to this separately." : y("d8") === 1 ? "No sharing with third parties is planned." : '<span class="gap">[sharing or archiving planned?]</span>') + "</p>" +
+        "<p><b>Publication:</b> Results are published without reference to you; interviews are quoted in excerpts only. Complete anonymisation cannot be guaranteed in every case.</p>" +
+        "<p><b>Your rights:</b> access, rectification, erasure, restriction of processing, objection, and a complaint to a data protection supervisory authority. You can withdraw your consent at any time for the future: " + g("e3", "how and with whom") + ". Processing up to that point remains lawful.</p>" +
+        "<p><b>Controller:</b> " + g("a4", "controller and contact") + ' · <span class="gap">[contact of the data protection officer]</span></p>',
+        src: "GDPR Art. 7(3), Art. 9(1), Art. 13(1) and (2); Qualiservice 2020, pp. 13–15; DGSA 2020, p. 4 and p. 6 (fn. 25); RatSWD 2020, sec. 6.1" },
+      { h: "3. Consent to take part", body: (g, y, c) =>
+        '<p class="wsck">☐ I have been informed about the research project, had the opportunity to ask questions, and take part voluntarily.</p>' +
+        '<p class="wsck">☐ I agree to the recording (' + c("c2", "recording") + ").</p>",
+        src: "Qualiservice 2020, pp. 4–5" },
+      { h: "4. Consent under data protection law", body: (g, y, c) =>
+        '<p class="wsck">☐ I consent to my personal data being processed as described above.</p>' +
+        (y("d2") === 0 ? '<p class="wsck">☐ I explicitly consent to special categories of personal data (' + g("d2_d", "which") + ") also being processed.</p>" : "") +
+        (y("b5") === 0 ? '<p class="small">For minors, both the young person and the parents or guardians sign; without the young person’s yes, there is no participation.</p>' : "") +
+        '<div class="wssign"><span>Place, date, signature of participant</span>' + (y("b5") === 0 ? "<span>Place, date, signature of parent or guardian</span>" : "") +
+        "<span>Place, date, signature of researcher: I have explained all essential aspects and risks.</span></div>",
+        src: "GDPR Art. 6(1)(a), Art. 9(2)(a); Qualiservice 2020, pp. 4–5; RatSWD 2017, p. 23" }
+    ] },
+    data: { title: "Data protection concept", src: "Structure: RatSWD 2020, sec. 10.1 and 10.2", sections: [
+      { h: "1. Project and controller", body: (g) => "<p><b>Project:</b> " + g("a1", "title") + "</p><p><b>Aim:</b> " + g("a2", "research question and aim") + "</p><p><b>Controller:</b> " + g("a4", "controller and contact") + "</p>",
+        src: "GDPR Art. 13(1)(a)–(c)" },
+      { h: "2. Personal data and legal basis", body: (g, y) =>
+        "<p><b>Data:</b> " + g("d1", "which data") + "</p><p><b>Legal basis:</b> consent under Art. 6(1)(a) GDPR.</p>" +
+        (y("d2") === 0 ? "<p><b>Special categories:</b> " + g("d2_d", "which") + ". Additional basis: explicit consent under Art. 9(2)(a) GDPR.</p>" : y("d2") === 1 ? "<p><b>Special categories:</b> not planned at present.</p>" : '<p><b>Special categories:</b> <span class="gap">[clarify]</span></p>') +
+        '<p class="small">Document why you consider this legal basis applicable; check statutory bases such as Section 27 BDSG with the data protection officer.</p>',
+        src: "GDPR Art. 6(1)(a), Art. 9(2)(a) and (j); RatSWD 2020, sec. 10.1 and 10.3" },
+      { h: "3. Data minimisation", body: (g) => "<p><b>Participants:</b> " + g("b1", "who, how many") + "</p><p>Only data needed for the research question are collected. " + '<span class="gap">[justify: could the task be done with less data, or with anonymous or pseudonymous data?]</span></p>',
+        src: "GDPR Art. 5(1)(c); RatSWD 2020, sec. 10.1" },
+      { h: "4. Technical and organisational measures", body: (g) =>
+        "<p><b>Transcription:</b> " + g("d3", "who, with what") + "</p><p><b>Pseudonymisation:</b> " + g("d4", "when and how") + "</p><p><b>Key list:</b> " + g("d5", "where, kept separately") + "</p>" +
+        "<p><b>Storage and access:</b> " + g("d6", "where, who") + "</p><p><b>Data collection:</b> " + g("c4", "place or online service") + "</p>" +
+        '<p class="small">External services (transcription, video conferencing, cloud) process data on your behalf: sufficient guarantees under Art. 28 GDPR; check transfers outside the EU and EEA separately.</p>',
+        src: "GDPR Art. 4(5), Art. 28(1), Art. 32(1)(a); RatSWD 2020, sec. 10.1 and 10.2" },
+      { h: "5. Data protection impact assessment", body: (g, y) => "<p>" + (y("d2") === 0 ? "Special categories may be processed. Clarify with the data protection officer whether a data protection impact assessment is needed." : "Clarify with the data protection officer whether the processing is likely to result in a high risk and a data protection impact assessment is needed.") + "</p>",
+        src: "GDPR Art. 35(1) and (3)(b); RatSWD 2020, sec. 10.1" },
+      { h: "6. Information, withdrawal and rights", body: (g) => "<p>Participants are informed before data collection with the information sheet (draft 1). Withdrawal: " + g("e3", "how and with whom") + ". An option to object (erasure) is provided.</p>",
+        src: "GDPR Art. 7(3), Art. 13; RatSWD 2020, sec. 10.2" },
+      { h: "7. Storage period and deletion", body: (g) => "<p>" + g("d7", "deletion periods") + "</p>", src: "GDPR Art. 5(1)(e); RatSWD 2020, sec. 10.2" },
+      { h: "8. Sharing and third parties", body: (g, y) =>
+        "<p><b>Sharing or archiving:</b> " + (y("d8") === 0 ? g("d8_d", "with whom, what for") + " (separate consent)" : y("d8") === 1 ? "not planned" : '<span class="gap">[clarify]</span>') + "</p>" +
+        "<p><b>Data about third parties:</b> " + (y("b6") === 0 ? g("b6_d", "about whom") + " – names and identifying details are replaced." : y("b6") === 1 ? "not planned at present" : '<span class="gap">[clarify]</span>') + "</p>",
+        src: "RatSWD 2020, sec. 6.1 and 10.2; DGSA 2020, p. 6 (fn. 25)" }
+    ] },
+    ethics: { title: "Concept for the ethics review", src: "Structure: self-check questions in RatSWD 2017, p. 26; indicators p. 27", sections: [
+      { h: "1. Project", body: (g) => "<p><b>Project:</b> " + g("a1", "title") + " (" + g("a3", "type of work and duration") + ")</p><p><b>Research question:</b> " + g("a2", "research question and aim") + "</p><p><b>Method:</b> " + g("c1", "interview type") + "; analysis: " + g("c6", "analysis method") + "</p>",
+        src: "RatSWD 2017, p. 26" },
+      { h: "2. Code of ethics", body: (g, y, c) => "<p>" + c("a5", "choose a code") + "</p>", src: "RatSWD 2017, p. 26; DGSA 2020; DGS/BSiD 2017" },
+      { h: "3. Participants and access", body: (g, y) =>
+        "<p><b>Who:</b> " + g("b1", "who, how many") + "</p><p><b>Access:</b> " + g("b2", "access to the field") + "</p>" +
+        "<p><b>Vulnerable groups:</b> " + yt(y, g, "b3") + "</p><p><b>Dependencies:</b> " + yt(y, g, "b4") + "</p><p><b>Minors or people who cannot consent:</b> " + yt(y, g, "b5") + "</p>",
+        src: "RatSWD 2017, pp. 22–23 and p. 27; DGSA 2020, pp. 4–5" },
+      { h: "4. Risks for participants and their group", body: (g, y) =>
+        "<p><b>Distressing topics:</b> " + yt(y, g, "f1") + "</p><p><b>Measures:</b> " + g("f2", "break, stopping, support services") + "</p>" +
+        "<p><b>Harm and benefit for the group:</b> " + g("f6", "harm, benefit, balance") + "</p><p><b>Data about third parties:</b> " + yt(y, g, "b6") + "</p>",
+        src: "RatSWD 2017, p. 26; DGSA 2020, p. 4; DGS/BSiD 2017, § 2 no. 5" },
+      { h: "5. Risks for researchers", body: (g) => "<p>" + g("f3", "risks and how you reduce them") + "</p>", src: "RatSWD 2017, p. 26" },
+      { h: "6. Informed consent", body: (g, y, c) => "<p><b>Information:</b> " + c("e1", "how") + "</p><p><b>Form:</b> " + c("e2", "form") + "</p><p><b>As a process:</b> " + yt(y, g, "e4") + "</p><p>See the draft “Information sheet and consent form”.</p>",
+        src: "RatSWD 2017, pp. 21–23; DGSA 2020, p. 6" },
+      { h: "7. Data protection", body: (g) => "<p>Pseudonymisation: " + g("d4", "when and how") + ". Deletion: " + g("d7", "deletion periods") + ". Details in the draft “Data protection concept”.</p>", src: "RatSWD 2017, p. 25" },
+      { h: "8. The unexpected, advice and feedback", body: (g) => "<p><b>Advice:</b> " + g("f5", "who advises you") + "</p><p><b>Feedback to participants:</b> " + g("f4", "how") + "</p><p>" + '<span class="gap">[How will you notice unforeseeable ethical questions during the project, and how will you deal with them?]</span></p>',
+        src: "RatSWD 2017, pp. 25–26; DGSA 2020, p. 6 (fn. 23)" },
+      { h: "9. Consult an ethics committee?", body: (g, y) => {
+        const hits = [[y("b3") === 0, "particularly vulnerable participants (indicator 3)"], [y("f1") === 0, "possibly distressing or traumatic topics (indicator 5)"]].filter((x) => x[0]).map((x) => x[1]);
+        return (hits.length ? "<p>According to your answers, these indicators apply: <b>" + hits.join("; ") + "</b>. Then a review by an ethics committee is likely to be indicated.</p>" : "<p>According to your answers, neither of the two indicators asked about applies.</p>") +
+          "<p>Also check: are participants not fully or not accurately informed (indicator 4)? Will other people conduct interviews who face particular risks (indicator 6)? If an opinion is required externally, an ethics committee must be consulted.</p>" +
+          '<p class="small">The indicators do not replace a review: self-check questionnaires offer orientation but should not lead to an automatism.</p>'; },
+        src: "RatSWD 2017, pp. 27–28 (indicators)" }
+    ] }
+  }
+};
+/* yes / no / not sure with details, for the ethics concept */
+const yt = (y, g, k) => y(k) === 0 ? "yes – " + g(k + "_d", "details") : y(k) === 1 ? "no" : y(k) === 2 ? '<span class="gap">[not sure yet]</span>' : '<span class="gap">[answer]</span>';
+
 /* jellyqda Assistant :: content/en/basics/00-list.js
    The basics: one file per module, shown in file-name order.
    Each file adds one module with MOD.push({...}):
@@ -2014,6 +2299,7 @@ ${box("tip", "💡", "Fix transcription rules", "Simple or detailed transcript? 
 ${vis("pseudo")}
 ${box("warn", "⚠️", "The list doesn’t replace thinking", "A key list only finds what you enter. Still read the transcript once: nicknames, departments, rare job titles or a very particular story can give a person away just as well.")}
 ${box("jq", "🪼", "Why jellyqda helps here", "<b>Pseudonymise …</b> under the import button replaces names before the text is frozen – with a preview of the hits. The list is not stored in the project, the original files are not copied. Besides, fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.<br>" + tourLink("pseudo"))}
+${box("tip", "🛠️", "Research workshop", "Prepare consent, a data protection concept and the ethics review: ask once, use three times. <a href=\"#/workshop\">Go to the workshop →</a>")}
 ${transpSection()}`,
     quiz: [
       { q: "What needs especially thorough pseudonymisation in expert interviews?", o: ["Only the name", "Name, organisation, position and recognisable anecdotes", "Nothing, experts speak publicly", "Only the timestamps"], a: 1, ex: "In small fields, the position alone often identifies a person." },
@@ -2030,9 +2316,10 @@ ${transpSection()}`,
    S.sel    compass choices (zi aim, iv interview, st openness, lg logic, pr method)
    S.step   current compass step (0-5)   S.read   basics read (by module id)
    S.quiz   chosen quiz answers           S.tour   tour steps done (by index)
-   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark" */
+   S.check  ticked checklist items        S.theme  null (system) | "light" | "dark"
+   S.ws     answers in the research workshop (js/08c-workshop.js) */
 const KEY = "jellyqda-assistenz-v1";
-const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, notice: false });
+const DEF = () => ({ theme: null, sel: {}, step: 0, read: {}, quiz: {}, tour: {}, check: {}, ws: {}, notice: false });
 let S = DEF(), CAN_STORE = true;
 try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { CAN_STORE = false; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { CAN_STORE = false; } }
@@ -2064,7 +2351,8 @@ const ICON = {
   pdf: I('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6M9 15l3 3 3-3"/>'),
   sun: I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   moon: I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'), reset: I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
-  lock: I('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
+  lock: I('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  dl: I('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'), ul: I('<path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/>')
 };
 // Theme button: the diving jellyfish, as in jellyqda (app + website) and
 // jellyqda drift & play. Light: it floats near the surface; dark: it turns
@@ -2565,6 +2853,7 @@ function vPlan() {
   h += '<div class="panel"><h3>' + P.method + '</h3><p class="small muted" style="margin:0">' + P.methodNote + "</p>" + codeBox(METHOD(sel), UI.textLabel, true) + "</div>";
   const keys = [].concat(IVLIT[sel.iv] || [], pr.lit || [], ["steinke"]).filter((v, i, a) => a.indexOf(v) === i);
   h += '<div class="panel"><h3>' + P.lit + "</h3>" + keys.map((k) => '<p class="small" style="margin:0 0 8px">' + LIT[k] + "</p>").join("") + '<p class="small muted" style="margin:0">' + P.litNote + "</p></div>";
+  h += '<div class="panel noprint"><h3>🛠️ ' + P.wsT + '</h3><p class="small">' + P.ws + '</p><div class="btnrow"><a class="btn primary" href="#/workshop">' + P.wsBtn + " " + ICON.right + "</a></div></div>";
   h += '<div class="printfoot">jellyqda · ' + P.printUrl + "</div>";
   return h;
 }
@@ -2596,7 +2885,8 @@ function vHome() {
     '<div class="btnrow"><a class="btn primary" href="#/compass">' + ICON.compass + (sel.pr ? H.seePlan : sel.zi ? H.cont : H.start) + "</a></div></div>";
   h += '<div class="sectiontitle"><h3>' + H.startWith + '</h3></div><div class="tiles">' +
     tile("#/compass", "🧭", "#8b7cf6", H.tiles[0], sel.pr) + tile("#/basics", "📚", "#38bdf8", H.tiles[1], P.mods === MOD.length) +
-    tile("#/tool", "🪼", "#34d399", H.tiles[2], P.tour === TOUR.length) + tile("#/more/check", "✅", "#fbbf24", H.tiles[3], P.ck === P.ckTot) + "</div>";
+    tile("#/tool", "🪼", "#34d399", H.tiles[2], P.tour === TOUR.length) + tile("#/more/check", "✅", "#fbbf24", H.tiles[3], P.ck === P.ckTot) +
+    tile("#/workshop", "🛠️", "#f87171", H.tiles[4], false) + "</div>";
   h += '<div class="sectiontitle"><h3>' + H.faq + '</h3></div><div class="list">' + H.faqs.map((f, i) => li(f[0], f[1], f[2], i === H.faqs.length - 1 ? GLOSS.length + f[3] : f[3])).join("") + "</div>";
   return h + foot();
 }
@@ -2619,17 +2909,22 @@ function vModule(id) {
   if (!m) return vBasics();
   let h = head(m.icon + " " + m.title, B.crumb + " · " + (i + 1) + " / " + MOD.length, "#/basics");
   h += '<div class="panel">' + m.body() + "</div>";
-  h += '<div class="panel"><h3>' + B.quizT + "</h3>" + m.quiz.map((q, qi) => {
-    const k = m.id + qi, ans = S.quiz[k];
-    return '<div class="mt"><b>' + q.q + '</b><div class="opts">' + q.o.map((o, oi) => {
-      const cls = ans == null ? "" : oi === q.a ? " right" : oi === ans ? " wrong" : "";
-      return '<button class="opt' + cls + '" data-act="quiz" data-k="' + k + '" data-o="' + oi + '"' + (ans != null ? " disabled" : "") + '><span class="k">' + "ABCD"[oi] + "</span><span>" + o + "</span></button>";
-    }).join("") + "</div>" + (ans != null ? '<div class="verdict"><b class="' + (ans === q.a ? "ok" : "no") + '">' + (ans === q.a ? B.right : B.wrong) + "</b>" + q.ex + "</div>" : "") + "</div>";
-  }).join("") + "</div>";
+  h += '<div class="panel"><h3>' + B.quizT + "</h3>" + quizList(m.id, m.quiz) + "</div>";
   h += '<div class="btnrow">' + (i > 0 ? '<a class="btn" href="#/basics/' + MOD[i - 1].id + '">' + ICON.left + " " + UI.back + "</a>" : "") +
     '<button class="btn' + (S.read[id] ? "" : " primary") + '" data-act="read" data-k="' + id + '">' + ICON.check + (S.read[id] ? B.isRead : B.mark) + "</button>" +
     (i < MOD.length - 1 ? '<a class="btn" href="#/basics/' + MOD[i + 1].id + '">' + UI.next + " " + ICON.right + "</a>" : "") + "</div>";
   return h;
+}
+// multiple-choice questions; answers are saved in S.quiz under <id><index>
+function quizList(id, quiz) {
+  const B = UI.basics;
+  return quiz.map((q, qi) => {
+    const k = id + qi, ans = S.quiz[k];
+    return '<div class="mt"><b>' + q.q + '</b><div class="opts">' + q.o.map((o, oi) => {
+      const cls = ans == null ? "" : oi === q.a ? " right" : oi === ans ? " wrong" : "";
+      return '<button class="opt' + cls + '" data-act="quiz" data-k="' + k + '" data-o="' + oi + '"' + (ans != null ? " disabled" : "") + '><span class="k">' + "ABCD"[oi] + "</span><span>" + o + "</span></button>";
+    }).join("") + "</div>" + (ans != null ? '<div class="verdict"><b class="' + (ans === q.a ? "ok" : "no") + '">' + (ans === q.a ? B.right : B.wrong) + "</b>" + q.ex + "</div>" : "") + "</div>";
+  }).join("");
 }
 function vTour() {
   const T = UI.tour, n = TOUR.filter((t, i) => S.tour[i]).length;
@@ -3028,6 +3323,159 @@ Object.assign(VIS_ACT, {
   tp: (k) => { const [i, a] = k.split(":"); VS.tp[i] = a; return "transp"; }
 });
 
+/* jellyqda Assistant :: js/08c-workshop.js
+   Research workshop (roadmap A2): ask once, use three times.
+     #/workshop            questions A–F, game, quiz, sources
+     #/workshop/consent    information sheet and consent form (draft, A4)
+     #/workshop/data       data protection concept (draft, A4)
+     #/workshop/ethics     concept for the ethics review (draft, A4)
+   Answers live in S.ws (localStorage only); export/import as a local JSON file.
+   Texts and sources: WSTX (content/<lang>/15-workshop.js).
+   Named 08c so that it loads before 09-router.js, where the app starts. */
+
+Object.assign(VS, { wg: {}, wgc: {} });             // game: chosen documents / checked (not saved)
+if (!S.ws || typeof S.ws !== "object") S.ws = {};
+
+const WSQ = () => WSTX.blocks.reduce((a, b) => a.concat(b.q), []);
+const wsQ = (k) => WSQ().find((q) => q.k === k);
+// raw answer: what was typed, or else the compass pre-fill
+function wsRaw(k) {
+  if (k in S.ws) return S.ws[k];
+  const q = wsQ(k);
+  return q && q.pre ? q.pre() : undefined;
+}
+const wsGap = (ph) => '<span class="gap">[' + ph + "]</span>";
+// accessors handed to the draft templates
+const wsG = (k, ph) => { const v = wsRaw(k); return typeof v === "string" && v.trim() ? esc(v.trim()) : wsGap(ph); };
+const wsY = (k) => { const v = S.ws[k]; return typeof v === "number" ? v : null; };
+function wsC(k, ph) {
+  const q = wsQ(k), v = S.ws[k], d = typeof S.ws[k + "_d"] === "string" ? S.ws[k + "_d"].trim() : "";
+  const picked = (Array.isArray(v) ? v : typeof v === "number" ? [v] : []).map((i) => q.opts[i]).filter(Boolean);
+  if (d) picked.push(esc(d));
+  return picked.length ? picked.join(", ") : wsGap(ph);
+}
+function wsDone(q) {
+  const v = wsRaw(q.k);
+  return Array.isArray(v) ? v.length > 0 : typeof v === "number" || (typeof v === "string" && v.trim() !== "");
+}
+
+/* ---------- Overview ---------- */
+function vWorkshop(sub) {
+  if (sub && WSTX.docs[sub]) return wsDoc(sub);
+  const X = WSTX, all = WSQ(), done = all.filter(wsDone).length;
+  let h = head("🛠️ " + X.title, X.sub, "#/");
+  h += '<div class="panel"><div class="md"><p>' + X.intro + "</p></div>" + relSrc(X.introSrc) +
+    box("warn", "⚠️", X.draftT, X.draft) + relSrc(X.draftSrc) +
+    '<h4 class="vh">' + X.lawT + '</h4><div class="md"><p>' + X.law + "</p></div>" + relSrc(X.lawSrc) + "</div>";
+  h += '<div class="panel">' + box("tip", "🔒", X.privT, X.priv) +
+    '<div class="btnrow"><button class="btn small" data-act="ws-export">' + ICON.dl + X.exp + '</button><button class="btn small" data-act="ws-import">' + ICON.ul + X.imp +
+    '</button><button class="btn small" data-act="ws-wipe">' + ICON.reset + X.wipe + '</button><input type="file" id="ws-file" accept="application/json,.json" hidden></div>' +
+    '<p class="small muted">' + X.answered(done, all.length) + "</p></div>";
+  X.blocks.forEach((b) => { h += '<div class="panel"><h3>' + b.id + " · " + b.t + "</h3>" + b.q.map((q, i) => wsQuestion(q, b.id + (i + 1))).join("") + "</div>"; });
+  h += '<div class="panel"><h3>' + X.docsT + '</h3><p class="small muted">' + X.docsIntro + '</p><div class="tiles">' +
+    X.docTiles.map((t) => '<a class="tile" style="--dc:#f87171;text-decoration:none" href="#/workshop/' + t[0] + '"><span class="h"><span class="ic">' + t[1] + "</span><span><b>" + t[2] + "</b></span></span><p>" + t[3] + "</p></a>").join("") + "</div></div>";
+  h += '<div class="panel"><h3>' + X.gameT + '</h3><p class="small muted">' + X.gameIntro + "</p>" + vis("wsgame") + "</div>";
+  h += '<div class="panel"><h3>' + X.quizT + "</h3>" + quizList("ws", X.quiz) + "</div>";
+  h += '<div class="panel"><h3>' + X.litT + "</h3>" + X.litKeys.map((k) => '<p class="small" style="margin:0 0 8px">' + LIT[k] + "</p>").join("") + '<p class="small muted" style="margin:0">' + X.litNote + "</p></div>";
+  return h + foot();
+}
+
+function wsQuestion(q, nr) {
+  const X = WSTX, raw = wsRaw(q.k), fromK = !(q.k in S.ws) && q.pre && q.pre();
+  let h = '<div class="wsq"><label class="wsl" for="ws-' + q.k + '"><b>' + nr + "</b> " + q.t + "</label>" +
+    '<span class="wsdocs">' + q.docs.split("").map((d) => '<span class="tag n">' + X.docsL[d] + "</span>").join("") + (fromK ? '<span class="tag de">' + X.fromKompass + "</span>" : "") + "</span>";
+  if (q.type === "text") h += '<input class="wsin" id="ws-' + q.k + '" data-ws="' + q.k + '" maxlength="400" placeholder="' + esc(q.ph || "") + '" value="' + esc(raw || "") + '">';
+  if (q.type === "area") h += '<textarea class="wsin" id="ws-' + q.k + '" data-ws="' + q.k + '" maxlength="2000" rows="3" placeholder="' + esc(q.ph || "") + '">' + esc(raw || "") + "</textarea>";
+  if (q.type === "choice" || q.type === "yn") {
+    const opts = q.type === "yn" ? X.yn : q.opts, v = S.ws[q.k];
+    const on = (i) => Array.isArray(v) ? v.includes(i) : v === i;
+    h += '<div class="seg" role="group" aria-label="' + esc(q.t) + '">' + opts.map((o, i) => '<button data-act="ws-pick" data-k="' + q.k + ":" + i + '" class="' + (on(i) ? "on" : "") + '" aria-pressed="' + on(i) + '">' + o + "</button>").join("") + "</div>";
+    if (q.detail && (q.type === "choice" || v === 0)) h += '<input class="wsin" id="ws-' + q.k + '_d" data-ws="' + q.k + '_d" maxlength="400" placeholder="' + esc(q.detail) + '" aria-label="' + esc(q.detail) + '" value="' + esc(S.ws[q.k + "_d"] || "") + '">';
+  }
+  return h + '<details class="relmore wswhy"><summary>' + X.why + "</summary><p>" + q.why + "</p>" + relSrc(q.src) + "</details></div>";
+}
+
+/* ---------- Drafts (A4) ---------- */
+function wsDoc(id) {
+  const X = WSTX, D = X.docs[id];
+  const date = new Date().toLocaleDateString(UI.lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const body = D.sections.map((s) => '<section class="wssec"><h3>' + s.h + "</h3>" + s.body(wsG, wsY, wsC) + relSrc(s.src) + "</section>").join("");
+  const gaps = (body.match(/class="gap"/g) || []).length;
+  let h = head("🛠️ " + D.title, X.title, "#/workshop");
+  h += '<div class="printhead">' + LOGO + "<div><b>" + D.title + "</b><span>" + X.docMade + date + "</span></div></div>";
+  h += '<div class="btnrow noprint"><button class="btn small primary" data-act="print">' + ICON.pdf + " " + X.print + '</button><a class="btn small" href="#/workshop">' + ICON.left + " " + X.backWs + "</a></div>";
+  h += '<p class="small noprint wsgaps">' + X.gapsLeft(gaps) + "</p>";
+  h += '<div class="panel wsdoc">' + box("warn", "⚠️", X.draftT, X.docHead) + body + relSrc(D.src) + "</div>";
+  h += '<div class="printfoot">jellyqda · ' + X.printUrl + "</div>";
+  return h;
+}
+
+/* ---------- Game: which documents does this question belong to? ---------- */
+Object.assign(VIS, {
+  wsgame: () => {
+    const X = WSTX;
+    return X.gameCards.map((k) => {
+      const q = wsQ(k), pick = VS.wg[k] || "", checked = VS.wgc[k];
+      const ok = pick.split("").sort().join("") === q.docs.split("").sort().join("");
+      return '<div class="relcard"><p><b>' + q.t + '</b></p><div class="seg">' + "EDK".split("").map((d) =>
+        '<button data-act="vis-wg" data-k="' + k + ":" + d + '" class="' + (pick.includes(d) ? "on" : "") + '" aria-pressed="' + pick.includes(d) + '">' + X.docsL[d] + "</button>").join("") + "</div> " +
+        '<button class="btn small" data-act="vis-wgc" data-k="' + k + '"' + (pick ? "" : " disabled") + ">" + X.check + "</button>" +
+        (checked ? '<div class="verdict"><b class="' + (ok ? "ok" : "no") + '">' + (ok ? X.gameOk : X.gameNo(q.docs.split("").map((d) => X.docsL[d]).join(", "))) + "</b> " + q.why + relSrc(q.src) + "</div>" : "") + "</div>";
+    }).join("");
+  }
+});
+Object.assign(VIS_ACT, {
+  wg: (key) => { const [k, d] = key.split(":"), p = VS.wg[k] || ""; VS.wg[k] = p.includes(d) ? p.replace(d, "") : p + d; VS.wgc[k] = false; return "wsgame"; },
+  wgc: (k) => { VS.wgc[k] = true; return "wsgame"; }
+});
+
+/* ---------- Actions (called from js/09-router.js) ---------- */
+function wsAct(a, k) {
+  const X = WSTX;
+  if (a === "pick") {
+    const [qk, i] = k.split(":"), q = wsQ(qk), n = +i;
+    if (q.multi) { const v = Array.isArray(S.ws[qk]) ? S.ws[qk] : []; S.ws[qk] = v.includes(n) ? v.filter((x) => x !== n) : v.concat(n).sort(); }
+    else if (S.ws[qk] === n) delete S.ws[qk]; else S.ws[qk] = n;
+    save(); render(true);
+  } else if (a === "export") {
+    const blob = new Blob([JSON.stringify({ app: "jellyqda-werkstatt", v: 1, ws: S.ws }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url; link.download = "jellyqda-werkstatt.json"; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } else if (a === "import") {
+    document.getElementById("ws-file").click();
+  } else if (a === "wipe") {
+    if (confirm(X.wipeQ)) { S.ws = {}; save(); render(true); toast(X.wiped); }
+  }
+}
+// keep only known keys with the right type, so a foreign file cannot inject anything
+function wsClean(ws) {
+  const out = {};
+  WSQ().forEach((q) => {
+    const v = ws[q.k], d = ws[q.k + "_d"];
+    const n = q.type === "yn" ? 3 : q.opts ? q.opts.length : 0;
+    if ((q.type === "text" || q.type === "area") && typeof v === "string") out[q.k] = v.slice(0, q.type === "area" ? 2000 : 400);
+    if (!q.multi && n && Number.isInteger(v) && v >= 0 && v < n) out[q.k] = v;
+    if (q.multi && Array.isArray(v)) out[q.k] = v.filter((x) => Number.isInteger(x) && x >= 0 && x < n);
+    if (q.detail && typeof d === "string") out[q.k + "_d"] = d.slice(0, 400);
+  });
+  return out;
+}
+function wsImport(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result);
+      if (!j || j.app !== "jellyqda-werkstatt" || typeof j.ws !== "object") throw new Error("format");
+      S.ws = wsClean(j.ws); save(); render(true); toast(WSTX.impOk);
+    } catch (e) { toast(WSTX.impBad); }
+    input.value = "";
+  };
+  r.readAsText(f);
+}
+
 /* jellyqda Assistant :: js/09-router.js
    Router (#/...), click / change / input handlers, start-up.
    Shared by both languages; build.py wraps all files in one function scope. */
@@ -3044,6 +3492,7 @@ function render(keepScroll) {
   else if (r === "basics") html = parts[1] ? vModule(parts[1]) : vBasics();
   else if (r === "tool") html = parts[1] ? vTourStep(+parts[1]) : vTour();
   else if (r === "more") html = vMore(parts[1]);
+  else if (r === "workshop") html = vWorkshop(parts[1]);    // js/08c-workshop.js
   else html = vHome();
   const y = window.scrollY;
   document.getElementById("app").innerHTML = '<div class="view">' + html + "</div>";
@@ -3091,6 +3540,8 @@ document.addEventListener("click", (e) => {
     if (confirm(UI.more.wipeQ)) { wipe(); render(true); toast(UI.more.wiped); }
   } else if (a === "pick-iv") {
     S.sel.iv = k; S.step = 2; save();
+  } else if (a.startsWith("ws-")) {
+    wsAct(a.slice(3), k);                     // js/08c-workshop.js
   } else if (a.startsWith("vis-")) {
     const f = VIS_ACT[a.slice(4)];            // js/04-diagrams.js, js/05-diagrams-analysis.js
     if (f) rerenderVis(f(k, el));
@@ -3098,10 +3549,12 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if (el.id === "ws-file") wsImport(el);
   if (el.dataset && el.dataset.act === "check") { S.check[el.dataset.k] = el.checked; save(); el.closest(".ck").classList.toggle("on", el.checked); }
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "gq") { VS.gq = e.target.value; document.getElementById("gl").innerHTML = glossList(VS.gq); }
+  if (e.target.dataset && e.target.dataset.ws) { S.ws[e.target.dataset.ws] = e.target.value; save(); }   // research workshop
 });
 function fallbackCopy(txt, cb) {
   const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
