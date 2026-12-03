@@ -7,7 +7,7 @@ const lnk = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener norefer
 const doi = (d) => lnk("https://doi.org/" + d);
 
 const LIT = {
-  mayring: "Mayring, P. (2014). <i>Qualitative content analysis: Theoretical foundation, basic procedures and software solution</i>. Klagenfurt (open access, SSOAR).",
+  mayring: "Mayring, P. (2014). <i>Qualitative content analysis: Theoretical foundation, basic procedures and software solution</i>. Klagenfurt (open access, SSOAR). " + lnk("https://nbn-resolving.org/urn:nbn:de:0168-ssoar-395173", "urn:nbn:de:0168-ssoar-395173"),
   kuckartz: "Kuckartz, U. & Rädiker, S. (2023). <i>Qualitative content analysis: Methods, practice and software</i> (2nd ed.). Sage.",
   witzel: "Witzel, A. & Reiter, H. (2012). <i>The problem-centred interview</i>. Sage.",
   bogner: "Bogner, A., Littig, B. & Menz, W. (Eds.) (2009). <i>Interviewing experts</i>. Palgrave Macmillan.",
@@ -30,6 +30,7 @@ const LIT = {
   landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174. " + doi("10.2307/2529310"),
   dresing: "Dresing, T. & Pehl, T. (2015). <i>Manual (on) transcription: Transcription conventions, software guides and practical hints for qualitative researchers</i> (3rd English ed.). Marburg.",
   krippendorff2004: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. <i>Human Communication Research, 30</i>(3), 411–433. " + doi("10.1111/j.1468-2958.2004.tb00738.x") + " · author manuscript, open access: " + lnk("https://core.ac.uk/download/76383381.pdf"),
+  hayes: "Hayes, A. F. & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. <i>Communication Methods and Measures, 1</i>(1), 77–89. " + doi("10.1080/19312450709336664") + " (Krippendorff's alpha as computed by jellyqda)",
   feinstein: "Feinstein, A. R. & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. <i>Journal of Clinical Epidemiology, 43</i>(6), 543–549. " + doi("10.1016/0895-4356(90)90158-L"),
   raediker: "Rädiker, S. & Kuckartz, U. (2019). <i>Analyse qualitativer Daten mit MAXQDA. Text, Audio und Video</i> [Analysing qualitative data with MAXQDA: Text, audio and video]. Springer VS. " + doi("10.1007/978-3-658-22095-2") + " (German)",
   becker: "Becker, J., Moser, F., Fleßner, M. & Hannover, B. (2019). Die Beobachter_innenübereinstimmung als Kompass bei der induktiven Kategorienbildung? [Inter-observer agreement as a compass for inductive category building?]. <i>Forum Qualitative Social Research, 20</i>(3), Art. 28. " + doi("10.17169/fqs-20.3.3383") + " (German) · open access: " + lnk("https://www.ssoar.info/ssoar/handle/document/65015", "SSOAR"),
