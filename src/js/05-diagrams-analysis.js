@@ -163,12 +163,12 @@ Object.assign(VIS, {
     h += '<div class="icgrid" style="--n:' + A.length + '"><span></span>' + A.map((_, i) => '<span class="ich">' + (i + 1) + "</span>").join("") +
       [["a", A], ["b", B]].map(([r, row], ri) => '<span class="icr">' + X.rows[ri] + "</span>" + row.map((v, i) => '<button class="icc' + (v ? " on" : "") + (A[i] !== B[i] ? " diff" : "") + '" data-act="vis-iccell" data-k="' + r + i + '" aria-label="' + X.rows[ri] + " " + (i + 1) + '">' + (v ? "✓" : "") + "</button>").join("")).join("") + "</div>";
     h += '<div class="cap">' + X.how + "</div>";
-    const f = (v) => v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2).replace(".", X.dec);
-    const bar = (v) => '<span class="mbar"><i style="width:' + Math.max(0, (v == null ? 0 : v)) * 100 + "%;background:" + (v == null ? "var(--line)" : v >= .8 ? "var(--good)" : v >= .6 ? "var(--warn)" : "var(--bad)") + '"></i></span>';
-    h += '<div class="metrics">' + [["p", m.p], ["k", m.k], ["bp", m.bp], ["a", m.a]].map(([key, v]) => '<div class="met"><span>' + X.m[key] + "</span><b>" + (key === "p" ? Math.round(v * 100) + " %" : f(v)) + "</b>" + bar(v) + "</div>").join("") + "</div>";
+    h += icMetrics(m) + '<div class="cap">' + X.legend + "</div>";
     h += '<p class="small" style="margin:8px 0 0">' + X.rating + " <b>" + (m.k == null ? "–" : X.rate[landisKoch(m.k)]) + "</b> · " + X.diffs(m.d) + "</p>";
-    const next = m.k == null ? X.next.none : m.p >= .8 && m.k < .6 ? X.next.rare : m.k >= .8 ? X.next.hi : m.k >= .6 ? X.next.mid : X.next.lo;
-    return h + box(m.k != null && m.k >= .8 ? "tip" : "warn", "➡️", X.nextT, next);
+    // the next step follows the colour of kappa (shown value): green / yellow / red
+    const c = icClass(m.k, "k");
+    const next = m.k == null ? X.next.none : shown(100 * m.p, 1) >= 80 && c !== "hi" ? X.next.rare : c === "hi" ? X.next.hi : c === "mid" ? X.next.mid : X.next.lo;
+    return h + box(c === "hi" ? "tip" : "warn", "➡️", X.nextT, next);
   },
 
   // quality criteria after Steinke
@@ -190,10 +190,50 @@ function kappaStats(A, B) {
   const a = n0 * n1 === 0 ? null : 1 - (n - 1) * d / (n0 * n1);       // Krippendorff's alpha, nominal, two coders
   return { p, k, bp, a, d };
 }
-// verbal rating after Landis & Koch (1977): index into VISTX.kappa.rate.
-// Same limits as jellyqda (R/intercoder_stats.R, .ic_rating): the bands of the paper apply to
-// values rounded to two places, so e.g. .204 is still "slight" and .205 already "fair".
-const landisKoch = (k) => k < 0 ? 0 : k < .205 ? 1 : k < .405 ? 2 : k < .605 ? 3 : k < .805 ? 4 : 5;
+
+/* ---------- Shown values, ratings and colours: the same as jellyqda ----------
+   Reference: jellyqda 0.11.0.9001, R/intercoder_stats.R (.ic_shown, .ic_rating,
+   .ic_class, .ic_class_alpha). Number, word and colour are all taken from the
+   value as shown, so they can never contradict each other.
+   tools/check_intercoder.js tests these functions and compares the limits with jellyqda. */
+
+// value as shown, as a number (.ic_shown): rounded to d decimals, half away from zero
+// (0.205 -> 0.21, -0.125 -> -0.13), the same in every browser. The tolerance 1e-9 on the
+// scaled value absorbs binary noise (0.205 is stored as 0.20499999999999998). -0 becomes 0.
+function shown(v, d = 2) {
+  if (v == null || Number.isNaN(v)) return null;
+  const m = Math.abs(v) * 10 ** d, r = Math.sign(v) * Math.floor(m + 0.5 + 1e-9) / 10 ** d;
+  return r === 0 ? 0 : r;
+}
+// text of a shown value in the page language (decimal comma in German); never "-0.00"
+const icNum = (v, d = 2) => { const r = shown(v, d); return r == null ? "–" : r.toFixed(d).replace(".", VISTX.kappa.dec); };
+// percent agreement with one decimal, as in jellyqda (83.3 %)
+const icPct = (p) => p == null ? "–" : icNum(100 * p, 1) + " %";
+// verbal rating after Landis & Koch (1977), index into VISTX.kappa.rate (.ic_rating).
+// The limits lie halfway between two shown values (0.20 | 0.21 -> .205), applied to the
+// shown two-decimal value: 0.204 is still "slight", 0.205 is shown as 0.21 and is "fair".
+const landisKoch = (k) => { const r = shown(k); return r < 0 ? 0 : r < .205 ? 1 : r < .405 ? 2 : r < .605 ? 3 : r < .805 ? 4 : 5; };
+// colour class of a measure, on the shown two-decimal value:
+//   "k" kappa and Brennan & Prediger (.ic_class): Landis & Koch, from 0.61 (substantial)
+//       "hi", from 0.41 (moderate) "mid", else "lo";
+//   "a" Krippendorff's alpha (.ic_class_alpha): Krippendorff (2004), from 0.80 "hi",
+//       from 0.67 "mid" (.667 is shown as 0.67), else "lo";
+//   "p" percent agreement: no limit in the literature, it ignores chance -> neutral "n".
+function icClass(v, kind) {
+  const r = shown(v);
+  if (r == null) return "na";
+  if (kind === "a") return r >= .795 ? "hi" : r >= .665 ? "mid" : "lo";
+  if (kind === "k") return r >= .605 ? "hi" : r >= .405 ? "mid" : "lo";
+  return "n";
+}
+const IC_COL = { hi: "var(--good)", mid: "var(--warn)", lo: "var(--bad)", n: "var(--accent2)", na: "var(--line)" };
+// the four measures as boxes with a bar (calculator and reliability path)
+function icMetrics(m) {
+  const X = VISTX.kappa;
+  return '<div class="metrics">' + [["p", m.p, "p"], ["k", m.k, "k"], ["bp", m.bp, "k"], ["a", m.a, "a"]].map(([key, v, kind]) =>
+    '<div class="met"><span>' + X.m[key] + "</span><b>" + (key === "p" ? icPct(v) : icNum(v)) + "</b>" +
+    '<span class="mbar"><i style="width:' + Math.max(0, Math.min(1, shown(v) || 0)) * 100 + "%;background:" + IC_COL[icClass(v, kind)] + '"></i></span></div>').join("") + "</div>";
+}
 const IC_PRESETS = {
   good: [[1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0], [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]],
   chance: [[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]],
