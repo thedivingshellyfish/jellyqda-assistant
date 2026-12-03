@@ -89,7 +89,7 @@ Object.assign(VISTX, {
     how: "Beide haben dieselben 12 Segmente mit dem Code „Unterstützung im Team“ kodiert (✓) oder nicht. Tippe Felder an und schau, wie sich die Werte ändern. Rot umrandet = Abweichung.",
     m: { p: "Prozentuale Übereinstimmung", k: "Cohens Kappa", bp: "Brennan & Prediger", a: "Krippendorffs Alpha" },
     rating: "Einordnung von Kappa nach Landis & Koch:",
-    legend: "Farbe der Balken, auf dem angezeigten Wert: Kappa und Brennan & Prediger nach Landis & Koch (1977) – grün ab 0,61 (substanziell), gelb ab 0,41 (mittelmäßig); Alpha nach Krippendorff (2004, S. 241) – grün ab 0,80, gelb ab 0,67 (.667, vorläufige Schlüsse). Die Prozent-Übereinstimmung bleibt neutral: Sie ignoriert den Zufall und hat keine eigene Grenze. Dieselben Grenzen wie in jellyqda.",
+    legend: "Farbe der Balken, auf dem angezeigten Wert: Kappa und Brennan & Prediger nach Landis & Koch (1977) – grün ab 0,61 (substanziell), gelb ab 0,41 (mittelmäßig); Alpha nach Krippendorff (2004a, S. 241) – grün ab 0,80, gelb ab 0,67 (.667, vorläufige Schlüsse). Die Prozent-Übereinstimmung bleibt neutral: Sie ignoriert den Zufall und hat keine eigene Grenze. Dieselben Grenzen wie in jellyqda.",
     rate: ["schlecht", "etwas", "ausreichend", "mittelmäßig", "substanziell", "fast vollkommen"],
     diffs: (d) => d + (d === 1 ? " Abweichung" : " Abweichungen"),
     nextT: "Was folgt daraus?",

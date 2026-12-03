@@ -1180,7 +1180,8 @@ const LIT = {
   krippendorff: "Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4th ed.). Sage. " + doi("10.4135/9781071878781"),
   landis: "Landis, J. R. & Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174. " + doi("10.2307/2529310"),
   dresing: "Dresing, T. & Pehl, T. (2015). <i>Manual (on) transcription: Transcription conventions, software guides and practical hints for qualitative researchers</i> (3rd English ed.). Marburg.",
-  krippendorff2004: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. <i>Human Communication Research, 30</i>(3), 411–433. " + doi("10.1111/j.1468-2958.2004.tb00738.x") + " · author manuscript, open access: " + lnk("https://core.ac.uk/download/76383381.pdf"),
+  krippendorff2004book: "Krippendorff, K. (2004a). <i>Content analysis: An introduction to its methodology</i> (2nd ed.). Sage. (p. 241: α ≥ .800 for reliable, α ≥ .667 for tentative conclusions)",
+  krippendorff2004: "Krippendorff, K. (2004b). Reliability in content analysis: Some common misconceptions and recommendations. <i>Human Communication Research, 30</i>(3), 411–433. " + doi("10.1111/j.1468-2958.2004.tb00738.x") + " · author manuscript, open access: " + lnk("https://core.ac.uk/download/76383381.pdf"),
   hayes: "Hayes, A. F. & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. <i>Communication Methods and Measures, 1</i>(1), 77–89. " + doi("10.1080/19312450709336664") + " (Krippendorff's alpha as computed by jellyqda)",
   feinstein: "Feinstein, A. R. & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. <i>Journal of Clinical Epidemiology, 43</i>(6), 543–549. " + doi("10.1016/0895-4356(90)90158-L"),
   raediker: "Rädiker, S. & Kuckartz, U. (2019). <i>Analyse qualitativer Daten mit MAXQDA. Text, Audio und Video</i> [Analysing qualitative data with MAXQDA: Text, audio and video]. Springer VS. " + doi("10.1007/978-3-658-22095-2") + " (German)",
@@ -1408,7 +1409,7 @@ Object.assign(VISTX, {
     how: "Both coded the same 12 segments with the code “Support in the team” (✓) or not. Tap fields and watch the values change. Red outline = disagreement.",
     m: { p: "Percent agreement", k: "Cohen’s kappa", bp: "Brennan & Prediger", a: "Krippendorff’s alpha" },
     rating: "Kappa rated after Landis & Koch:",
-    legend: "Bar colours, on the value as shown: kappa and Brennan & Prediger after Landis & Koch (1977) – green from 0.61 (substantial), yellow from 0.41 (moderate); alpha after Krippendorff (2004, p. 241) – green from 0.80, yellow from 0.67 (.667, tentative conclusions). Percent agreement stays neutral: it ignores chance and has no limit of its own. The same limits as in jellyqda.",
+    legend: "Bar colours, on the value as shown: kappa and Brennan & Prediger after Landis & Koch (1977) – green from 0.61 (substantial), yellow from 0.41 (moderate); alpha after Krippendorff (2004a, p. 241) – green from 0.80, yellow from 0.67 (.667, tentative conclusions). Percent agreement stays neutral: it ignores chance and has no limit of its own. The same limits as in jellyqda.",
     rate: ["poor", "slight", "fair", "moderate", "substantial", "almost perfect"],
     diffs: (d) => d + (d === 1 ? " disagreement" : " disagreements"),
     nextT: "What follows?",
@@ -1550,7 +1551,7 @@ VISTX.rel = {
     data: "Example: three interviews with four segments each, the code family “Team” with the subcodes “Help” and “Conflict”. Persons A and B coded independently.",
     minQ: "First, set your minimum for Krippendorff’s alpha:",
     mins: [[0.667, "α ≥ .667 (tentative conclusions)"], [0.8, "α ≥ .800 (reliable conclusions)"]],
-    minWhy: "<b>The Assistant recommends:</b> set the minimum before measuring – otherwise it can be chosen to fit the result. Krippendorff (2004) advises choosing it by the costs of drawing wrong conclusions; Rädiker & Kuckartz (2019, p. 298) recommend justifying it on substantive grounds.",
+    minWhy: "<b>The Assistant recommends:</b> set the minimum before measuring – otherwise it can be chosen to fit the result. Krippendorff (2004b) advises choosing it by the costs of drawing wrong conclusions; Rädiker & Kuckartz (2019, p. 298) recommend justifying it on substantive grounds.",
     locked: "Set. Now choose unit and category level – your minimum stays.",
     units: [["seg", "Unit: segments"], ["doc", "Unit: documents"]],
     lvls: [["code", "each code"], ["fam", "code families"]],
@@ -1558,13 +1559,13 @@ VISTX.rel = {
     cats: { h: "Team › Help", k: "Team › Conflict", T: "Team (whole family)" },
     decT: "The smallest value decides",
     dec: (v, min, pass) => "The smallest alpha is " + v + ", your minimum " + min + ": " + (pass ? "reached." : "not reached – back to the coding guide.") +
-      " Krippendorff (2004) recommends testing each category on its own: averages hide unreliable categories.",
+      " Krippendorff (2004b) recommends testing each category on its own: averages hide unreliable categories.",
     none: "By documents, both assigned the code family in all three interviews: 100 % agreement, but no chance-corrected value can be computed. The same codings can give very different percentages depending on the unit (Rädiker & Kuckartz 2019, pp. 292–295), and with small numbers a single disagreement costs many percentage points (p. 297).",
     afterT: "And if you had chosen the minimum only now?",
     after: "Same codings, four analyses. With “segments · code families” you would pass .667, with “segments · each code” you would not. Whoever chooses unit, level and minimum after measuring can pick the result. So: decide beforehand and state it in the methods section.",
     notComp: "cannot be computed",
     jq: "<b>Analysis → Intercoder</b>: unit of analysis <i>segments</i> or <i>documents</i>, categories <i>each code and subcode</i> or <i>code families</i>. The segments (e.g. speaker turns) are fixed beforehand; a segment counts as coded as soon as a coding touches it. Chance-corrected measures need such units fixed in advance (Rädiker & Kuckartz 2019, p. 303).",
-    src: "Krippendorff (2004), Recommendations (iii) and (iv); Rädiker & Kuckartz (2019, p. 291: do not test all codes at once, first themes, then subcodes; pp. 292–295: unit document or segment; pp. 297–298; p. 303); Hutter (2020, pp. 846–847: test the delimitation of units, too); Becker et al. (2019, para. 8: forming the units needs practice); jellyqda wiki “Intercoder agreement”."
+    src: "Krippendorff (2004b), Recommendations (iii) and (iv); Rädiker & Kuckartz (2019, p. 291: do not test all codes at once, first themes, then subcodes; pp. 292–295: unit document or segment; pp. 297–298; p. 303); Hutter (2020, pp. 846–847: test the delimitation of units, too); Becker et al. (2019, para. 8: forming the units needs practice); jellyqda wiki “Intercoder agreement”."
   },
 
   s3: {
@@ -1573,17 +1574,17 @@ VISTX.rel = {
     peek: "B peeks at A", reset: "Independent again",
     rising: "The values rise – but not because the coding guide got better.",
     bannerT: "What is measured now is the agreement between you, not the guide",
-    banner: "Perfect agreement can also come from coders who “agreed in advance of the coding effort to make their task easy” – then it is no evidence of reliability (Krippendorff 2004). For percent, kappa and alpha, independent coding is generally mandatory (Rädiker & Kuckartz 2019, p. 289).",
+    banner: "Perfect agreement can also come from coders who “agreed in advance of the coding effort to make their task easy” – then it is no evidence of reliability (Krippendorff 2004b). For percent, kappa and alpha, independent coding is generally mandatory (Rädiker & Kuckartz 2019, p. 289).",
     jqT: "In jellyqda",
     jq: "The <b>blind copy</b> gives the second person the same documents and the same code system with the coding guide, but without your codings.",
-    src: "Rädiker & Kuckartz (2019, p. 289); Krippendorff (2004), Relation Between Agreement and Reliability and Consequences of Lombard et al.’s Reliability Standards; Brennan & Prediger (1981, p. 688: “the assigners operate independently”); Becker et al. (2019, para. 8: even with consensual coding, code independently first, then compare)."
+    src: "Rädiker & Kuckartz (2019, p. 289); Krippendorff (2004b), Relation Between Agreement and Reliability and Consequences of Lombard et al.’s Reliability Standards; Brennan & Prediger (1981, p. 688: “the assigners operate independently”); Becker et al. (2019, para. 8: even with consensual coding, code independently first, then compare)."
   },
 
   s4: {
     q: "How common is the code?",
     how: "100 segments. A and B assign the code equally often and disagree in exactly 8 segments (4 + 4) – agreement always stays at 92 %.",
     high: "With common codes, kappa and Brennan & Prediger are close. Choose 10 % or 5 %.",
-    low: "Kappa and alpha collapse although 92 % agree: the kappa paradox (Feinstein & Cicchetti 1990). With rare codes, “neither assigned it” is the normal case, so the formula already expects a lot of agreement by chance. Unequal marginal distributions can make Cohen’s kappa absurd and paradoxical (Rädiker & Kuckartz 2019, p. 301). Brennan & Prediger stays at .84: with two categories it is just rescaled percent agreement (2 × .92 − 1) and does not respond to rare codes (Krippendorff 2004).",
+    low: "Kappa and alpha collapse although 92 % agree: the kappa paradox (Feinstein & Cicchetti 1990). With rare codes, “neither assigned it” is the normal case, so the formula already expects a lot of agreement by chance. Unequal marginal distributions can make Cohen’s kappa absurd and paradoxical (Rädiker & Kuckartz 2019, p. 301). Brennan & Prediger stays at .84: with two categories it is just rescaled percent agreement (2 × .92 − 1) and does not respond to rare codes (Krippendorff 2004b).",
     wayT: "Step-by-step calculation",
     aYes: "A: yes", aNo: "A: no", bYes: "B: yes", bNo: "B: no",
     way: (r, p, a1, b1, pe, k) => [
@@ -1595,22 +1596,22 @@ VISTX.rel = {
     ],
     maxqda: "If you know MAXQDA: it computes κₙ differently. MAXQDA counts only coded segments and, for a single code, sets Pc = n/(n+1)² (Rädiker & Kuckartz 2019, p. 302). Here every segment has a fixed yes/no decision, so Pc = 1/2 after Brennan & Prediger (1981). Both are right – for different situations.",
     tryT: "Try it yourself: 12 segments",
-    src: "Cohen (1960); Brennan & Prediger (1981, pp. 690–694); Feinstein & Cicchetti (1990); Rädiker & Kuckartz (2019, pp. 300–302); Krippendorff (2004), A Comparison of Seven Agreement Coefficients."
+    src: "Cohen (1960); Brennan & Prediger (1981, pp. 690–694); Feinstein & Cicchetti (1990); Rädiker & Kuckartz (2019, pp. 300–302); Krippendorff (2004b), A Comparison of Seven Agreement Coefficients."
   },
 
   s5: {
     from: (prev, k, a) => "The markers show the values from step ④ (code in " + prev + " % of the segments): kappa " + k + ", alpha " + a + ".",
     lkT: "Kappa – words after Landis & Koch (1977)",
-    kaT: "Alpha – limits after Krippendorff (2004)",
+    kaT: "Alpha – limits after Krippendorff (2004b)",
     ka: ["too low", "tentative", "reliable"],
-    conv: "Such scales are conventions. Rädiker & Kuckartz (2019, p. 303) consider the Landis & Koch benchmarks highly questionable; Krippendorff (2004): “there are no magical numbers”. His limits apply to alpha only, and he rejects Cohen’s kappa as a reliability measure. Different scales give different words: following Mayring, one research group calls kappa values of .823 to .910 very good (Becker et al. 2019, para. 10); after Landis & Koch they would be “almost perfect”. Measures should not be “blindly chosen because of tradition and convention” (Brennan & Prediger 1981, p. 698). <b>The Assistant recommends:</b> report several values and say what each one stands for.",
+    conv: "Such scales are conventions. Rädiker & Kuckartz (2019, p. 303) consider the Landis & Koch benchmarks highly questionable; Krippendorff (2004b): “there are no magical numbers”. His limits apply to alpha only, and he rejects Cohen’s kappa as a reliability measure. Different scales give different words: following Mayring, one research group calls kappa values of .823 to .910 very good (Becker et al. 2019, para. 10); after Landis & Koch they would be “almost perfect”. Measures should not be “blindly chosen because of tradition and convention” (Brennan & Prediger 1981, p. 698). <b>The Assistant recommends:</b> report several values and say what each one stands for.",
     qT: "Mini quiz: uniform = correct?",
     model: "Model",
     qtxt: (k, p) => "Imagine there were a model answer. A and B code exactly alike: kappa = " + k + ". But they agree with the model answer in only " + p + ". Did they code well?",
     qo: ["Yes – kappa is 1", "Not necessarily"],
     no: "Not quite.",
-    ex: "Both can be wrong in the same way. “agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004, p. 414). Reliability studies have “no criterion for the ‘correctness’ of judgments” (Cohen, quoted in Brennan & Prediger 1981, p. 692). Whether the categories capture what is meant is a question of validity.",
-    src: "Landis & Koch (1977); Krippendorff (2004), Recommendations (iii), endnote 14, Common Misinterpretations of π and κ, p. 414; Rädiker & Kuckartz (2019, p. 303); Brennan & Prediger (1981, pp. 692, 698); Becker et al. (2019, para. 10)."
+    ex: "Both can be wrong in the same way. “agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004b, p. 414). Reliability studies have “no criterion for the ‘correctness’ of judgments” (Cohen, quoted in Brennan & Prediger 1981, p. 692). Whether the categories capture what is meant is a question of validity.",
+    src: "Landis & Koch (1977); Krippendorff (2004b), Recommendations (iii), endnote 14, Common Misinterpretations of π and κ, p. 414; Rädiker & Kuckartz (2019, p. 303); Brennan & Prediger (1981, pp. 692, 698); Becker et al. (2019, para. 10)."
   },
 
   s6: {
@@ -1624,7 +1625,7 @@ VISTX.rel = {
       open: "If you cannot agree, the passage stays in the main category for now, until a fitting subcategory is found – this is what one research group did (Becker et al. 2019, para. 9)."
     },
     afterT: "What does this change about the measured value?",
-    after: (k, rest) => "Nothing: kappa stays " + k + ". Resolving disagreements after measuring “does not affect the measured reliability” (Krippendorff 2004, Recommendations iv) – it improves your analysis, not the value. A coefficient should not make you lose sight of improving the category system (Rädiker & Kuckartz 2019, p. 303). So test early and more than once: two documents, discuss the disagreements, two more (pp. 290–291). In this game, " + rest + (rest === 1 ? " disagreement remains" : " disagreements remain") + " in the next probe: only where you sharpened the guide is the cause removed.",
+    after: (k, rest) => "Nothing: kappa stays " + k + ". Resolving disagreements after measuring “does not affect the measured reliability” (Krippendorff 2004b, Recommendations iv) – it improves your analysis, not the value. A coefficient should not make you lose sight of improving the category system (Rädiker & Kuckartz 2019, p. 303). So test early and more than once: two documents, discuss the disagreements, two more (pp. 290–291). In this game, " + rest + (rest === 1 ? " disagreement remains" : " disagreements remain") + " in the next probe: only where you sharpened the guide is the cause removed.",
     loop: "Code a new probe (back to ③)",
     textT: "Text block for the methods section",
     textHow: "Built from your settings in ② and the values from ③. The numbers in [square brackets] come from the game – put in your own. Report not just one overall value but also minimum and maximum per code, the number of codings and disagreements, and the causes of remaining differences (Rädiker & Kuckartz 2019, pp. 297–298).",
@@ -1634,7 +1635,7 @@ VISTX.rel = {
       ". We set the minimum in advance: Krippendorff’s α ≥ " + (o.min || "[value]") + ". In probe " + o.round + ", percent agreement was [" + o.p + "], Cohen’s κ = [" + o.k + "] and Krippendorff’s α = [" + o.a + "]" +
       " (per code: minimum [value] for “[code]”, maximum [value] for “[code]”; [number] codings, [number] disagreements). We discussed the disagreements together, agreed on one coding, sharpened the coding guide and recorded the changes in the log. [Causes of remaining disagreements.]",
     print: "Print / save as PDF",
-    src: "Krippendorff (2004), Recommendations (iv); Rädiker & Kuckartz (2019, pp. 290–291, 296–298, 303); Becker et al. (2019, paras. 6, 9, 16)."
+    src: "Krippendorff (2004b), Recommendations (iv); Rädiker & Kuckartz (2019, pp. 290–291, 296–298, 303); Becker et al. (2019, paras. 6, 9, 16)."
   }
 };
 
@@ -2220,7 +2221,7 @@ ${vis("rel")}
 <tr><td><b>Percent agreement</b></td><td>share of segments both coded the same way</td><td>easy to understand, but ignores chance</td></tr>
 <tr><td><b>Cohen’s kappa</b></td><td>agreement, corrected for what would match by chance anyway</td><td>from .61 “substantial”, from .81 “almost perfect” (Landis & Koch)</td></tr>
 <tr><td><b>Brennan & Prediger</b></td><td>like kappa, but with uniform chance – robust with rare codes</td><td>same scale as kappa. But note: with two categories (code assigned: yes/no) it is just rescaled percent agreement (2 × percent − 1), so it often flatters</td></tr>
-<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, also for more people and missing values</td><td>≥ .800 reliable, ≥ .667 tentative (Krippendorff 2004). These limits apply to alpha only, not to kappa</td></tr></table></div>
+<tr><td><b>Krippendorff’s alpha</b></td><td>chance-corrected, also for more people and missing values</td><td>≥ .800 reliable, ≥ .667 tentative (Krippendorff 2004b). These limits apply to alpha only, not to kappa</td></tr></table></div>
 ${usePanel({
   when: ["With a deductive approach and a coding guideline – above all after the trial run", "When your supervisor or a journal asks for a value", "When several people split the material and should code the same way"],
   gain: ["You find out whether your categories are understandable for others – not just for you", "The disagreements show you exactly where definition or coding rule are unclear", "A reported value strengthens the comprehensibility of your work"],
@@ -2232,9 +2233,9 @@ ${box("jq", "🪼", "In jellyqda", "<b>Analysis → Intercoder</b>: <b>Download 
       { q: "You agree on 96 % of the segments, but kappa for a rare code is only .45. Why?", o: ["The software miscalculated", "Kappa corrects for chance – with rare codes, agreement by chance alone is already very high", "96 % is too low", "Kappa only works with three coders"], a: 1, ex: "With a rare code, “neither of us coded it” is the normal case. Report percent agreement, kappa and Brennan & Prediger together and look at the disagreements." },
       { q: "Kappa is .55. What is the best next step?", o: ["Code on and keep quiet about the value", "Discuss the disagreements together, revise coding rule and anchor examples, new trial run", "Create more codes", "Replace the second coder"], a: 1, ex: "A low value shows that you understand the category differently – you settle that on the material and in the coding guideline." },
       { q: "You are building categories inductively from the material. Is this the right moment for kappa?", o: ["Yes – the earlier, the better", "No – now rather make suggestions independently and discuss them together", "Yes, but only with three people", "Kappa is only for questionnaires"], a: 1, ex: "While categories are being built, computing coefficients makes no sense; better, several people make suggestions independently and compare them (Rädiker & Kuckartz 2019, pp. 102–103)." },
-      { q: "Why do you decide unit, category level and minimum before measuring?", o: ["Because jellyqda requires it", "Because otherwise you can pick the analysis that gives the nicest result", "So that kappa gets higher", "It does not matter as long as you report the value"], a: 1, ex: "The same codings give very different values depending on the unit (Rädiker & Kuckartz 2019, pp. 292–295). Setting the minimum beforehand is the Assistant’s recommendation; what counts then is the smallest value of any category (Krippendorff 2004)." },
-      { q: "A and B coded exactly alike, kappa = 1. What do you know now?", o: ["That the coding is correct", "That both coded alike – not whether it is correct", "That the coding guide is finished", "That no further probe is needed"], a: 1, ex: "“agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004, p. 414). Whether the coding is right is a question of validity." },
-      { q: "After measuring, you agree on all disagreements. What happens to the measured value?", o: ["It rises to 1", "Nothing – agreeing improves the analysis, not the value", "It drops", "You recompute and report the higher value"], a: 1, ex: "Resolving disagreements afterwards does not affect the measured reliability (Krippendorff 2004). The value only improves in a new probe with a sharpened guide." }
+      { q: "Why do you decide unit, category level and minimum before measuring?", o: ["Because jellyqda requires it", "Because otherwise you can pick the analysis that gives the nicest result", "So that kappa gets higher", "It does not matter as long as you report the value"], a: 1, ex: "The same codings give very different values depending on the unit (Rädiker & Kuckartz 2019, pp. 292–295). Setting the minimum beforehand is the Assistant’s recommendation; what counts then is the smallest value of any category (Krippendorff 2004b)." },
+      { q: "A and B coded exactly alike, kappa = 1. What do you know now?", o: ["That the coding is correct", "That both coded alike – not whether it is correct", "That the coding guide is finished", "That no further probe is needed"], a: 1, ex: "“agreement is what we measure; reliability is what we wish to infer from it” (Krippendorff 2004b, p. 414). Whether the coding is right is a question of validity." },
+      { q: "After measuring, you agree on all disagreements. What happens to the measured value?", o: ["It rises to 1", "Nothing – agreeing improves the analysis, not the value", "It drops", "You recompute and report the higher value"], a: 1, ex: "Resolving disagreements afterwards does not affect the measured reliability (Krippendorff 2004b). The value only improves in a new probe with a sharpened guide." }
     ] }
 );
 
@@ -2764,7 +2765,7 @@ const landisKoch = (k) => { const r = shown(k); return r < 0 ? 0 : r < .205 ? 1 
 // colour class of a measure, on the shown two-decimal value:
 //   "k" kappa and Brennan & Prediger (.ic_class): Landis & Koch, from 0.61 (substantial)
 //       "hi", from 0.41 (moderate) "mid", else "lo";
-//   "a" Krippendorff's alpha (.ic_class_alpha): Krippendorff (2004), from 0.80 "hi",
+//   "a" Krippendorff's alpha (.ic_class_alpha): Krippendorff (2004a, p. 241), from 0.80 "hi",
 //       from 0.67 "mid" (.667 is shown as 0.67), else "lo";
 //   "p" percent agreement: no limit in the literature, it ignores chance -> neutral "n".
 function icClass(v, kind) {
@@ -3148,7 +3149,7 @@ function relMiniStats(unit, lvl) {
     return [c, kappaStats(a, b)];
   });
 }
-// the decisive value: the smallest alpha (Krippendorff 2004, recommendation iv); null if none can be computed
+// the decisive value: the smallest alpha (Krippendorff 2004b, recommendation iv); null if none can be computed
 function relDecisive(rows) {
   const v = rows.map((r) => r[1].a).filter((x) => x != null);
   return v.length ? Math.min(...v) : null;
