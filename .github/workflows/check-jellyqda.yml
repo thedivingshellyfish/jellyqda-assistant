@@ -1,5 +1,6 @@
 # Checks "jellyqda step by step" against the current state of jellyqda:
-# R functions and arguments, screenshots and the install line of the website.
+# R functions and arguments, screenshots and the install line of the website,
+# and the limits, colours and rounding of the intercoder calculator.
 # Changes no texts - if something differs, the run fails (GitHub sends an email);
 # adapting the tour stays a decision with source checking.
 name: check-jellyqda
@@ -30,3 +31,6 @@ jobs:
 
       - name: Tour vs. jellyqda
         run: python3 tools/check_tour.py _jellyqda
+
+      - name: Intercoder limits vs. jellyqda
+        run: node tools/check_intercoder.js _jellyqda

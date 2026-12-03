@@ -66,15 +66,12 @@ function relRare(prev) {
 }
 
 /* ---------- Small pieces ---------- */
-const relF = (v) => v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2).replace(".", VISTX.kappa.dec);
-const relF3 = (v) => v == null ? "–" : (Math.round(v * 1000) / 1000).toFixed(3).replace(".", VISTX.kappa.dec);
-const relPct = (p) => Math.round(p * 100) + " %";
+// shown values as in jellyqda (shown(), icNum(), icPct() in 05-diagrams-analysis.js)
+const relF = (v) => icNum(v);
+const relF3 = (v) => icNum(v, 3);
+const relPct = (p) => icPct(p);
 const relSrc = (s) => '<p class="relsrc"><b>' + VISTX.rel.srcL + "</b> " + s + "</p>";
-function relMetrics(m) {
-  const X = VISTX.kappa, bar = (v) => '<span class="mbar"><i style="width:' + Math.max(0, v == null ? 0 : v) * 100 + "%;background:" + (v == null ? "var(--line)" : v >= .8 ? "var(--good)" : v >= .6 ? "var(--warn)" : "var(--bad)") + '"></i></span>';
-  return '<div class="metrics">' + [["p", m.p], ["k", m.k], ["bp", m.bp], ["a", m.a]].map(([key, v]) =>
-    '<div class="met"><span>' + X.m[key] + "</span><b>" + (key === "p" ? relPct(v) : relF(v)) + "</b>" + bar(v) + "</div>").join("") + "</div>";
-}
+const relMetrics = (m) => icMetrics(m);
 // a read-only row of segments (✓ = coded), deviations outlined in red
 function relRows(rows, cmp) {
   const n = rows[0][1].length;
@@ -103,14 +100,14 @@ const REL_STEP = [
     if (R.min == null) return h;
     h += '<div class="relopts"><div class="seg">' + X.units.map((u) => '<button data-act="vis-relunit" data-k="' + u[0] + '" class="' + (R.unit === u[0] ? "on" : "") + '">' + u[1] + "</button>").join("") + "</div>" +
       '<div class="seg">' + X.lvls.map((u) => '<button data-act="vis-rellvl" data-k="' + u[0] + '" class="' + (R.lvl === u[0] ? "on" : "") + '">' + u[1] + "</button>").join("") + "</div></div>";
-    const rows = relMiniStats(R.unit, R.lvl), dv = relDecisive(rows), pass = dv != null && dv >= R.min;
+    const rows = relMiniStats(R.unit, R.lvl), dv = relDecisive(rows), pass = dv != null && shown(dv, 3) >= R.min;
     h += '<div class="tblwrap mt"><table class="tbl"><tr>' + X.head.map((t) => "<th>" + t + "</th>").join("") + "</tr>" +
       rows.map(([c, m]) => "<tr><td><b>" + X.cats[c] + "</b></td><td>" + relPct(m.p) + "</td><td>" + relF(m.k) + "</td><td>" + relF3(m.a) + "</td></tr>").join("") + "</table></div>";
     h += box(dv == null ? "warn" : pass ? "tip" : "warn", dv == null ? "❔" : pass ? "✅" : "⚠️", X.decT, dv == null ? X.none : X.dec(relF3(dv), relF3(R.min), pass));
     // all four combinations: what one could pick afterwards
     const combos = [["seg", "code"], ["seg", "fam"], ["doc", "code"], ["doc", "fam"]].map(([u, l]) => [u, l, relDecisive(relMiniStats(u, l))]);
     h += '<details class="relmore"><summary>' + X.afterT + "</summary><p>" + X.after + '</p><ul class="small">' + combos.map(([u, l, v]) =>
-      "<li>" + X.units.find((x) => x[0] === u)[1] + " · " + X.lvls.find((x) => x[0] === l)[1] + ": <b>" + (v == null ? X.notComp : "α = " + relF3(v)) + "</b>" + (v != null && v >= R.min ? " ✅" : "") + "</li>").join("") + "</ul></details>";
+      "<li>" + X.units.find((x) => x[0] === u)[1] + " · " + X.lvls.find((x) => x[0] === l)[1] + ": <b>" + (v == null ? X.notComp : "α = " + relF3(v)) + "</b>" + (v != null && shown(v, 3) >= R.min ? " ✅" : "") + "</li>").join("") + "</ul></details>";
     return h + box("jq", "🪼", VISTX.rel.s3.jqT, X.jq) + relSrc(X.src);
   },
 
@@ -147,8 +144,8 @@ const REL_STEP = [
     const band = (cuts, labels, v, cls) => '<div class="relband ' + cls + '">' + labels.map((l, i) => '<span style="flex:' + (cuts[i + 1] - cuts[i]) + '">' + l + "</span>").join("") +
       (v == null ? "" : '<i style="left:' + Math.max(0, Math.min(1, v)) * 100 + '%"></i>') + "</div>";
     let h = '<p class="small">' + X.from(VS.rel.prev, relF(m.k), relF(m.a)) + "</p>";
-    h += '<h4 class="vh">' + X.lkT + "</h4>" + band([0, .2, .4, .6, .8, 1], VISTX.kappa.rate.slice(1), m.k, "lk") +
-      '<h4 class="vh">' + X.kaT + "</h4>" + band([0, .667, .8, 1], X.ka, m.a, "ka");
+    h += '<h4 class="vh">' + X.lkT + "</h4>" + band([0, .2, .4, .6, .8, 1], VISTX.kappa.rate.slice(1), shown(m.k), "lk") +
+      '<h4 class="vh">' + X.kaT + "</h4>" + band([0, .667, .8, 1], X.ka, shown(m.a), "ka");
     h += '<div class="cap">' + X.conv + "</div>";
     // mini quiz: A and B agree completely, but both miss the model answer
     const M = [1, 0, 1, 1, 0, 0, 1, 0], AB = [1, 0, 0, 1, 1, 0, 0, 0];

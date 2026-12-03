@@ -89,6 +89,7 @@ Object.assign(VISTX, {
     how: "Both coded the same 12 segments with the code “Support in the team” (✓) or not. Tap fields and watch the values change. Red outline = disagreement.",
     m: { p: "Percent agreement", k: "Cohen’s kappa", bp: "Brennan & Prediger", a: "Krippendorff’s alpha" },
     rating: "Kappa rated after Landis & Koch:",
+    legend: "Bar colours, on the value as shown: kappa and Brennan & Prediger after Landis & Koch (1977) – green from 0.61 (substantial), yellow from 0.41 (moderate); alpha after Krippendorff (2004, p. 241) – green from 0.80, yellow from 0.67 (.667, tentative conclusions). Percent agreement stays neutral: it ignores chance and has no limit of its own. The same limits as in jellyqda.",
     rate: ["poor", "slight", "fair", "moderate", "substantial", "almost perfect"],
     diffs: (d) => d + (d === 1 ? " disagreement" : " disagreements"),
     nextT: "What follows?",
