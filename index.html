@@ -1601,6 +1601,70 @@ VISTX.rel = {
   }
 };
 
+/* jellyqda Assistant :: content/en/14-transparency.js
+   Texts for "Transparency in your own work" (roadmap A4); logic in js/08b-transparency.js.
+   Based on the "AI, sovereignty and responsibility" page of the jellyqda website (curated by Shelly);
+   the two questions are quoted verbatim from there. Sources at the end of each part. */
+
+const ETHIK_URL = "https://thedivingshellyfish.github.io/jellyqda/ethics/";
+const ETHIK_SRC = "jellyqda website, page <a href=\"" + ETHIK_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">“AI, sovereignty and responsibility”</a> (as of December 2026)";
+
+VISTX.transp = {
+  title: "Transparency in your own work",
+  intro: "If you work with AI yourself – writing, programming or researching – it belongs openly in your work. Positions in the field differ: the journal <i>Qualitative Psychology</i> (APA) advises avoiding AI entirely when writing; the <i>Journal of Open Source Software</i> allows it but requires a disclosure. Four rules of thumb:",
+  rules: [
+    "<b>Check the local rules first:</b> examination regulations, supervisors, journals. They differ widely.",
+    "<b>Cite it as a source</b> when you take over, paraphrase or quote content from an AI chat (APA: company as author, date, title, description, URL).",
+    "<b>Disclose rather than cite</b> when AI helped with the work, for example in the methods section or a footnote: what for, with which tool, how it was checked.",
+    "<b>No participant data</b> in AI services that store data."
+  ],
+  rulesSrc: ETHIK_SRC + ", sections “Positions in the field” and “Disclosing AI help in your own work”; linked there: <a href=\"https://apastyle.apa.org/blog/cite-generative-ai-references\" target=\"_blank\" rel=\"noopener noreferrer\">APA Style</a>, <a href=\"https://www.apa.org/pubs/journals/qua/ai-policy\" target=\"_blank\" rel=\"noopener noreferrer\">AI policy of Qualitative Psychology</a>, <a href=\"https://joss.readthedocs.io/en/latest/policies.html\" target=\"_blank\" rel=\"noopener noreferrer\">JOSS policies</a>.",
+
+  gameT: "Game: cite, disclose, or better not?",
+  opts: [["cite", "Cite"], ["disc", "Disclose"], ["no", "Better not / check first"]],
+  right: "Fits.", wrong: (x) => "Rather: " + x + ".",
+  cards: [
+    { q: "You take over a phrase from an AI chat for your theory chapter.", a: "cite",
+      ex: "Content you take over, paraphrase or quote from an AI chat is cited as a source – in APA with the company as author, date, title, description and URL.",
+      src: ETHIK_SRC + "; APA Style (linked there)" },
+    { q: "An AI helped you write the R code for your charts. You checked every chart.", a: "disc",
+      ex: "If AI helped with the work, you disclose it, for example in the methods section or a footnote: what for, with which tool, how it was checked.",
+      src: ETHIK_SRC },
+    { q: "You want to upload a transcript to an online AI service and have it summarised.", a: "no",
+      ex: "No participant data in AI services that store data. <i>Qualitative Psychology</i>, too, advises against putting confidential data into AI programs that store data.",
+      src: ETHIK_SRC + ", sections “Positions in the field” and “Disclosing AI help in your own work”" },
+    { q: "An AI names a study that fits your argument perfectly.", a: "no",
+      ex: "Check first: read the original and cite the original. Fabricated content and sources are among the concerns <i>Qualitative Psychology</i> names; no source is cited unchecked.",
+      src: ETHIK_SRC + ", sections “Positions in the field” and “My position”" },
+    { q: "An AI smoothed the wording of your interview questions. You checked every question and decided yourself.", a: "disc",
+      ex: "That is help with the work, too: disclose what for, with which tool, how it was checked. Whether it is allowed is up to examination regulations, supervisors or journals.",
+      src: ETHIK_SRC }
+  ],
+
+  citeT: "Citing software",
+  cite: "Software you worked with is a source, too. Every version of jellyqda has a permanent DOI on Zenodo. In APA style, for example (put in the version you worked with):",
+  citeRef: "Pröhl, S. (2026). jellyqda (Version 0.11.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24657122",
+  citeR: 'citation("jellyqda")           # how to cite jellyqda\npackageVersion("jellyqda")     # which version you work with\ncitation()                     # how to cite R itself',
+  citeMore: "On GitHub, the “Cite this repository” button shows the same details as <code>citation(\"jellyqda\")</code>.",
+  citeSrc: ETHIK_SRC + ", section “Citing jellyqda”; CITATION.cff in the jellyqda repository; R help <code>?citation</code>.",
+
+  reflT: "Food for thought: two questions",
+  reflIntro: "These two questions are up for discussion on the jellyqda ethics page. There is no finished answer – take them as a prompt for your own project.",
+  discuss: "Join the discussion",
+  questions: [
+    { t: "Question 1 · Sovereignty", nr: "#36", url: "https://github.com/thedivingshellyfish/jellyqda/discussions/36",
+      ctx: "With AI, a specialist can build a tool based on the logic of their own profession, and each person can build one based on their own life context. However, this development (often) relies on AI services provided by large vendors. Initiatives such as Codeberg, in turn, largely exclude AI-programmed projects.",
+      q: "What kind of sovereignty matters for research: sovereignty over data, infrastructure, or the design of one's own tools?",
+      hint: "Food for thought: the three levels of digital sovereignty on the ethics page (data, infrastructure, design)." },
+    { t: "Question 2 · Responsibility and trust", nr: "#38", url: "https://github.com/thedivingshellyfish/jellyqda/discussions/38",
+      ctx: "A person, like me, is using AI to build a tool for sensitive interview data. Interviews often contain very personal things, and whoever processes them is responsible to the people who gave them. With commercial QDA software, we usually trust code that nobody outside can inspect. With jellyqda the code is open and tested, and it is disclosed that parts of it were written with AI.",
+      q: "What conditions must be met for you before sensitive data may be processed by a program co-written with AI? Are disclosure, testing and open source code enough?",
+      hint: "" }
+  ],
+  reflNote: "To join the discussion you need a free GitHub account; without one: jellyqda {@} systemli.org. More on AI, sovereignty and responsibility on the " + "<a href=\"" + ETHIK_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">ethics page</a>.",
+  reflSrc: ETHIK_SRC + ", section “Up for discussion” (questions quoted verbatim)."
+};
+
 /* jellyqda Assistant :: content/en/basics/00-list.js
    The basics: one file per module, shown in file-name order.
    Each file adds one module with MOD.push({...}):
@@ -1949,9 +2013,12 @@ ${box("tip", "💡", "Fix transcription rules", "Simple or detailed transcript? 
 <div class="md"><p><b>Pseudonymising in practice:</b> jellyqda can replace names while importing – with a key list that stays with you. Try it:</p></div>
 ${vis("pseudo")}
 ${box("warn", "⚠️", "The list doesn’t replace thinking", "A key list only finds what you enter. Still read the transcript once: nicknames, departments, rare job titles or a very particular story can give a person away just as well.")}
-${box("jq", "🪼", "Why jellyqda helps here", "<b>Pseudonymise …</b> under the import button replaces names before the text is frozen – with a preview of the hits. The list is not stored in the project, the original files are not copied. Besides, fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.<br>" + tourLink("pseudo"))}`,
+${box("jq", "🪼", "Why jellyqda helps here", "<b>Pseudonymise …</b> under the import button replaces names before the text is frozen – with a preview of the hits. The list is not stored in the project, the original files are not copied. Besides, fully offline: no cloud, no uploads, the app only runs on your computer. A project is one file; backups go outside the project folder. Interview data don’t belong in Git – the bundled <code>.gitignore</code> excludes them.<br>" + tourLink("pseudo"))}
+${transpSection()}`,
     quiz: [
-      { q: "What needs especially thorough pseudonymisation in expert interviews?", o: ["Only the name", "Name, organisation, position and recognisable anecdotes", "Nothing, experts speak publicly", "Only the timestamps"], a: 1, ex: "In small fields, the position alone often identifies a person." }
+      { q: "What needs especially thorough pseudonymisation in expert interviews?", o: ["Only the name", "Name, organisation, position and recognisable anecdotes", "Nothing, experts speak publicly", "Only the timestamps"], a: 1, ex: "In small fields, the position alone often identifies a person." },
+      { q: "A paragraph of your work is based on an answer from an AI chat. What do you do?", o: ["Nothing, AI is not a source", "Cite it as a source (APA: company as author, date, title, description, URL)", "Just thank it in the preface", "Rephrase the answer, then it is your own text"], a: 1, ex: "Content you take over, paraphrase or quote from an AI chat is cited as a source. Source: jellyqda website, page “AI, sovereignty and responsibility”." },
+      { q: "What belongs in a disclosure when AI helped with the work?", o: ["Only the name of the tool", "What for, with which tool, how it was checked", "The complete chat history", "Nothing, if you checked everything"], a: 1, ex: "Disclose, for example in the methods section or a footnote: what for, with which tool, how it was checked. But check the local rules first. Source: jellyqda website, page “AI, sovereignty and responsibility”." }
     ] }
 );
 
@@ -2913,6 +2980,52 @@ Object.assign(VIS_ACT, {
     R.devs = R.devs.filter((i) => R.dec[i] !== "sharp"); R.dec = {}; R.agree = 0; R.round += 1;
     S.relStep = 2; save(); return "rel";
   }
+});
+
+/* jellyqda Assistant :: js/08b-transparency.js
+   "Transparency in your own work" (roadmap A4), a section of the basics module
+   "Transcription, data protection & ethics":
+     - how to disclose AI help (rules from the jellyqda ethics page)
+     - a small game: cite, disclose, or better not?
+     - how to cite software (APA), with jellyqda as the example
+     - the two questions of the ethics page as a reflection exercise
+   Texts and sources: VISTX.transp (content/<lang>/14-transparency.js).
+   Named 08b so that it loads before 09-router.js, where the app starts.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+Object.assign(VS, { tp: {} });                      // answer per scenario (not saved)
+
+const extLink = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+
+// the whole section, inserted into the module text with ${transpSection()}
+function transpSection() {
+  const X = VISTX.transp;
+  let h = '<h3 class="mt">' + X.title + '</h3><div class="md"><p>' + X.intro + "</p><ol>" + X.rules.map((r) => "<li>" + r + "</li>").join("") + "</ol></div>";
+  h += relSrc(X.rulesSrc);
+  h += '<h4 class="vh">' + X.gameT + "</h4>" + vis("transp");
+  h += '<h4 class="vh">' + X.citeT + '</h4><div class="md"><p>' + X.cite + "</p></div>" + codeBox(X.citeRef, "APA", true) + codeBox(X.citeR) +
+    '<p class="small">' + X.citeMore + "</p>" + relSrc(X.citeSrc);
+  h += '<h4 class="vh">' + X.reflT + '</h4><p class="small">' + X.reflIntro + "</p>" + X.questions.map((q) =>
+    '<div class="relcard"><p><b>' + q.t + "</b></p><p>" + q.ctx + "</p><p><b>" + q.q + '</b></p><p class="small">' + extLink(q.url, X.discuss + " (" + q.nr + ")") + (q.hint ? " · " + q.hint : "") + "</p></div>").join("");
+  h += '<p class="small mt">' + X.reflNote + "</p>" + relSrc(X.reflSrc);
+  return h;
+}
+
+Object.assign(VIS, {
+  // cite, disclose or better not? one card per scenario
+  transp: () => {
+    const X = VISTX.transp;
+    return X.cards.map((c, ci) => {
+      const ans = VS.tp[ci], ok = ans === c.a;
+      return '<div class="relcard"><p><b>' + c.q + '</b></p><div class="seg">' + X.opts.map((o) =>
+        '<button data-act="vis-tp" data-k="' + ci + ":" + o[0] + '" class="' + (ans === o[0] ? "on" : "") + '">' + o[1] + "</button>").join("") + "</div>" +
+        (ans ? '<div class="verdict"><b class="' + (ok ? "ok" : "no") + '">' + (ok ? X.right : X.wrong(X.opts.find((o) => o[0] === c.a)[1])) + "</b> " + c.ex + relSrc(c.src) + "</div>" : "") + "</div>";
+    }).join("");
+  }
+});
+
+Object.assign(VIS_ACT, {
+  tp: (k) => { const [i, a] = k.split(":"); VS.tp[i] = a; return "transp"; }
 });
 
 /* jellyqda Assistant :: js/09-router.js
