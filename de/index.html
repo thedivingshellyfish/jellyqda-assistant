@@ -1599,6 +1599,70 @@ VISTX.rel = {
   }
 };
 
+/* jellyqda Assistant :: content/de/14-transparency.js
+   Texte für „Transparenz in der eigenen Arbeit“ (Roadmap A4), Logik in js/08b-transparency.js.
+   Grundlage ist die Seite „KI, Souveränität und Verantwortung“ der jellyqda-Webseite (von Shelly kuratiert);
+   die zwei Fragen stehen dort wörtlich. Quellen am Ende jedes Teils. */
+
+const ETHIK_URL = "https://thedivingshellyfish.github.io/jellyqda/de/ethik/";
+const ETHIK_SRC = "jellyqda-Webseite, Seite <a href=\"" + ETHIK_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">„KI, Souveränität und Verantwortung“</a> (Stand Dezember 2026)";
+
+VISTX.transp = {
+  title: "Transparenz in deiner eigenen Arbeit",
+  intro: "Wenn du selbst mit KI arbeitest – beim Schreiben, Programmieren oder Recherchieren –, gehört das offen in deine Arbeit. Die Positionen im Feld unterscheiden sich: Die Zeitschrift <i>Qualitative Psychology</i> (APA) rät, KI beim Schreiben ganz zu vermeiden; das <i>Journal of Open Source Software</i> erlaubt sie, verlangt aber eine Offenlegung. Vier Faustregeln:",
+  rules: [
+    "<b>Zuerst die Regeln vor Ort prüfen:</b> Prüfungsordnung, Betreuung, Zeitschrift. Sie gehen weit auseinander.",
+    "<b>Als Quelle zitieren</b>, wenn du Inhalte aus einem KI-Chat übernimmst, paraphrasierst oder zitierst (APA: Hersteller als Autor, Datum, Titel, Beschreibung, URL).",
+    "<b>Offenlegen statt zitieren</b>, wenn KI beim Arbeiten geholfen hat, zum Beispiel im Methodenteil oder in einer Fußnote: wofür, mit welchem Werkzeug, wie geprüft.",
+    "<b>Keine Daten von Teilnehmenden</b> in KI-Dienste geben, die Daten speichern."
+  ],
+  rulesSrc: ETHIK_SRC + ", Abschnitte „Positionen im Feld“ und „KI-Hilfe in der eigenen Arbeit offenlegen“; dort verlinkt: <a href=\"https://apastyle.apa.org/blog/cite-generative-ai-references\" target=\"_blank\" rel=\"noopener noreferrer\">APA Style</a>, <a href=\"https://www.apa.org/pubs/journals/qua/ai-policy\" target=\"_blank\" rel=\"noopener noreferrer\">KI-Richtlinie von Qualitative Psychology</a>, <a href=\"https://joss.readthedocs.io/en/latest/policies.html\" target=\"_blank\" rel=\"noopener noreferrer\">JOSS-Richtlinien</a>.",
+
+  gameT: "Spiel: zitieren, offenlegen oder lieber nicht?",
+  opts: [["cite", "Zitieren"], ["disc", "Offenlegen"], ["no", "Lieber nicht / erst prüfen"]],
+  right: "Passt.", wrong: (x) => "Eher: " + x + ".",
+  cards: [
+    { q: "Du übernimmst eine Formulierung aus einem KI-Chat in deinen Theorieteil.", a: "cite",
+      ex: "Übernommene, paraphrasierte oder zitierte Inhalte aus einem KI-Chat zitierst du als Quelle – nach APA mit dem Hersteller als Autor, Datum, Titel, Beschreibung und URL.",
+      src: ETHIK_SRC + "; APA Style (dort verlinkt)" },
+    { q: "Eine KI hat dir geholfen, den R-Code für deine Grafiken zu schreiben. Du hast jede Grafik geprüft.", a: "disc",
+      ex: "Hat KI beim Arbeiten geholfen, legst du das offen, etwa im Methodenteil oder in einer Fußnote: wofür, mit welchem Werkzeug, wie geprüft.",
+      src: ETHIK_SRC },
+    { q: "Du willst ein Transkript in einen Online-KI-Dienst laden und zusammenfassen lassen.", a: "no",
+      ex: "Keine Daten von Teilnehmenden in KI-Dienste, die Daten speichern. Auch <i>Qualitative Psychology</i> rät, vertrauliche Daten nicht in KI-Programme zu geben, die Daten speichern.",
+      src: ETHIK_SRC + ", Abschnitte „Positionen im Feld“ und „KI-Hilfe in der eigenen Arbeit offenlegen“" },
+    { q: "Eine KI nennt dir eine Studie, die genau zu deiner These passt.", a: "no",
+      ex: "Erst prüfen: Lies das Original und zitiere das Original. Erfundene Inhalte und Quellen sind eines der Bedenken, die <i>Qualitative Psychology</i> nennt; keine Quelle wird ungeprüft zitiert.",
+      src: ETHIK_SRC + ", Abschnitte „Positionen im Feld“ und „Meine Position“" },
+    { q: "Eine KI hat die Sprache deiner Interviewfragen geglättet. Du hast jede Frage geprüft und selbst entschieden.", a: "disc",
+      ex: "Auch das ist Hilfe beim Arbeiten: offenlegen, wofür, mit welchem Werkzeug, wie geprüft. Ob das erlaubt ist, sagen Prüfungsordnung, Betreuung oder Zeitschrift.",
+      src: ETHIK_SRC }
+  ],
+
+  citeT: "Software zitieren",
+  cite: "Auch Software ist eine Quelle, mit der du gearbeitet hast. Jede Version von jellyqda hat eine dauerhafte DOI auf Zenodo. Nach APA zum Beispiel (setz die Version ein, mit der du gearbeitet hast):",
+  citeRef: "Pröhl, S. (2026). jellyqda (Version 0.11.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24657122",
+  citeR: 'citation("jellyqda")           # so zitierst du jellyqda\npackageVersion("jellyqda")     # mit welcher Version du arbeitest\ncitation()                     # so zitierst du R selbst',
+  citeMore: "Auf GitHub zeigt der Knopf „Cite this repository“ dieselben Angaben wie <code>citation(\"jellyqda\")</code>.",
+  citeSrc: ETHIK_SRC + ", Abschnitt „jellyqda zitieren“; CITATION.cff im jellyqda-Repository; R-Hilfe <code>?citation</code>.",
+
+  reflT: "Zum Weiterdenken: zwei Fragen",
+  reflIntro: "Diese zwei Fragen stehen auf der Ethik-Seite von jellyqda zur Diskussion. Es gibt keine fertige Antwort – nimm sie als Anstoß für dein eigenes Projekt.",
+  discuss: "Mitdiskutieren",
+  questions: [
+    { t: "Frage 1 · Souveränität", nr: "#35", url: "https://github.com/thedivingshellyfish/jellyqda/discussions/35",
+      ctx: "Mit KI kann eine Fachperson ein Werkzeug nach den Logiken ihrer eigenen Profession bauen und jede Person entsprechend ihrer Lebenswelt. Das Bauen hängt aber (häufig) an KI-Diensten bei großen Anbietenden. Initiativen wie Codeberg schließen wiederum überwiegend KI-programmierte Projekte aus.",
+      q: "Welche Souveränität zählt für die Forschung: über die Daten, die Infrastruktur oder die Gestaltung eigener Werkzeuge?",
+      hint: "Zum Weiterdenken: die drei Ebenen digitaler Souveränität auf der Ethik-Seite (Daten, Infrastruktur, Gestaltung)." },
+    { t: "Frage 2 · Verantwortung und Vertrauen", nr: "#37", url: "https://github.com/thedivingshellyfish/jellyqda/discussions/37",
+      ctx: "Eine Person, so wie ich, baut mit KI ein Werkzeug für sensible Interviewdaten. Interviews enthalten oft sehr Persönliches, und wer sie verarbeitet, trägt Verantwortung gegenüber den Menschen, die sie gegeben haben. Bei kommerzieller QDA-Software vertrauen wir meist Code, den niemand von außen einsehen kann. Bei jellyqda ist der Code offen und getestet, und es ist offengelegt, dass Teile davon mit KI geschrieben wurden.",
+      q: "Welche Bedingungen müssen für dich erfüllt sein, damit sensible Daten von einem mit KI co-programmierten Programm verarbeitet werden dürfen? Reichen Offenlegung, Tests und offener Quellcode?",
+      hint: "" }
+  ],
+  reflNote: "Zum Mitdiskutieren brauchst du ein kostenloses GitHub-Konto; ohne Konto: jellyqda {@} systemli.org. Mehr zu KI, Souveränität und Verantwortung auf der " + "<a href=\"" + ETHIK_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">Ethik-Seite</a>.",
+  reflSrc: ETHIK_SRC + ", Abschnitt „Zur Diskussion“ (Fragen wörtlich)."
+};
+
 /* jellyqda Assistant :: content/de/basics/00-list.js
    Die Grundlagen: eine Datei je Modul, angezeigt in der Reihenfolge der Dateinamen.
    Jede Datei fügt mit MOD.push({...}) ein Modul hinzu:
@@ -1947,9 +2011,12 @@ ${box("tip", "💡", "Transkriptionsregeln festlegen", "Einfaches oder erweitert
 <div class="md"><p><b>Pseudonymisieren in der Praxis:</b> jellyqda kann Namen beim Import ersetzen – mit einer Zuordnungsliste, die nur bei dir bleibt. Probier es aus:</p></div>
 ${vis("pseudo")}
 ${box("warn", "⚠️", "Die Liste ersetzt kein Nachdenken", "Eine Zuordnungsliste findet nur, was du einträgst. Lies das Transkript trotzdem einmal durch: Spitznamen, Abteilungen, seltene Jobtitel oder eine sehr bestimmte Geschichte können eine Person ebenso verraten.")}
-${box("jq", "🪼", "Warum jellyqda hier hilft", "<b>Pseudonymisieren …</b> unter dem Import-Knopf ersetzt Namen, bevor der Text eingefroren wird – mit Vorschau der Treffer. Die Liste wird nicht im Projekt gespeichert, die Originaldateien werden nicht kopiert. Außerdem komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.<br>" + tourLink("pseudo"))}`,
+${box("jq", "🪼", "Warum jellyqda hier hilft", "<b>Pseudonymisieren …</b> unter dem Import-Knopf ersetzt Namen, bevor der Text eingefroren wird – mit Vorschau der Treffer. Die Liste wird nicht im Projekt gespeichert, die Originaldateien werden nicht kopiert. Außerdem komplett offline: keine Cloud, keine Uploads, die App läuft nur auf deinem Rechner. Ein Projekt ist eine Datei; Backups landen außerhalb des Projektordners. Interviewdaten gehören nicht in Git – die mitgelieferte <code>.gitignore</code> schließt sie aus.<br>" + tourLink("pseudo"))}
+${transpSection()}`,
     quiz: [
-      { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." }
+      { q: "Was gehört bei Experteninterviews besonders gründlich pseudonymisiert?", o: ["Nur der Name", "Name, Organisation, Funktion und erkennbare Anekdoten", "Nichts, Expert:innen sprechen öffentlich", "Nur die Zeitmarken"], a: 1, ex: "In kleinen Feldern reicht oft die Funktion, um eine Person zu erkennen." },
+      { q: "Ein Absatz deiner Arbeit beruht auf einer Antwort aus einem KI-Chat. Was tust du?", o: ["Nichts, KI ist keine Quelle", "Als Quelle zitieren (APA: Hersteller als Autor, Datum, Titel, Beschreibung, URL)", "Nur im Vorwort danken", "Die Antwort umformulieren, dann ist es eigener Text"], a: 1, ex: "Übernommene, paraphrasierte oder zitierte Inhalte aus einem KI-Chat werden als Quelle zitiert. Quelle: jellyqda-Webseite, Seite „KI, Souveränität und Verantwortung“." },
+      { q: "Was gehört in eine Offenlegung, wenn KI beim Arbeiten geholfen hat?", o: ["Nur der Name des Werkzeugs", "Wofür, mit welchem Werkzeug, wie geprüft", "Der komplette Chatverlauf", "Nichts, wenn du alles geprüft hast"], a: 1, ex: "Offenlegen, zum Beispiel im Methodenteil oder in einer Fußnote: wofür, mit welchem Werkzeug, wie geprüft. Zuerst aber die Regeln vor Ort prüfen. Quelle: jellyqda-Webseite, Seite „KI, Souveränität und Verantwortung“." }
     ] }
 );
 
@@ -2911,6 +2978,52 @@ Object.assign(VIS_ACT, {
     R.devs = R.devs.filter((i) => R.dec[i] !== "sharp"); R.dec = {}; R.agree = 0; R.round += 1;
     S.relStep = 2; save(); return "rel";
   }
+});
+
+/* jellyqda Assistant :: js/08b-transparency.js
+   "Transparency in your own work" (roadmap A4), a section of the basics module
+   "Transcription, data protection & ethics":
+     - how to disclose AI help (rules from the jellyqda ethics page)
+     - a small game: cite, disclose, or better not?
+     - how to cite software (APA), with jellyqda as the example
+     - the two questions of the ethics page as a reflection exercise
+   Texts and sources: VISTX.transp (content/<lang>/14-transparency.js).
+   Named 08b so that it loads before 09-router.js, where the app starts.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+Object.assign(VS, { tp: {} });                      // answer per scenario (not saved)
+
+const extLink = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + "</a>";
+
+// the whole section, inserted into the module text with ${transpSection()}
+function transpSection() {
+  const X = VISTX.transp;
+  let h = '<h3 class="mt">' + X.title + '</h3><div class="md"><p>' + X.intro + "</p><ol>" + X.rules.map((r) => "<li>" + r + "</li>").join("") + "</ol></div>";
+  h += relSrc(X.rulesSrc);
+  h += '<h4 class="vh">' + X.gameT + "</h4>" + vis("transp");
+  h += '<h4 class="vh">' + X.citeT + '</h4><div class="md"><p>' + X.cite + "</p></div>" + codeBox(X.citeRef, "APA", true) + codeBox(X.citeR) +
+    '<p class="small">' + X.citeMore + "</p>" + relSrc(X.citeSrc);
+  h += '<h4 class="vh">' + X.reflT + '</h4><p class="small">' + X.reflIntro + "</p>" + X.questions.map((q) =>
+    '<div class="relcard"><p><b>' + q.t + "</b></p><p>" + q.ctx + "</p><p><b>" + q.q + '</b></p><p class="small">' + extLink(q.url, X.discuss + " (" + q.nr + ")") + (q.hint ? " · " + q.hint : "") + "</p></div>").join("");
+  h += '<p class="small mt">' + X.reflNote + "</p>" + relSrc(X.reflSrc);
+  return h;
+}
+
+Object.assign(VIS, {
+  // cite, disclose or better not? one card per scenario
+  transp: () => {
+    const X = VISTX.transp;
+    return X.cards.map((c, ci) => {
+      const ans = VS.tp[ci], ok = ans === c.a;
+      return '<div class="relcard"><p><b>' + c.q + '</b></p><div class="seg">' + X.opts.map((o) =>
+        '<button data-act="vis-tp" data-k="' + ci + ":" + o[0] + '" class="' + (ans === o[0] ? "on" : "") + '">' + o[1] + "</button>").join("") + "</div>" +
+        (ans ? '<div class="verdict"><b class="' + (ok ? "ok" : "no") + '">' + (ok ? X.right : X.wrong(X.opts.find((o) => o[0] === c.a)[1])) + "</b> " + c.ex + relSrc(c.src) + "</div>" : "") + "</div>";
+    }).join("");
+  }
+});
+
+Object.assign(VIS_ACT, {
+  tp: (k) => { const [i, a] = k.split(":"); VS.tp[i] = a; return "transp"; }
 });
 
 /* jellyqda Assistant :: js/09-router.js
