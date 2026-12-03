@@ -216,7 +216,7 @@ const landisKoch = (k) => { const r = shown(k); return r < 0 ? 0 : r < .205 ? 1 
 // colour class of a measure, on the shown two-decimal value:
 //   "k" kappa and Brennan & Prediger (.ic_class): Landis & Koch, from 0.61 (substantial)
 //       "hi", from 0.41 (moderate) "mid", else "lo";
-//   "a" Krippendorff's alpha (.ic_class_alpha): Krippendorff (2004), from 0.80 "hi",
+//   "a" Krippendorff's alpha (.ic_class_alpha): Krippendorff (2004a, p. 241), from 0.80 "hi",
 //       from 0.67 "mid" (.667 is shown as 0.67), else "lo";
 //   "p" percent agreement: no limit in the literature, it ignores chance -> neutral "n".
 function icClass(v, kind) {

@@ -46,7 +46,7 @@ function relMiniStats(unit, lvl) {
     return [c, kappaStats(a, b)];
   });
 }
-// the decisive value: the smallest alpha (Krippendorff 2004, recommendation iv); null if none can be computed
+// the decisive value: the smallest alpha (Krippendorff 2004b, recommendation iv); null if none can be computed
 function relDecisive(rows) {
   const v = rows.map((r) => r[1].a).filter((x) => x != null);
   return v.length ? Math.min(...v) : null;
