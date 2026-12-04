@@ -21,6 +21,7 @@ src/
     04-visuals.css             diagrams of the basics, quizzes
     05-diagrams-analysis.css   newer diagrams (process, words, query, graphics, kappa, criteria)
     05-diagrams-team.css       diagrams of jellyqda 0.10 (cases, team work, pseudonymisation)
+    05-workshop.css            research workshop: questions, inputs, drafts, print
     06-chrome.css              checklists, settings, tab bar, notices
     07-print.css               print / PDF (A4)
   js/                        app logic, shared by both languages
@@ -31,13 +32,19 @@ src/
     05-diagrams-analysis.js    diagrams: research process, word frequencies + KWIC, query,
                                graphics, intercoder calculator, quality criteria
     06-compass.js              research compass and roadmap
-    08-diagrams-team.js        diagrams: cases, team work, pseudonymisation (jellyqda 0.10)
     07-views.js                home, basics, tour, "More"
+    08-diagrams-team.js        diagrams: cases, team work, pseudonymisation (jellyqda 0.10)
+    08a-reliability.js         "Reliability as a path": six steps with small games
+    08b-transparency.js        "Transparency in your own work": disclosing AI help, game
+    08c-workshop.js            research workshop: questions, consent and data protection drafts
     09-router.js               router and click handling
   content/en/  content/de/   all texts of one language – same file names in both
     00-ui.js                   interface texts
     01-interviews.js           interview types, openness
     02-logic-methods.js        analysis logics, methods, research aims
+                               (03 is free: there never was a 03, and the files
+                               keep their numbers because the code map of
+                               jellyqda, dev/depmap/map_tools.py, uses the names)
     04-tour.js                 jellyqda step by step (one entry per step, with id)
     05-checklists.js  06-glossary.js  07-literature.js
     08-diagram-texts.js        texts of the older diagrams
@@ -45,6 +52,9 @@ src/
     10-example.js              the made-up example used by the newer diagrams
     11-diagram-texts-analysis.js  texts of the newer diagrams
     12-diagram-texts-team.js   texts of the diagrams on cases, team work, pseudonymisation
+    13-reliability.js          texts of "Reliability as a path" (with sources)
+    14-transparency.js         texts of "Transparency in your own work"
+    15-workshop.js             texts of the research workshop
     basics/                    one file per basics module (order = file name)
 img/                         screenshots used in the tour (EN), img/de/ (DE)
 build.py                     builds index.html (EN) and de/index.html (DE)
