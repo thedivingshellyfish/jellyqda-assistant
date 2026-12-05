@@ -88,7 +88,7 @@ const IV = {
     lgNote: "Flicks thematisches Kodieren arbeitet fallbezogen und dann vergleichend mit einer am Material entwickelten thematischen Struktur – meist deduktiv-induktiv.",
     ablauf: [["Interviewprinzip erklären", "„Ich bitte Sie immer wieder, Situationen zu erzählen“"], ["Erzählaufforderungen", "„Erzählen Sie eine Situation, in der …“"], ["Begriffsfragen", "„Was verbinden Sie mit …?“"], ["Alltag & Wandel", "Routinen, Veränderungen"], ["Abschluss", "Feedback, Postskript"]],
     achten: ["Das Prinzip zu Beginn erklären, sonst erzählen Befragte nur abstrakt.", "Bewusst zwischen Situation und Definition wechseln.", "Nach konkreten Beispielen fragen, wenn Antworten allgemein bleiben."],
-    auswertung: "Thematisches Kodieren (Flick): erst jeden Fall kurz beschreiben und einzeln kodieren, dann eine gemeinsame thematische Struktur bilden und Fälle vergleichen – Summary Grid und Fallvergleich in jellyqda passen dazu.",
+    auswertung: "Thematisches Kodieren (Flick): erst jeden Fall kurz beschreiben und einzeln kodieren, dann eine gemeinsame thematische Struktur bilden und Fälle vergleichen – Summary-Grid und Fallvergleich in jellyqda passen dazu.",
     good: ["flick", "kuckartz_s", "thema"], ok: ["mayring_z", "gt"]
   },
   fokussiert: {

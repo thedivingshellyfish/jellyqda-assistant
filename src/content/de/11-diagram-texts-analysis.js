@@ -37,7 +37,7 @@ Object.assign(VISTX, {
         tip: "Mach einen Probedurchlauf mit 10–50 % des Materials und überarbeite danach die Kategorien.", jq: "Codebaum, Kodierleitfaden, Intercoder" },
       { t: "Interpretieren", s: "Was bedeutet das für deine Frage?",
         what: "Fasse zusammen, paraphrasiere, schreib Memos: Was sagt eine Stelle über deine Frage aus? Hier entsteht der eigentliche Erkenntnisgewinn.",
-        tip: "Schreib ein Memo, sobald dir etwas auffällt – später ist die Idee weg.", jq: "Memos, Mayring-Tabelle, Summary Grid" },
+        tip: "Schreib ein Memo, sobald dir etwas auffällt – später ist die Idee weg.", jq: "Memos, Mayring-Tabelle, Summary-Grid" },
       { t: "Fallübergreifend analysieren", s: "Muster über alle Fälle",
         what: "Vergleiche Fälle und Gruppen, such Muster und Zusammenhänge zwischen Kategorien. Zahlen und Grafiken zeigen dir, wo du genauer lesen solltest.",
         tip: "Geh von jedem Muster zurück zu den Textstellen – ein Befund braucht Belege.", jq: "Code-Matrix, Abfrage, Grafiken, Worthäufigkeiten" },

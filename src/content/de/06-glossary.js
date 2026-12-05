@@ -41,11 +41,11 @@ const GLOSS = [
   ["Reduktion", "Mayring: Streichen bedeutungsgleicher und Bündeln ähnlicher Generalisierungen zu Kategorien."],
   ["Rekonstruktiv", "Verfahren, die implizite Sinnstrukturen sequenziell herausarbeiten (z. B. Narrationsanalyse, dokumentarische Methode)."],
   ["Sättigung", "Punkt, an dem neue Fälle keine neuen Erkenntnisse für die Kategorien mehr bringen."],
-  ["Segment", "In jellyqda: Grundeinheit eines Dokuments, nach Absätzen oder Sprecherwechseln."],
+  ["Segment", "In jellyqda: Grundeinheit eines Dokuments, nach Absätzen oder Sprecherwechseln. Eine Stelle mit Code ist kein Segment, sondern ein Coding (codierte Stelle)."],
   ["Sensibilisierendes Konzept", "Vorwissen, das die Aufmerksamkeit lenkt, ohne den Blick festzulegen (Blumer)."],
   ["Sondierung", "PZI: allgemeine (Erzählungen vertiefen) und spezifische Sondierungen (Zurückspiegeln, Verständnisfragen, Konfrontation)."],
   ["SPSS-Prinzip", "Leitfadenentwicklung nach Helfferich: Sammeln, Prüfen, Sortieren, Subsumieren."],
-  ["Summary Grid", "Tabelle Code × Dokument mit thematischen Zusammenfassungen."],
+  ["Summary-Grid", "Tabelle Code × Dokument mit je einer thematischen Zusammenfassung (Kuckartz). Nicht zu verwechseln mit der Zusammenfassung nach Mayring, die je Coding gilt (Paraphrase, Generalisierung)."],
   ["Theoretisches Sampling", "Grounded Theory: Auswahl weiterer Fälle nach dem Stand der entstehenden Theorie."],
   ["Triangulation", "Verbindung mehrerer Datenquellen, Methoden oder Perspektiven."]
 ];

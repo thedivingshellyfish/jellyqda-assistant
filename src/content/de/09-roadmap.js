@@ -42,7 +42,7 @@ function PLAN(sel) {
     L.push({ t: "Interpretieren in Memos", d: "Schreib jede Interpretation als Textstellen-Memo direkt an die Sequenz." });
     L.push({ t: "Interpretationsgruppe vorbereiten", d: "Druck den Bericht mit Randspalte (A4) – Nummern im Text, Memos am Rand." });
   }
-  if (["kuckartz_s", "flick", "kuckartz_t"].includes(sel.pr)) L.push({ t: "Fallzusammenfassungen", d: "Summary Grid: je Kategorie und Fall eine thematische Zusammenfassung.", r: 'qda_summary_set("Hauptkategorie", 1, "…")' });
+  if (["kuckartz_s", "flick", "kuckartz_t"].includes(sel.pr)) L.push({ t: "Fallzusammenfassungen", d: "Summary-Grid: je Kategorie und Fall eine thematische Zusammenfassung.", r: 'qda_summary_set("Hauptkategorie", 1, "…")' });
   L.push({ t: "Fallübergreifend auswerten", d: "Code-Matrix, Fallvergleich nach Variablen – und sammle Zitate.", r: 'qda_matrix()\nqda_case_matrix("Rolle")\nqda_segments("Kategorie A")' });
   if (["kuckartz_s", "kuckartz_t", "gt", "thema", "flick"].includes(sel.pr)) L.push({ t: "Zusammenhänge zwischen Kategorien", d: "Abfrage nach Code-Kombinationen (UND / ODER / NICHT, nach Gruppen); Überschneidungen, Code-Netzwerk und Dokument-Portraits als Hinweise – danach liest du die Stellen.", r: 'qda_query(all = c("Kategorie A", "Kategorie B"))\nqda_plot_network(min_n = 2)\nqda_plot_portrait()' });
   L.push({ t: "Dokumentieren", d: "Bericht, Codebuch und Protokoll für Anhang und Methodenteil; Backup an zweitem Ort, REFI-QDA-Datei als offenes Archiv.", r: 'qda_export("all")\nqda_export("audit")\nqda_backup()\nqda_export_qdpx()' });

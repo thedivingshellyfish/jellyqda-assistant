@@ -10,7 +10,9 @@ The check reports, for German and English:
   - every screenshot that is missing or differs from jellyqda
     (img/ vs docs/screenshots/, img/de/ vs docs/screenshots/de/),
   - an install line that differs from the one on the jellyqda website
-    (website/index.html and website/de/index.html, <pre id="installline">).
+    (website/data/install.yaml, key r_universe, since the website is built
+    with Hugo; before: website/index.html and website/de/index.html,
+    <pre id="installline">).
 The texts of the steps are not changed: wording and sources stay a human decision.
 Exit code 1 if something was found. Standard library only.
 """
@@ -104,12 +106,20 @@ def main():
                 found.append(f"{lang}: {img} is missing in {img_dir}/ (copy it from jellyqda {shot_dir}/)")
             elif hashlib.sha256(a.read_bytes()).digest() != hashlib.sha256(b.read_bytes()).digest():
                 found.append(f"{lang}: {img} differs from jellyqda {shot_dir}/ (newer screenshot?)")
-        page = (jq / site).read_text(encoding="utf-8")
-        m = re.search(r'<pre id="installline">(.*?)</pre>', page, re.S)
-        if not m:
-            found.append(f"{lang}: no <pre id=\"installline\"> in jellyqda {site}")
+        line = None
+        if (jq / site).exists():                   # the website before Hugo (until 0.11.0)
+            page = (jq / site).read_text(encoding="utf-8")
+            m = re.search(r'<pre id="installline">(.*?)</pre>', page, re.S)
+            if m:
+                line = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).lstrip("> ").strip()
+        else:                                      # Hugo: the line comes from website/data/install.yaml
+            site = "website/data/install.yaml"
+            m = re.search(r"^r_universe:[ \t]*(.+)$", (jq / site).read_text(encoding="utf-8"), re.M)
+            if m:
+                line = m.group(1).strip()
+        if line is None:
+            found.append(f"{lang}: no install line in jellyqda {site}")
         else:
-            line = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).lstrip("> ").strip()
             if norm(steps.get("install", "")) != norm(line):
                 found.append(f"{lang}/install: install line differs from jellyqda {site}:\n    {line}")
     for f in found:
