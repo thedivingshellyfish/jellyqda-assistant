@@ -45,7 +45,7 @@ const GLOSS = [
   ["Sensibilisierendes Konzept", "Vorwissen, das die Aufmerksamkeit lenkt, ohne den Blick festzulegen (Blumer)."],
   ["Sondierung", "PZI: allgemeine (Erzählungen vertiefen) und spezifische Sondierungen (Zurückspiegeln, Verständnisfragen, Konfrontation)."],
   ["SPSS-Prinzip", "Leitfadenentwicklung nach Helfferich: Sammeln, Prüfen, Sortieren, Subsumieren."],
-  ["Summary Grid", "Tabelle Code × Dokument mit thematischen Zusammenfassungen."],
+  ["Summary-Grid", "Tabelle Code × Dokument mit je einer thematischen Zusammenfassung (Kuckartz). Nicht zu verwechseln mit der Zusammenfassung nach Mayring, die je Coding gilt (Paraphrase, Generalisierung)."],
   ["Theoretisches Sampling", "Grounded Theory: Auswahl weiterer Fälle nach dem Stand der entstehenden Theorie."],
   ["Triangulation", "Verbindung mehrerer Datenquellen, Methoden oder Perspektiven."]
 ];

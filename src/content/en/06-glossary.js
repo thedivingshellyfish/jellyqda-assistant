@@ -45,7 +45,7 @@ const GLOSS = [
   ["Segment", "In jellyqda: basic unit of a document, by paragraphs or speaker turns."],
   ["Sensitising concept", "Prior knowledge that guides attention without fixing the view (Blumer)."],
   ["SPSS principle", "Guide development after Helfferich: collect, check, sort, subsume (German: Sammeln, Prüfen, Sortieren, Subsumieren)."],
-  ["Summary grid", "Table code × document with thematic summaries."],
+  ["Summary grid", "Table code × document with one thematic summary each (Kuckartz). Not to be confused with the summary after Mayring, which belongs to a single coding (paraphrase, generalisation)."],
   ["Theoretical sampling", "Grounded theory: choosing further cases based on the state of the emerging theory."],
   ["Triangulation", "Combining several data sources, methods or perspectives."]
 ];
