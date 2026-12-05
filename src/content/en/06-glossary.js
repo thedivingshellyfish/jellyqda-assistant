@@ -42,7 +42,7 @@ const GLOSS = [
   ["REFI-QDA", "Open exchange standard for QDA projects (.qdpx); jellyqda exports to MAXQDA, ATLAS.ti, NVivo and QualCoder."],
   ["Reduction", "Mayring: deleting generalisations that mean the same and bundling similar ones into categories."],
   ["Saturation", "The point at which new cases bring no new insights for the categories."],
-  ["Segment", "In jellyqda: basic unit of a document, by paragraphs or speaker turns."],
+  ["Segment", "In jellyqda: basic unit of a document, by paragraphs or speaker turns. A passage with a code is not a segment but a coding (coded passage)."],
   ["Sensitising concept", "Prior knowledge that guides attention without fixing the view (Blumer)."],
   ["SPSS principle", "Guide development after Helfferich: collect, check, sort, subsume (German: Sammeln, Prüfen, Sortieren, Subsumieren)."],
   ["Summary grid", "Table code × document with one thematic summary each (Kuckartz). Not to be confused with the summary after Mayring, which belongs to a single coding (paraphrase, generalisation)."],
