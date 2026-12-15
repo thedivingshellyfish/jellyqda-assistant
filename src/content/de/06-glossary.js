@@ -47,5 +47,19 @@ const GLOSS = [
   ["SPSS-Prinzip", "Leitfadenentwicklung nach Helfferich: Sammeln, Prüfen, Sortieren, Subsumieren."],
   ["Summary-Grid", "Tabelle Code × Dokument mit je einer thematischen Zusammenfassung (Kuckartz). Nicht zu verwechseln mit der Zusammenfassung nach Mayring, die je Coding gilt (Paraphrase, Generalisierung)."],
   ["Theoretisches Sampling", "Grounded Theory: Auswahl weiterer Fälle nach dem Stand der entstehenden Theorie."],
-  ["Triangulation", "Verbindung mehrerer Datenquellen, Methoden oder Perspektiven."]
+  ["Triangulation", "Verbindung mehrerer Datenquellen, Methoden oder Perspektiven."],
+  ["Immanente Nachfrage", "Nachfrage, die an etwas anknüpft, das die befragte Person schon erzählt hat, und weiteres Erzählen anregt („Sie sagten, der Wechsel war schwierig – wie ging es dann weiter?“). Kommt vor den exmanenten Nachfragen."],
+  ["Exmanente Nachfrage", "Nachfrage zu Themen, die für die Forschungsfrage wichtig sind, aber noch nicht angesprochen wurden („Welche Rolle spielten Kolleg:innen dabei?“). Hier sind auch Warum-Fragen erlaubt. Kommt nach den immanenten Nachfragen."],
+  ["Stegreiferzählung", "Unvorbereitete, im Moment entwickelte Erzählung eigener Erlebnisse – Kern des narrativen Interviews (Schütze)."],
+  ["Erzählzwänge", "Schütze: Wer erzählt, muss die Geschichte zu Ende bringen (Gestaltschließung), auswählen (Kondensierung) und so viel erklären, dass sie verständlich wird (Detaillierung). So kommt oft mehr zur Sprache als geplant."],
+  ["Lesart", "Eine mögliche Deutung einer Textstelle. In sequenziellen Verfahren bildest du zu jeder Sequenz mehrere, möglichst verschiedene Lesarten und prüfst sie am weiteren Text."],
+  ["Sequenzanalyse", "Text wird Abschnitt für Abschnitt in seiner Reihenfolge interpretiert, ohne auf Späteres vorzugreifen; Lesarten werden gebildet, geprüft und verworfen."],
+  ["Latenter Sinn", "Bedeutung, die sich in einer Äußerung zeigt, ohne dass die sprechende Person sie bewusst meint – im Unterschied zum manifesten Sinn."],
+  ["Manifester Sinn", "Was ausdrücklich gesagt und gemeint ist. Inhaltsanalysen arbeiten vor allem damit; rekonstruktive Verfahren suchen auch den latenten Sinn."],
+  ["Objektive Hermeneutik", "Rekonstruktives Verfahren nach Oevermann: Sequenz für Sequenz werden Lesarten gebildet, um die latente Sinnstruktur eines Falls freizulegen."],
+  ["Biografische Fallrekonstruktion", "Rekonstruktives Verfahren nach Rosenthal: vergleicht die erlebte mit der erzählten Lebensgeschichte, sequenziell und abduktiv."],
+  ["Fallstrukturhypothese", "Vorläufige Aussage darüber, nach welcher Logik ein Fall „funktioniert“; wird am weiteren Material geprüft und gegebenenfalls verworfen."],
+  ["Kodierparadigma", "Grounded Theory (Strauss & Corbin): Raster für das axiale Kodieren – ursächliche Bedingungen, Phänomen, Kontext, intervenierende Bedingungen, Handlungsstrategien, Konsequenzen."],
+  ["Interpretationsgruppe", "Mehrere Personen interpretieren gemeinsam Material. Verschiedene Blickwinkel bringen mehr Lesarten hervor und bremsen einseitige Deutungen."],
+  ["Dekontextualisierung", "Eine Textstelle bewusst ohne das Wissen über den restlichen Fall lesen, um neue Lesarten zu finden, statt Vorannahmen zu bestätigen."]
 ];

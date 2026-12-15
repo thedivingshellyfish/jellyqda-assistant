@@ -12,7 +12,7 @@ function rerenderVis(name) { const el = document.getElementById("vis-" + name); 
 const arrowDefs = "<defs>" + ["de", "in", "mix", "ab"].map((k) => '<marker id="ar-' + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--' + k + ')"/></marker>').join("") + "</defs>";
 const VIS = {
   quali: () => { const X = VISTX.quali; return '<div class="tblwrap"><table class="tbl"><tr>' + X.head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" +
-    X.rows.map((r) => "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + '</td><td class="muted">' + r[2] + "</td></tr>").join("") + "</table></div>"; },
+    X.rows.map((r) => "<tr><td><b>" + r[0] + "</b></td>" + r.slice(1).map((c, i, a) => (i === a.length - 1 ? '<td class="muted">' : "<td>") + c + "</td>").join("") + "</tr>").join("") + "</table></div>"; },
   logik: () => {
     const m = VS.logik, X = VISTX.logik, l = X.l;
     const lay = (y, t) => '<rect class="svgbox" x="70" y="' + y + '" width="200" height="40" rx="12"/><text class="svgt" x="170" y="' + (y + 19) + '" text-anchor="middle">' + t[0] + '</text><text class="svgs" x="170" y="' + (y + 32) + '" text-anchor="middle">' + t[1] + "</text>";
@@ -110,5 +110,6 @@ function prCard(k, inVis) {
   const p = PR[k];
   return '<div class="panel detail" style="margin:' + (inVis ? "10px 0 0" : "0") + '"><h3>' + p.name + '</h3><p class="small muted" style="margin:0 0 8px">' + p.by + "</p>" +
     '<div class="chips" style="gap:6px;margin-bottom:8px">' + Object.keys(LG).filter((l) => p.lg[l] === 2).map(lgTag).join("") + supTag(p.sup) + "</div><p>" + p.what + "</p>" +
-    "<h4>" + UI.det.steps + '</h4><ol class="steps">' + p.steps.map((s) => "<li><small>" + s + "</small></li>").join("") + "</ol>" + box("jq", "🪼", UI.det.injq, p.jq) + "</div>";
+    "<h4>" + UI.det.steps + '</h4><ol class="steps">' + p.steps.map((s) => "<li><small>" + s + "</small></li>").join("") + "</ol>" +
+    (p.grenzen ? "<h4>" + UI.det.grenzen + '</h4><p class="small">' + p.grenzen + "</p>" : "") + box("jq", "🪼", UI.det.injq, p.jq) + "</div>";
 }

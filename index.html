@@ -502,6 +502,20 @@ mark.psrep { background: color-mix(in srgb, var(--good) 30%, transparent); color
 /* long code in hint boxes must not widen the page on phones */
 .box code { overflow-wrap: anywhere; }
 
+/* jellyqda Assistant :: css/05-sequence.css
+   Uncovering exercise "Sequential analysis & readings" (js/08d-sequence.js). */
+
+.seqtxt { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.seqtxt li { padding: 6px 10px; border-radius: 10px; border-left: 3px solid transparent; }
+.seqtxt li.done { color: var(--text2); }
+.seqtxt li.cur { background: var(--card2); border-left-color: var(--ab); }
+.seqtxt li.cov { background: repeating-linear-gradient(135deg, var(--line) 0 8px, var(--card2) 8px 16px); color: var(--muted); font-size: 13px; }
+.seqtxt li.cov span { background: var(--card); padding: 0 6px; border-radius: 6px; }
+.seqles { margin: 0 0 10px; padding-left: 18px; }
+.seqles li { margin: 4px 0; }
+.seqles s { color: var(--muted); }
+@media print { .seqtxt li.cov { background: none; border: 1px dashed var(--line2); } }
+
 /* jellyqda Assistant :: css/05-workshop.css
    Research workshop (js/08c-workshop.js): questions, inputs, drafts with gaps, print.
    Joined in file-name order by build.py into the <style> of each page. */
@@ -721,7 +735,7 @@ const UI = {
   },
   det: { ivFor: "Obvious interview types", lgFor: "Obvious logic", after: "after", wissen: "What kind of knowledge?", ablauf: "Procedure", achten: "Watch out for",
     ausw: "What this means for the analysis", next: "Next step", nextSt: "Choose the degree of structure. For this type:", beispiel: "Example question",
-    seg: "Segments in jellyqda", wann: "When it makes sense", risiko: "Watch out for", tools: "Matching jellyqda tools", steps: "Steps", injq: "In jellyqda" },
+    seg: "Segments in jellyqda", wann: "When it makes sense", risiko: "Watch out for", tools: "Matching jellyqda tools", steps: "Steps", grenzen: "Limits", injq: "In jellyqda" },
   plan: {
     notAll: "Please complete all steps first.", title: "Your roadmap", stimmig: "coherent",
     verdict: ["Something grinds here: look at the red parts of the thread and consider whether another combination fits better.", "Coherent overall – justify your choice at the yellow points in your methods section.", "Interview type, openness, logic and method mesh well."],
@@ -841,7 +855,7 @@ const IV = {
     ablauf: [["Narrative prompt", "one single, well-prepared opening question"], ["Main narrative", "don’t interrupt, just listen actively"], ["Immanent questions", "follow up gaps in the narrative"], ["Exmanent questions", "your own topics, why-questions"], ["Balancing phase", "the narrator’s own theories"]],
     achten: ["Pilot the narrative prompt – it decides the whole interview.", "Endure pauses, don’t interrupt, don’t judge.", "Plan plenty of time; transcribe precisely (pauses, breaks, emphasis), because the analysis starts from the form.", "Interpret in a group if you can (interpretation workshop)."],
     auswertung: "Narrative analysis: distinguish text types (narration, description, argumentation), interpret sequence by sequence, then compare contrastively. jellyqda helps with marking sequences and with memos – the actual interpretation happens in your head and in the group.",
-    good: ["narration", "gt", "doku"], ok: ["thema"]
+    good: ["narration", "rosenthal", "gt", "doku"], ok: ["ohe", "thema"]
   },
   episodisch: {
     em: "🧩", name: "Episodic interview", by: "Flick",
@@ -894,7 +908,7 @@ const IV = {
     stNote: { offen: "Good fit for group discussions: a self-sustaining discussion is the goal.", halboffen: "Good fit for focus groups with a moderation guide.", strukturiert: "Fixed questions in turn = several individual interviews, the group is lost." },
     lg: { de: 1, in: 2, mix: 2, ab: 2 },
     lgNote: "Collective orientations are analysed reconstructively (documentary method); focus groups usually with content analysis.",
-    ablauf: [["Opening stimulus", "open question or stimulus"], ["Self-sustaining discussion", "the moderator holds back"], ["Immanent questions", ""], ["Exmanent questions", "missing topics"]],
+    ablauf: [["Opening stimulus", "open question or stimulus"], ["Self-sustaining discussion", "the moderator holds back"], ["Immanent questions", "tie in with topics the group itself brought up"], ["Exmanent questions", "missing topics"]],
     achten: ["Decide clearly: is the group or the individual the unit of analysis?", "Transcribe with unique speaker labels (Am, Bf …) – jellyqda turns them into segments.", "Moderate with restraint, gently slow down dominant speakers."],
     auswertung: "Reconstructively with the documentary method (formulating and reflecting interpretation), or with Kuckartz’s content analysis for focus groups.",
     good: ["doku", "kuckartz_s", "thema"], ok: ["mayring_z", "mayring_s"]
@@ -930,7 +944,8 @@ const ST = {
    Analysis logics (LG), analysis methods (PR) and research aims (ZI).
    PR: x 0 deductive ... 1 inductive, y 0 descriptive ... 1 reconstructive,
    sup = jellyqda support (2 good, 1 partly, 0 only as a tool), jq = what
-   jellyqda offers for the method, lit = keys of LIT (07-literature.js). */
+   jellyqda offers for the method, grenzen = limits of the method,
+   lit = keys of LIT (07-literature.js). */
 
 const LG = {
   de: { em: "⬇️", name: "Deductive", cls: "de", short: "Categories come in advance from theory, literature or the guide – then you apply them to the material.",
@@ -958,62 +973,86 @@ const PR = {
     what: "The material is reduced step by step until a manageable, inductively built category system remains.",
     steps: ["Define units of analysis (coding, context and recording unit)", "Paraphrase: content briefly in your own words", "Generalise to the chosen level of abstraction", "First reduction: delete what means the same", "Second reduction: bundle into categories", "Check the category system against the original material"],
     jq: "Mayring table (Analysis → Summary) with paraphrase and generalisation per coding; reduction = building and merging codes.",
+    grenzen: "Very laborious with a lot of material. Reduction takes statements out of their context: the course of a case and latent meaning are lost.",
     lit: ["mayring"] },
   mayring_s: { name: "Structuring content analysis", by: "Mayring", short: "Mayring struct.", x: .12, y: .32, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 1, ab: 0 },
     what: "Theory-driven categories are applied to the material with a coding guideline (content, type or scaling structuring).",
     steps: ["Define the structuring dimensions based on theory", "Determine the category system and its values", "Coding guideline: definition, anchor example, coding rule", "Trial run: mark the relevant passages", "Revise categories and guideline", "Main run and preparing the results"],
     jq: "Coding guideline right at the code (book icon), anchor examples with one click from the text, intercoder agreement on the trial run (Analysis → Intercoder), code matrix for preparing results.",
+    grenzen: "Mainly finds what the category system provides for. Manifest content is in the foreground; how patterns of action came about is not reconstructed.",
     lit: ["mayring", "krippendorff"] },
   kuckartz_s: { name: "Content-structuring QCA", by: "Kuckartz & Rädiker", short: "Kuckartz CS", x: .4, y: .2, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "Main categories deductive, subcategories inductive, several coding cycles, then case-based and category-based analysis.",
     steps: ["Initial work with the text: read, highlight, memos, case summaries", "Develop main categories (usually from guide/theory)", "First coding cycle with the main categories", "Build subcategories inductively from the material", "Second coding cycle with the refined system", "Simple and complex analyses (tables, case comparisons)", "Write up results and document the procedure"],
     jq: "Memos, codes + subcodes, summary grid for thematic case summaries, code matrix and case comparison; for the complex analyses the query (codes with AND / OR / NOT) and the graphics (co-occurrence, code network, document portraits).",
+    grenzen: "Describes topics across cases. The course of a narrative and latent meaning stay outside; the link to the case runs through summaries, not through a case reconstruction.",
     lit: ["kuckartz"] },
   kuckartz_t: { name: "Type-building QCA", by: "Kuckartz & Rädiker", short: "Kuckartz types", x: .38, y: .62, la: "l", sup: 1, lg: { de: 1, in: 1, mix: 2, ab: 1 },
     what: "Cases are grouped along an attribute space so that types emerge that are similar within and different between each other.",
     steps: ["Define the attribute space (relevant categories/variables)", "Code and summarise cases", "Group cases, build types", "Describe types, choose prototypical cases", "Check relations between types and variables"],
     jq: "Coding, document variables, case comparison and document portraits (cases side by side); the query finds cases with a combination of attributes and saves them as a code. The actual type building you do in a spreadsheet (export to Excel).",
+    grenzen: "The types depend heavily on the chosen attribute space and quickly become arbitrary with few cases. They describe groups but do not explain how they came about.",
     lit: ["kuckartz"] },
   kuckartz_e: { name: "Evaluative QCA", by: "Kuckartz & Rädiker", short: "Kuckartz eval.", x: .22, y: .46, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Passages are assessed and coded with values (e.g. high/medium/low).",
     steps: ["Define evaluative categories and their values", "Code passages to the category", "Assign values per case, rules for borderline cases", "Compare cases and groups"],
     jq: "Values as subcodes (e.g. “Strain › high”), coding rule in the coding guideline, intercoder agreement for the assessments, case comparison by variables.",
+    grenzen: "The rating is an interpretation by the researcher – not robust without clear rules and a second person. Levels tempt you to count.",
     lit: ["kuckartz"] },
   glaeser: { name: "Qualitative content analysis by extraction", by: "Gläser & Laudel", short: "Gläser/Laudel", x: .08, y: .08, la: "r", sup: 2, lg: { de: 2, in: 0, mix: 2, ab: 0 },
     what: "Information is taken from the text and assigned to theoretically derived categories – the category system stays open.",
     steps: ["Derive categories from theory and research question", "Read the text, extract relevant information", "Assign information to categories (allow new values)", "Process and analyse the extracted information"],
     jq: "Set up codes in advance, use the paraphrase field as “extraction”, export codings as a table.",
+    grenzen: "The aim is information, not interpretation: how and why interviewees see something is largely lost in the extraction.",
     lit: ["glaeser"] },
   meuser: { name: "Analysis after Meuser & Nagel", by: "Meuser & Nagel", short: "Meuser/Nagel", x: .76, y: .54, la: "l", sup: 2, lg: { de: 0, in: 2, mix: 1, ab: 1 },
     what: "Developed for expert interviews: paraphrase and code close to the text, compare thematically, then conceptualise sociologically.",
     steps: ["Transcription (thematically relevant passages)", "Paraphrase the passages", "Code with headings close to the text (the interviewees’ terms)", "Thematic comparison across all interviews", "Sociological conceptualisation", "Theoretical generalisation"],
     jq: "Paraphrase field, in-vivo codes for headings close to the text, merging codes during the thematic comparison, code matrix.",
+    grenzen: "Meant for expert interviews; the person matters in their function. Biographical or very personal narratives fit poorly.",
     lit: ["meuser", "bogner"] },
   gt: { name: "Grounded theory", by: "Glaser & Strauss; Strauss & Corbin; Charmaz", short: "Grounded theory", x: .9, y: .64, la: "l", sup: 1, lg: { de: 0, in: 2, mix: 0, ab: 2 },
     what: "Theory emerges from the data through constant comparison; data collection and analysis alternate (theoretical sampling).",
-    steps: ["Open coding: break concepts open", "Axial coding: relations around key categories", "Selective coding: core category", "Memos from the very start", "Constant comparison", "Theoretical sampling until saturation"],
+    steps: ["Open coding: break concepts open", "Axial coding: relations around key categories", "Coding paradigm as a grid: conditions, context, action strategies, consequences", "Selective coding: core category", "Memos from the very start", "Constant comparison", "Theoretical sampling until saturation"],
     jq: "Coding, in vivo, code and project memos, moving and merging codes; code network and query to explore relations between categories (axial coding). Theoretical sampling you plan outside – you can import new interviews at any time.",
+    grenzen: "Demanding: the rules are learnt mainly through practice and exchange. Theses often lack the time for theoretical sampling and saturation – then say honestly that your approach is “oriented towards grounded theory”.",
     lit: ["strauss"] },
   thema: { name: "Reflexive thematic analysis", by: "Braun & Clarke", short: "Thematic an.", x: .64, y: .27, la: "r", sup: 2, lg: { de: 1, in: 2, mix: 2, ab: 1 },
     what: "Themes are actively developed by the researcher – inductively or theory-driven, in six phases.",
     steps: ["Familiarise yourself with the data", "Generate codes", "Construct initial themes", "Review and develop themes", "Define and name themes", "Write up"],
     jq: "Codes, code memos as theme definitions, merging codes, code network as a first thematic map, report.",
+    grenzen: "Flexible, but therefore easily superficial: themes quickly become mere collective headings. Your own role has to be reflected on and disclosed.",
     lit: ["braun"] },
   flick: { name: "Thematic coding", by: "Flick", short: "Flick", x: .56, y: .4, la: "r", sup: 2, lg: { de: 1, in: 1, mix: 2, ab: 0 },
     what: "For comparative studies: first single-case analysis with a short description, then a shared thematic structure for comparing cases.",
     steps: ["Short description of each case", "Case-based coding", "Thematic structure from the first cases", "Analyse further cases with it and adapt the structure", "Case comparison"],
     jq: "Document memo as case description, summary grid, document portraits for comparing cases, case comparison by variables.",
+    grenzen: "Needs cases designed to be comparable (same topic, similar data collection). Hardly suited to single, very different cases.",
     lit: ["flick"] },
   narration: { name: "Narrative analysis", by: "Schütze", short: "Narrative an.", x: .82, y: .84, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
     what: "Reconstructs process structures of the life course from the formal and content structure of the narrative.",
     steps: ["Formal text analysis: separate narrative from other passages", "Structural description of content", "Analytical abstraction", "Knowledge analysis (the narrator’s own theories)", "Contrastive comparison", "Theoretical model"],
     jq: "Only as support: mark sequences as codes, interpretations as passage memos, report with margin column for interpretation groups.",
+    grenzen: "Requires a detailed extempore narrative – question-and-answer material cannot be analysed this way. Very time-consuming, best done in an interpretation group.",
     lit: ["schuetze"] },
   doku: { name: "Documentary method", by: "Bohnsack", short: "Documentary m.", x: .6, y: .94, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
     what: "Distinguishes what is said (immanent meaning) from how it is said (documentary meaning) to reconstruct frames of orientation.",
     steps: ["Thematic course", "Formulating interpretation", "Reflecting interpretation (organisation of discourse)", "Case description", "Comparative analysis and type building"],
     jq: "Only as support: mark passages, interpretations in memos, segments by speaker turn for the organisation of discourse.",
-    lit: ["bohnsack"] }
+    grenzen: "The material should run as much as possible by itself (group discussion, open narrative). Shared orientations are reconstructed, but hardly how they came about biographically. The rules are learnt mainly in practice.",
+    lit: ["bohnsack"] },
+  rosenthal: { name: "Biographical case reconstruction", by: "Rosenthal", short: "Biogr. case rec.", x: .94, y: .76, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Reconstructs how a life was experienced and how it is told today – and how the two are connected. Sequential and abductive, case by case.",
+    steps: ["Analyse the biographical data sequentially: what happened when, independent of how the narrator interprets it", "Text and thematic field analysis: how does the person present their story (the life as told)?", "Reconstruct the case history (the life as lived)", "Microanalysis of single passages", "Contrast the life as lived with the life as told", "Contrastive comparison of cases and building types"],
+    grenzen: "Needs a detailed biographical narrative and a lot of time; usually only a few cases are feasible. Hard to do without an interpretation group.",
+    jq: "Support only: biographical data as a document memo, sequences marked with codes, readings and hypotheses as passage memos, report with margin column for the interpretation group.",
+    lit: ["rosenthal"] },
+  ohe: { name: "Objective hermeneutics", by: "Oevermann", short: "Obj. hermeneutics", x: .5, y: .72, la: "l", sup: 0, lg: { de: 0, in: 1, mix: 0, ab: 2 },
+    what: "Reconstructs the latent structure of meaning of a case: sequence by sequence, as many readings as possible are formed and checked against the rest of the text until a hypothesis about the case structure holds.",
+    steps: ["Define the case and the question", "Isolate a sequence – without the later text and as far as possible without knowledge of the context", "Thought experiment: in which situations would the utterance make sense? Form readings", "Confront the readings with the actual context, then the next sequence", "Formulate a case structure hypothesis and try to refute it at other passages", "Contrastive comparison of cases"],
+    grenzen: "Very time-consuming, often only a few lines of text per session; the transcript must be readable word by word in sequence. Without a group and practice, readings quickly become arbitrary.",
+    jq: "Support only: sequences marked with codes, readings as passage memos (leave refuted ones visible), report with margin column for the interpretation group.",
+    lit: ["oevermann", "wernet"] }
 };
 
 /* ---------- Research aims (step 1) ---------- */
@@ -1146,7 +1185,21 @@ const GLOSS = [
   ["SPSS principle", "Guide development after Helfferich: collect, check, sort, subsume (German: Sammeln, Prüfen, Sortieren, Subsumieren)."],
   ["Summary grid", "Table code × document with one thematic summary each (Kuckartz). Not to be confused with the summary after Mayring, which belongs to a single coding (paraphrase, generalisation)."],
   ["Theoretical sampling", "Grounded theory: choosing further cases based on the state of the emerging theory."],
-  ["Triangulation", "Combining several data sources, methods or perspectives."]
+  ["Triangulation", "Combining several data sources, methods or perspectives."],
+  ["Immanent question", "Follow-up question that ties in with something the interviewee has already told and invites further narration (“You said the change was difficult – how did it go on?”). Comes before the exmanent questions."],
+  ["Exmanent question", "Follow-up question on topics that matter for the research question but have not come up yet (“What role did colleagues play?”). Why-questions are allowed here. Comes after the immanent questions."],
+  ["Extempore narrative", "Unprepared narrative of one’s own experiences, developed in the moment – the core of the narrative interview (Schütze)."],
+  ["Narrative constraints", "Schütze: whoever tells a story has to close it (closure), select (condensation) and explain enough for it to be understood (detailing). This often brings up more than planned."],
+  ["Reading", "One possible interpretation of a passage. In sequential methods you form several, as different as possible, readings for each sequence and check them against the rest of the text."],
+  ["Sequential analysis", "The text is interpreted section by section in its order, without anticipating what comes later; readings are formed, checked and refuted."],
+  ["Latent meaning", "Meaning that shows in an utterance without the speaker consciously intending it – as opposed to manifest meaning."],
+  ["Manifest meaning", "What is explicitly said and meant. Content analyses work mainly with it; reconstructive methods also look for latent meaning."],
+  ["Objective hermeneutics", "Reconstructive method after Oevermann: readings are formed sequence by sequence to uncover the latent structure of meaning of a case."],
+  ["Biographical case reconstruction", "Reconstructive method after Rosenthal: compares the life as lived with the life as told, sequentially and abductively."],
+  ["Case structure hypothesis", "Provisional statement about the logic by which a case “works”; checked against further material and refuted if necessary."],
+  ["Coding paradigm", "Grounded theory (Strauss & Corbin): grid for axial coding – causal conditions, phenomenon, context, intervening conditions, action strategies, consequences."],
+  ["Interpretation group", "Several people interpret material together. Different perspectives produce more readings and curb one-sided interpretations."],
+  ["Decontextualisation", "Deliberately reading a passage without knowledge of the rest of the case, to find new readings instead of confirming assumptions."]
 ];
 
 /* jellyqda Assistant :: content/en/07-literature.js
@@ -1189,9 +1242,12 @@ const LIT = {
   birkholz: "Birkholz, S., Bochmann, A. & Schank, J. (2020). Ethnografie und Teilnehmende Beobachtung [Ethnography and participant observation]. In C. Wagemann, A. Goerres & M. B. Siewert (Eds.), <i>Handbuch Methoden der Politikwissenschaft</i> (pp. 325–350). Springer VS. " + doi("10.1007/978-3-658-16936-7_21") + " (German)",
   hutter: "Hutter, S. (2020). Quantitative Inhaltsanalyse [Quantitative content analysis]. In C. Wagemann, A. Goerres & M. B. Siewert (Eds.), <i>Handbuch Methoden der Politikwissenschaft</i> (pp. 837–859). Springer VS. " + doi("10.1007/978-3-658-16936-7_39") + " (German)",
   kempny: "Kempny, C., Annac, K., Yilmaz-Aslan, Y. & Brzoska, P. (2026). <i>KI in der qualitativen Forschung</i> [AI in qualitative research]. Springer. " + doi("10.1007/978-3-662-73089-8") + " (German)",
-  eickenberg: "Eickenberg, V. (2026). <i>Qualitative Interviews. Von der Themenfindung bis zur Hypothesenableitung</i> [Qualitative interviews: From choosing a topic to deriving hypotheses]. Springer Gabler. " + doi("10.1007/978-3-658-52033-5") + " (German)"
+  eickenberg: "Eickenberg, V. (2026). <i>Qualitative Interviews. Von der Themenfindung bis zur Hypothesenableitung</i> [Qualitative interviews: From choosing a topic to deriving hypotheses]. Springer Gabler. " + doi("10.1007/978-3-658-52033-5") + " (German)",
+  rosenthal: "Rosenthal, G. (2018). <i>Interpretive social research. An introduction</i>. Göttingen University Press (open access).",
+  oevermann: "Oevermann, U., Allert, T., Konau, E. & Krambeck, J. (1979). Die Methodologie einer „objektiven Hermeneutik“ und ihre allgemeine forschungslogische Bedeutung in den Sozialwissenschaften. In H.-G. Soeffner (Ed.), <i>Interpretative Verfahren in den Sozial- und Textwissenschaften</i> (pp. 352–434). Metzler. (German original of objective hermeneutics)",
+  wernet: "Wernet, A. (2014). Hermeneutics and objective hermeneutics. In U. Flick (Ed.), <i>The SAGE handbook of qualitative data analysis</i> (pp. 234–246). Sage."
 };
-const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "brinkmann"], gruppe: ["bohnsack", "krueger"] };
+const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze", "rosenthal"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "brinkmann"], gruppe: ["bohnsack", "krueger"] };
 
 /* jellyqda Assistant :: content/en/08-diagram-texts.js
    Texts of the interactive diagrams in the basics (VISTX.<diagram>).
@@ -1199,7 +1255,7 @@ const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogn
    11-diagram-texts-analysis.js and js/05-diagrams-analysis.js. */
 
 const VISTX = {
-  quali: { head: ["", "qualitative", "quantitative"], rows: [["Aim", "understand, reconstruct", "measure, explain, test"], ["Data", "texts, images, observations", "numbers, standardised answers"], ["Sample", "small, purposively chosen", "large, ideally random"], ["Procedure", "open, circular", "standardised, linear"], ["Generalisation", "to theory / types", "to a population"]] },
+  quali: { head: ["", "reconstructive", "content-analytic", "quantitative"], rows: [["Aim", "reconstruct structures of meaning and how they came about", "describe and order content systematically", "measure, explain, test"], ["Openness", "principle of openness: hypotheses emerge from the case", "controlled openness: prior knowledge gives structure, the material adds to it", "closed: hypotheses are tested"], ["Data", "texts structured as far as possible by the participants: narratives, discussions, observations", "interviews, documents, open answers", "numbers, standardised answers"], ["Sample", "few cases, purposive and contrasting", "small to medium number, purposive", "large, ideally random"], ["Procedure", "sequential, abductive, case by case", "category-based, across cases", "standardised, linear"], ["Generalisation", "to types and theory about case structures", "to themes and patterns in the material", "to a population"]] },
   logik: { layers: [["Theory & prior knowledge", "literature, interview guide"], ["Categories", "codes & subcodes"], ["Material", "transcripts, notes"]],
     l: { ableiten: "derive", anwenden: "apply", buendeln: "bundle", verall: "generalise", haupt: ["main", "categories"], sub: ["sub-", "categories"], schaerfen: "sharpen", ab1: "surprise → hypothesis", ab2: "check against material" },
     aria: "Diagram ",
@@ -1266,6 +1322,7 @@ function PLAN(sel) {
     L.push({ t: "Coding guideline & second cycle", d: "Guideline for the final system, then recode in the coding bar.", r: 'qda_code_guide("Subcategory", definition = "…", rule = "…")\nqda_coding_recode(12, "Subcategory")' });
     L.push({ t: "Check agreement (optional)", d: "If your supervisor asks for it: a second person codes a part of the material in a blind copy; discuss the disagreements.", r: 'b <- qda_intercoder_copy("coder_b.jellyqda")\nqda_intercoder(b)' });
   } else {
+    if (sel.pr === "rosenthal") L.push({ t: "Order the biographical data", d: "Record the biographical data (what happened when) in chronological order in a document memo – separate from the narrative. They are analysed first." });
     L.push({ t: "Mark sequences", d: "Use codes as bookmarks (e.g. “Narration”, “Argumentation”, “Opening passage”) – not as results." });
     L.push({ t: "Interpret in memos", d: "Each interpretation as a passage memo right at the sequence." });
     L.push({ t: "Prepare the interpretation group", d: "Print the report with margin column (A4) – numbers in the text, memos in the margin." });
@@ -1953,6 +2010,47 @@ const WSTX = {
 /* yes / no / not sure with details, for the ethics concept */
 const yt = (y, g, k) => y(k) === 0 ? "yes – " + g(k + "_d", "details") : y(k) === 1 ? "no" : y(k) === 2 ? '<span class="gap">[not sure yet]</span>' : '<span class="gap">[answer]</span>';
 
+/* jellyqda Assistant :: content/en/16-sequence.js
+   Texts of the uncovering exercise "Sequential analysis & readings" (drawn in js/08d-sequence.js),
+   inserted in the basics module basics/085-sequenz.js.
+   S = sequences { t text, check: [[reading, status, reason]] (checking the earlier readings
+   when this sequence is uncovered; status + supported, - refuted, ~ open),
+   les: [[reading, text]] new readings, folge follow-up hypothesis }.
+   The text is invented. Procedure after Rosenthal (2018) and Wernet (2014). */
+
+Object.assign(VISTX, {
+  seq: {
+    intro: "An invented beginning of a life story, answering the request “Please tell me your life story”. For each sequence, first note your own readings – then compare them with the examples.",
+    seqL: "Sequence", cover: "still covered",
+    show: "Show example", hide: "Hide example",
+    next: "Uncover the next sequence", back: "Back", restart: "Start again",
+    checkT: "Checking the earlier readings", newT: "Readings of this sequence", folgeT: "Follow-up hypothesis: what would have to come next?",
+    st: { "+": "supported", "-": "refuted", "~": "open" },
+    endT: "Provisional case structure hypothesis",
+    end: "The person presents their life story as self-assertion against the family of origin: the real beginning is leaving, not birth. The missing recognition by the mother stays unresolved – and shapes the narrative (“still”).",
+    endNote: "Provisional means: the hypothesis is checked further against the whole interview and may still fall. In biographical case reconstruction, the analysis of the biographical data (what actually happened when) is a separate step.",
+    S: [
+      { t: "“Well, um … where should I start?”",
+        les: [["A", "The person is unsure what is expected of them."], ["B", "There is so much to tell that starting is hard – an eventful story."], ["C", "A filler to gain time; the person has a ready-made version in mind."]],
+        folge: "If A is right, a question to the interviewer follows. If B, the narrative jumps into the middle of an event. If C, a smooth, chronological CV begins (“I was born …”)." },
+      { t: "“I was born in 1968, in a small village – but that’s not really important.”",
+        check: [["A", "-", "no question back, the person starts on their own"], ["B", "~", "no jump into an event yet"], ["C", "~", "a chronological start – but immediately taken back"]],
+        les: [["D", "The person knows the pattern “a life story starts with birth” – and breaks it: they want to decide for themselves what counts."], ["E", "Their origin, the village, is something they set themselves apart from."]],
+        folge: "If D or E is right, the person will soon set their own, “real” beginning – probably an event to do with leaving or setting themselves apart." },
+      { t: "“It only gets important when I left home at sixteen.”",
+        check: [["B", "+", "the narrative starts at a turning point"], ["C", "-", "the person leaves the chronology and sets their own beginning"], ["D", "+", "the real beginning is self-chosen"], ["E", "+", "leaving home means setting oneself apart from one’s origin"]],
+        les: [["F", "Leaving as liberation: the person presents themselves as self-made."], ["G", "Leaving as a rupture: something was lost then that still has an effect today."]],
+        folge: "If F is right, a story of success or advancement follows. If G, signs of a conflict with the family appear." },
+      { t: "“My mother still hasn’t understood it to this day.”",
+        check: [["F", "~", "no success story yet – but not refuted either"], ["G", "+", "the conflict with the family reaches into the present"]],
+        les: [["H", "The narrative is also addressed to the mother: the person justifies their path."], ["I", "Recognition by the family is missing – and matters despite all the distance."]],
+        folge: "If H is right, argumentative passages follow: reasons, a balance sheet, a “still”." },
+      { t: "“But anyway – I still made something of myself.”",
+        check: [["F", "+", "here comes the self-assertion: “made something of myself”"], ["H", "+", "taking stock and justifying: “still”"], ["I", "+", "“but anyway” brushes the missing recognition aside without resolving it"]] }
+    ]
+  }
+});
+
 /* jellyqda Assistant :: content/en/basics/00-list.js
    The basics: one file per module, shown in file-name order.
    Each file adds one module with MOD.push({...}):
@@ -1973,7 +2071,9 @@ MOD.push(
   { id: "qda", icon: "🔎", color: "#38bdf8", title: "What is qualitative data analysis?", blurb: "Understanding instead of measuring: principles, aims and how it differs from statistics.",
     body: () => `
 <div class="md"><p>Qualitative data analysis (QDA) opens up <b>meanings</b>: How do people interpret their world, how do they justify their actions, which patterns show across several cases? It is usually based on texts – interview transcripts, field notes, documents.</p></div>
+<div class="md"><p>Within qualitative research there are roughly two directions: <b>content-analytic</b> methods order passages by categories across all cases, <b>reconstructive</b> methods follow the single case sequence by sequence and also look for meaning that is not said explicitly.</p></div>
 ${vis("quali")}
+${box("tip", "💡", "Where does content analysis belong? This is disputed", "In the reconstructive tradition (e.g. biographical research), qualitative content analysis is often seen as “semi-structuring”: close to quantitative logic, without single-case analysis. Kuckartz & Rädiker argue that it is grounded in hermeneutics and can analyse case by case (case summaries, building types). For your work this means: name the tradition you follow and explain why your method fits your material.")}
 <div class="md"><p><b>Four principles</b> you will find in almost every textbook:</p><ul>
 <li><b>Openness</b> – to the unexpected and to what matters to the interviewees.</li>
 <li><b>Communication</b> – data emerge in conversation; you are part of the situation.</li>
@@ -1983,7 +2083,8 @@ ${box("tip", "💡", "Question first, then method", "The method follows from the
 ${box("warn", "⚠️", "Careful with frequencies", "jellyqda shows numbers (codings per code, percentages in the report). In qualitative research they describe the distribution in your material – they are no evidence of prevalence in a population.")}`,
     quiz: [
       { q: "What is the main aim of qualitative data analysis?", o: ["Secure frequencies statistically", "Understand meanings and patterns", "Test hypotheses with significance tests", "Analyse samples as large as possible"], a: 1, ex: "It is about meaning, interpretations and patterns – not statistical generalisation." },
-      { q: "In jellyqda, “motivation” appears in 7 of 10 interviews. What may you conclude?", o: ["70 % of all employees are motivated", "The topic was widely present in your material", "Motivation is the most important factor", "Nothing, numbers are forbidden in QDA"], a: 1, ex: "Numbers describe your material. They are allowed, but not representative." }
+      { q: "In jellyqda, “motivation” appears in 7 of 10 interviews. What may you conclude?", o: ["70 % of all employees are motivated", "The topic was widely present in your material", "Motivation is the most important factor", "Nothing, numbers are forbidden in QDA"], a: 1, ex: "Numbers describe your material. They are allowed, but not representative." },
+      { q: "An interview consists almost only of short answers to fixed guide questions. What fits better?", o: ["A reconstructive sequential analysis", "A content-analytic evaluation", "Both equally well", "No analysis at all"], a: 1, ex: "Reconstructive methods need texts the participants structured themselves – such as a longer narrative. Short question-and-answer pairs are better analysed by categories." }
     ] }
 );
 
@@ -2109,6 +2210,35 @@ ${box("jq", "🪼", "Case-based summaries", "Kuckartz recommends thematic case s
 ${box("jq", "🪼", "Complex analyses", "Phase 6 asks for relations between categories and comparisons of groups. In jellyqda: the <b>query</b> (codes with AND / OR / NOT, by variables) and the <b>graphics</b> (co-occurrence, code network, document portraits).")}`,
     quiz: [
       { q: "Where do subcategories typically emerge in Kuckartz’s approach?", o: ["In advance from theory", "Inductively from the material after the first coding cycle", "From word frequencies", "Only when writing up"], a: 1, ex: "Phase 4: subcategories are built inductively from the already roughly coded material." }
+    ] }
+);
+
+/* jellyqda Assistant :: content/en/basics/085-sequenz.js
+   Basics module "Sequential analysis & readings": how reconstructive methods proceed,
+   an uncovering exercise (vis("sequenz"), texts in 16-sequence.js) and rules for the
+   interpretation group. Sources: Rosenthal (2018), Wernet (2014). Fields: see basics/00-list.js. */
+
+MOD.push(
+  { id: "sequenz", icon: "🧩", color: "#fb923c", title: "Sequential analysis & readings", blurb: "How reconstructive methods read: sequence by sequence, with readings and follow-up hypotheses – to try out.",
+    body: () => `
+<div class="md"><p>Reconstructive methods – narrative analysis, biographical case reconstruction, objective hermeneutics, documentary method – do not start with categories. They read a text <b>in its order</b> and ask at every point: what could this mean? What would have to come next?</p>
+<p>The pattern: <b>sequence → readings → follow-up hypotheses → next sequence → check</b>, until a provisional <b>case structure hypothesis</b> holds. This is abduction on a small scale.</p></div>
+${vis("sequenz")}
+<h3 class="mt">Rules for the interpretation group</h3>
+<div class="md"><ol>
+<li><b>Sequential:</b> what comes later stays covered. Whoever conducted the interview holds back their knowledge too.</li>
+<li><b>Many readings:</b> first collect interpretations that are as different as possible, unlikely ones included. They are sorted out against the text, not by taste.</li>
+<li><b>Decontextualise:</b> read the passage as if you knew nothing about the case – otherwise you only confirm your assumptions.</li>
+<li><b>The text, not the person:</b> what is interpreted is the text. Whoever conducted the interview is not asked for details.</li>
+<li><b>Respectful:</b> free imagination is welcome, disparaging or mocking comments about the narrator are not.</li>
+<li><b>Grounded in the wording:</b> every reading rests on the text. Refuted readings are visibly struck out, not deleted.</li></ol></div>
+<p class="small muted">After Rosenthal (2018) and Wernet (2014); full references under More → Literature.</p>
+${box("tip", "💡", "Coding or reading sequentially?", "Coding methods order passages by categories across all cases; sequential methods follow the single case in its order. Both can be combined one after the other – first reconstruct, then compare themes – but a category system does not replace sequential analysis. And: sequential analysis needs texts the participants structured themselves, such as a longer narrative.")}
+${box("jq", "🪼", "What jellyqda can do here – and what not", "jellyqda always shows the whole transcript; you have to secure sequential reading yourself, e.g. with the printed <b>report with margin column</b> and a sheet to cover the text. Record readings as <b>passage memos</b> and mark sequences with codes as bookmarks. Do not delete refuted readings, label them (“refuted because …”) – this makes your interpretation traceable.")}
+<div class="btnrow"><a class="btn primary" href="#/compass">${ICON.compass} Choose a reconstructive method in the compass</a></div>`,
+    quiz: [
+      { q: "What do you do before uncovering the next sequence?", o: ["Ask the narrator what they meant", "Form follow-up hypotheses: what would have to come if a reading is right?", "Assign a code", "Pick the most likely reading"], a: 1, ex: "Follow-up hypotheses make readings testable: the next sequence supports or refutes them." },
+      { q: "A reading does not fit the next sequence. What happens to it?", o: ["It is deleted and not mentioned", "It is visibly refuted – this is part of traceability", "You move the sequence boundary until it fits", "It stays, because all readings are equally valid"], a: 1, ex: "Readings refuted against the text stay visibly struck out. This shows which interpretations were checked and why they do not hold." }
     ] }
 );
 
@@ -2446,7 +2576,7 @@ function rerenderVis(name) { const el = document.getElementById("vis-" + name); 
 const arrowDefs = "<defs>" + ["de", "in", "mix", "ab"].map((k) => '<marker id="ar-' + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--' + k + ')"/></marker>').join("") + "</defs>";
 const VIS = {
   quali: () => { const X = VISTX.quali; return '<div class="tblwrap"><table class="tbl"><tr>' + X.head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" +
-    X.rows.map((r) => "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + '</td><td class="muted">' + r[2] + "</td></tr>").join("") + "</table></div>"; },
+    X.rows.map((r) => "<tr><td><b>" + r[0] + "</b></td>" + r.slice(1).map((c, i, a) => (i === a.length - 1 ? '<td class="muted">' : "<td>") + c + "</td>").join("") + "</tr>").join("") + "</table></div>"; },
   logik: () => {
     const m = VS.logik, X = VISTX.logik, l = X.l;
     const lay = (y, t) => '<rect class="svgbox" x="70" y="' + y + '" width="200" height="40" rx="12"/><text class="svgt" x="170" y="' + (y + 19) + '" text-anchor="middle">' + t[0] + '</text><text class="svgs" x="170" y="' + (y + 32) + '" text-anchor="middle">' + t[1] + "</text>";
@@ -2544,7 +2674,8 @@ function prCard(k, inVis) {
   const p = PR[k];
   return '<div class="panel detail" style="margin:' + (inVis ? "10px 0 0" : "0") + '"><h3>' + p.name + '</h3><p class="small muted" style="margin:0 0 8px">' + p.by + "</p>" +
     '<div class="chips" style="gap:6px;margin-bottom:8px">' + Object.keys(LG).filter((l) => p.lg[l] === 2).map(lgTag).join("") + supTag(p.sup) + "</div><p>" + p.what + "</p>" +
-    "<h4>" + UI.det.steps + '</h4><ol class="steps">' + p.steps.map((s) => "<li><small>" + s + "</small></li>").join("") + "</ol>" + box("jq", "🪼", UI.det.injq, p.jq) + "</div>";
+    "<h4>" + UI.det.steps + '</h4><ol class="steps">' + p.steps.map((s) => "<li><small>" + s + "</small></li>").join("") + "</ol>" +
+    (p.grenzen ? "<h4>" + UI.det.grenzen + '</h4><p class="small">' + p.grenzen + "</p>" : "") + box("jq", "🪼", UI.det.injq, p.jq) + "</div>";
 }
 
 /* jellyqda Assistant :: js/05-diagrams-analysis.js
@@ -3515,6 +3646,48 @@ function wsImport(input) {
   };
   r.readAsText(f);
 }
+
+/* jellyqda Assistant :: js/08d-sequence.js
+   Uncovering exercise of the basics module "Sequential analysis & readings":
+   one sequence after the other is uncovered; for each, example readings,
+   the check of the earlier readings and a follow-up hypothesis can be shown.
+   Texts: VISTX.seq (content/<lang>/16-sequence.js).
+   Named 08d so that it loads before 09-router.js, where the app starts.
+   Shared by both languages; build.py wraps all files in one function scope. */
+
+Object.assign(VS, { sq: 0, sqShow: false });        // uncovered sequence, example shown (not saved)
+
+Object.assign(VIS, {
+  sequenz: () => {
+    const X = VISTX.seq, n = X.S.length, k = Math.max(0, Math.min(n - 1, VS.sq)), s = X.S[k], last = k === n - 1;
+    const stTag = (v) => '<span class="fit ' + { "+": "g", "-": "b", "~": "o" }[v] + '">' + X.st[v] + "</span>";
+    let h = '<p class="small">' + X.intro + '</p><ol class="seqtxt">' + X.S.map((q, i) =>
+      i < k ? '<li class="done">' + q.t + "</li>" : i === k ? '<li class="cur"><b>' + q.t + "</b></li>" :
+      '<li class="cov" aria-label="' + X.seqL + " " + (i + 1) + ": " + X.cover + '"><span>' + X.cover + "</span></li>").join("") + "</ol>";
+    h += '<div class="btnrow noprint"><button class="btn small" data-act="vis-sq" data-k="show" aria-expanded="' + VS.sqShow + '">' + (VS.sqShow ? X.hide : X.show) + "</button></div>";
+    if (VS.sqShow) {
+      h += '<div class="relcard">';
+      if (s.check) h += "<p><b>" + X.checkT + '</b></p><ul class="seqles">' + s.check.map((c) =>
+        "<li>" + stTag(c[1]) + " <b>" + c[0] + "</b> " + (c[1] === "-" ? "<s>" + c[2] + "</s>" : c[2]) + "</li>").join("") + "</ul>";
+      if (s.les) h += "<p><b>" + X.newT + '</b></p><ul class="seqles">' + s.les.map((l) => "<li><b>" + l[0] + "</b> " + l[1] + "</li>").join("") + "</ul>";
+      if (s.folge) h += "<p><b>" + X.folgeT + '</b></p><p class="small">' + s.folge + "</p>";
+      if (last) h += "<p><b>" + X.endT + "</b></p><p>" + X.end + '</p><p class="small muted">' + X.endNote + "</p>";
+      h += "</div>";
+    }
+    h += '<div class="btnrow noprint">' + (k > 0 ? '<button class="btn small" data-act="vis-sq" data-k="back">' + ICON.left + " " + X.back + "</button>" : "") +
+      (!last ? '<button class="btn small primary" data-act="vis-sq" data-k="next">' + X.next + " " + ICON.right + "</button>" :
+        '<button class="btn small" data-act="vis-sq" data-k="reset">' + X.restart + "</button>") + "</div>";
+    return h;
+  }
+});
+
+Object.assign(VIS_ACT, {
+  sq: (k) => {
+    if (k === "show") VS.sqShow = !VS.sqShow;
+    else { VS.sq = k === "next" ? VS.sq + 1 : k === "back" ? VS.sq - 1 : 0; VS.sqShow = false; }
+    return "sequenz";
+  }
+});
 
 /* jellyqda Assistant :: js/09-router.js
    Router (#/...), click / change / input handlers, start-up.

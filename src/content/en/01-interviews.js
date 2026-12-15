@@ -75,7 +75,7 @@ const IV = {
     ablauf: [["Narrative prompt", "one single, well-prepared opening question"], ["Main narrative", "don’t interrupt, just listen actively"], ["Immanent questions", "follow up gaps in the narrative"], ["Exmanent questions", "your own topics, why-questions"], ["Balancing phase", "the narrator’s own theories"]],
     achten: ["Pilot the narrative prompt – it decides the whole interview.", "Endure pauses, don’t interrupt, don’t judge.", "Plan plenty of time; transcribe precisely (pauses, breaks, emphasis), because the analysis starts from the form.", "Interpret in a group if you can (interpretation workshop)."],
     auswertung: "Narrative analysis: distinguish text types (narration, description, argumentation), interpret sequence by sequence, then compare contrastively. jellyqda helps with marking sequences and with memos – the actual interpretation happens in your head and in the group.",
-    good: ["narration", "gt", "doku"], ok: ["thema"]
+    good: ["narration", "rosenthal", "gt", "doku"], ok: ["ohe", "thema"]
   },
   episodisch: {
     em: "🧩", name: "Episodic interview", by: "Flick",
@@ -128,7 +128,7 @@ const IV = {
     stNote: { offen: "Good fit for group discussions: a self-sustaining discussion is the goal.", halboffen: "Good fit for focus groups with a moderation guide.", strukturiert: "Fixed questions in turn = several individual interviews, the group is lost." },
     lg: { de: 1, in: 2, mix: 2, ab: 2 },
     lgNote: "Collective orientations are analysed reconstructively (documentary method); focus groups usually with content analysis.",
-    ablauf: [["Opening stimulus", "open question or stimulus"], ["Self-sustaining discussion", "the moderator holds back"], ["Immanent questions", ""], ["Exmanent questions", "missing topics"]],
+    ablauf: [["Opening stimulus", "open question or stimulus"], ["Self-sustaining discussion", "the moderator holds back"], ["Immanent questions", "tie in with topics the group itself brought up"], ["Exmanent questions", "missing topics"]],
     achten: ["Decide clearly: is the group or the individual the unit of analysis?", "Transcribe with unique speaker labels (Am, Bf …) – jellyqda turns them into segments.", "Moderate with restraint, gently slow down dominant speakers."],
     auswertung: "Reconstructively with the documentary method (formulating and reflecting interpretation), or with Kuckartz’s content analysis for focus groups.",
     good: ["doku", "kuckartz_s", "thema"], ok: ["mayring_z", "mayring_s"]

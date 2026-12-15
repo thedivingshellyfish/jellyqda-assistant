@@ -25,7 +25,7 @@ const UI = {
   },
   det: { ivFor: "Naheliegende Interviewformen", lgFor: "Naheliegende Logik", after: "nach", wissen: "Welches Wissen?", ablauf: "Ablauf", achten: "Worauf achten",
     ausw: "Was das für die Auswertung bedeutet", next: "Nächster Schritt", nextSt: "Wähle den Strukturierungsgrad. Für diese Form:", beispiel: "Beispielfrage",
-    seg: "Segmente in jellyqda", wann: "Wann sinnvoll", risiko: "Worauf achten", tools: "Passende jellyqda-Werkzeuge", steps: "Schritte", injq: "In jellyqda" },
+    seg: "Segmente in jellyqda", wann: "Wann sinnvoll", risiko: "Worauf achten", tools: "Passende jellyqda-Werkzeuge", steps: "Schritte", grenzen: "Grenzen", injq: "In jellyqda" },
   plan: {
     notAll: "Wähle bitte zuerst in allen Schritten etwas aus.", title: "Dein Fahrplan", stimmig: "stimmig",
     verdict: ["Hier knirscht es: Schau dir die roten Stellen am Faden an und überlege, ob eine andere Kombination besser passt.", "Grundsätzlich stimmig – an den gelben Stellen solltest du deine Wahl im Methodenteil begründen.", "Interviewform, Offenheit, Logik und Verfahren greifen gut ineinander."],

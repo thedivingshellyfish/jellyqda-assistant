@@ -38,6 +38,7 @@ function PLAN(sel) {
     L.push({ t: "Coding guideline & second cycle", d: "Guideline for the final system, then recode in the coding bar.", r: 'qda_code_guide("Subcategory", definition = "…", rule = "…")\nqda_coding_recode(12, "Subcategory")' });
     L.push({ t: "Check agreement (optional)", d: "If your supervisor asks for it: a second person codes a part of the material in a blind copy; discuss the disagreements.", r: 'b <- qda_intercoder_copy("coder_b.jellyqda")\nqda_intercoder(b)' });
   } else {
+    if (sel.pr === "rosenthal") L.push({ t: "Order the biographical data", d: "Record the biographical data (what happened when) in chronological order in a document memo – separate from the narrative. They are analysed first." });
     L.push({ t: "Mark sequences", d: "Use codes as bookmarks (e.g. “Narration”, “Argumentation”, “Opening passage”) – not as results." });
     L.push({ t: "Interpret in memos", d: "Each interpretation as a passage memo right at the sequence." });
     L.push({ t: "Prepare the interpretation group", d: "Print the report with margin column (A4) – numbers in the text, memos in the margin." });

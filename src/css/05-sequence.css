@@ -1,0 +1,13 @@
+/* jellyqda Assistant :: css/05-sequence.css
+   Uncovering exercise "Sequential analysis & readings" (js/08d-sequence.js). */
+
+.seqtxt { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.seqtxt li { padding: 6px 10px; border-radius: 10px; border-left: 3px solid transparent; }
+.seqtxt li.done { color: var(--text2); }
+.seqtxt li.cur { background: var(--card2); border-left-color: var(--ab); }
+.seqtxt li.cov { background: repeating-linear-gradient(135deg, var(--line) 0 8px, var(--card2) 8px 16px); color: var(--muted); font-size: 13px; }
+.seqtxt li.cov span { background: var(--card); padding: 0 6px; border-radius: 6px; }
+.seqles { margin: 0 0 10px; padding-left: 18px; }
+.seqles li { margin: 4px 0; }
+.seqles s { color: var(--muted); }
+@media print { .seqtxt li.cov { background: none; border: 1px dashed var(--line2); } }

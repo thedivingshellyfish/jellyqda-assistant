@@ -37,6 +37,9 @@ const LIT = {
   birkholz: "Birkholz, S., Bochmann, A. & Schank, J. (2020). Ethnografie und Teilnehmende Beobachtung. In C. Wagemann, A. Goerres & M. B. Siewert (Hrsg.), <i>Handbuch Methoden der Politikwissenschaft</i> (S. 325–350). Springer VS. " + doi("10.1007/978-3-658-16936-7_21"),
   hutter: "Hutter, S. (2020). Quantitative Inhaltsanalyse. In C. Wagemann, A. Goerres & M. B. Siewert (Hrsg.), <i>Handbuch Methoden der Politikwissenschaft</i> (S. 837–859). Springer VS. " + doi("10.1007/978-3-658-16936-7_39"),
   kempny: "Kempny, C., Annac, K., Yilmaz-Aslan, Y. & Brzoska, P. (2026). <i>KI in der qualitativen Forschung. Von der Studienplanung bis zur Datenauswertung</i>. Springer. " + doi("10.1007/978-3-662-73089-8"),
-  eickenberg: "Eickenberg, V. (2026). <i>Qualitative Interviews. Von der Themenfindung bis zur Hypothesenableitung</i>. Springer Gabler. " + doi("10.1007/978-3-658-52033-5")
+  eickenberg: "Eickenberg, V. (2026). <i>Qualitative Interviews. Von der Themenfindung bis zur Hypothesenableitung</i>. Springer Gabler. " + doi("10.1007/978-3-658-52033-5"),
+  rosenthal: "Rosenthal, G. (2015). <i>Interpretative Sozialforschung. Eine Einführung</i> (5. Aufl.). Beltz Juventa.",
+  oevermann: "Oevermann, U., Allert, T., Konau, E. & Krambeck, J. (1979). Die Methodologie einer „objektiven Hermeneutik“ und ihre allgemeine forschungslogische Bedeutung in den Sozialwissenschaften. In H.-G. Soeffner (Hrsg.), <i>Interpretative Verfahren in den Sozial- und Textwissenschaften</i> (S. 352–434). Metzler.",
+  wernet: "Wernet, A. (2009). <i>Einführung in die Interpretationstechnik der Objektiven Hermeneutik</i> (3. Aufl.). VS Verlag."
 };
-const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "kruse"], gruppe: ["bohnsack"] };
+const IVLIT = { pzi: ["witzel"], exp_theo: ["bogner", "meuser"], exp_sys: ["bogner", "glaeser"], exp_expl: ["bogner"], narrativ: ["schuetze", "rosenthal"], episodisch: ["flick"], fokussiert: ["merton"], leitfaden: ["helfferich", "kruse"], gruppe: ["bohnsack"] };
