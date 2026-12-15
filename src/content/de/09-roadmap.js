@@ -38,6 +38,7 @@ function PLAN(sel) {
     L.push({ t: "Kodierleitfaden & zweiter Durchlauf", d: "Schreib den Leitfaden für das finale System und kodiere dann in der Coding-Leiste um.", r: 'qda_code_guide("Subkategorie", definition = "…", rule = "…")\nqda_coding_recode(12, "Subkategorie")' });
     L.push({ t: "Übereinstimmung prüfen (optional)", d: "Wenn deine Betreuung es verlangt: Eine zweite Person kodiert einen Teil des Materials in einer Blind-Kopie, dann besprecht ihr die Abweichungen.", r: 'b <- qda_intercoder_copy("kodiererin_b.jellyqda")\nqda_intercoder(b)' });
   } else {
+    if (sel.pr === "rosenthal") L.push({ t: "Biografische Daten ordnen", d: "Halte die biografischen Daten (was wann geschah) in zeitlicher Folge in einem Dokument-Memo fest – getrennt von der Erzählung. Sie werden als Erstes analysiert." });
     L.push({ t: "Sequenzen markieren", d: "Nutze Codes als Lesezeichen (z. B. „Erzählung“, „Argumentation“, „Eingangspassage“) – nicht als Ergebnis." });
     L.push({ t: "Interpretieren in Memos", d: "Schreib jede Interpretation als Textstellen-Memo direkt an die Sequenz." });
     L.push({ t: "Interpretationsgruppe vorbereiten", d: "Druck den Bericht mit Randspalte (A4) – Nummern im Text, Memos am Rand." });

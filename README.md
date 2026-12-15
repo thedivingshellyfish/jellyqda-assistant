@@ -21,6 +21,7 @@ src/
     04-visuals.css             diagrams of the basics, quizzes
     05-diagrams-analysis.css   newer diagrams (process, words, query, graphics, kappa, criteria)
     05-diagrams-team.css       diagrams of jellyqda 0.10 (cases, team work, pseudonymisation)
+    05-sequence.css            uncovering exercise "Sequential analysis & readings"
     05-workshop.css            research workshop: questions, inputs, drafts, print
     06-chrome.css              checklists, settings, tab bar, notices
     07-print.css               print / PDF (A4)
@@ -37,6 +38,7 @@ src/
     08a-reliability.js         "Reliability as a path": six steps with small games
     08b-transparency.js        "Transparency in your own work": disclosing AI help, game
     08c-workshop.js            research workshop: questions, consent and data protection drafts
+    08d-sequence.js            "Sequential analysis & readings": uncovering exercise
     09-router.js               router and click handling
   content/en/  content/de/   all texts of one language – same file names in both
     00-ui.js                   interface texts
@@ -55,6 +57,7 @@ src/
     13-reliability.js          texts of "Reliability as a path" (with sources)
     14-transparency.js         texts of "Transparency in your own work"
     15-workshop.js             texts of the research workshop
+    16-sequence.js             texts of the uncovering exercise (sequential analysis)
     basics/                    one file per basics module (order = file name)
 img/                         screenshots used in the tour (EN), img/de/ (DE)
 build.py                     builds index.html (EN) and de/index.html (DE)

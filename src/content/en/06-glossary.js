@@ -47,5 +47,19 @@ const GLOSS = [
   ["SPSS principle", "Guide development after Helfferich: collect, check, sort, subsume (German: Sammeln, Prüfen, Sortieren, Subsumieren)."],
   ["Summary grid", "Table code × document with one thematic summary each (Kuckartz). Not to be confused with the summary after Mayring, which belongs to a single coding (paraphrase, generalisation)."],
   ["Theoretical sampling", "Grounded theory: choosing further cases based on the state of the emerging theory."],
-  ["Triangulation", "Combining several data sources, methods or perspectives."]
+  ["Triangulation", "Combining several data sources, methods or perspectives."],
+  ["Immanent question", "Follow-up question that ties in with something the interviewee has already told and invites further narration (“You said the change was difficult – how did it go on?”). Comes before the exmanent questions."],
+  ["Exmanent question", "Follow-up question on topics that matter for the research question but have not come up yet (“What role did colleagues play?”). Why-questions are allowed here. Comes after the immanent questions."],
+  ["Extempore narrative", "Unprepared narrative of one’s own experiences, developed in the moment – the core of the narrative interview (Schütze)."],
+  ["Narrative constraints", "Schütze: whoever tells a story has to close it (closure), select (condensation) and explain enough for it to be understood (detailing). This often brings up more than planned."],
+  ["Reading", "One possible interpretation of a passage. In sequential methods you form several, as different as possible, readings for each sequence and check them against the rest of the text."],
+  ["Sequential analysis", "The text is interpreted section by section in its order, without anticipating what comes later; readings are formed, checked and refuted."],
+  ["Latent meaning", "Meaning that shows in an utterance without the speaker consciously intending it – as opposed to manifest meaning."],
+  ["Manifest meaning", "What is explicitly said and meant. Content analyses work mainly with it; reconstructive methods also look for latent meaning."],
+  ["Objective hermeneutics", "Reconstructive method after Oevermann: readings are formed sequence by sequence to uncover the latent structure of meaning of a case."],
+  ["Biographical case reconstruction", "Reconstructive method after Rosenthal: compares the life as lived with the life as told, sequentially and abductively."],
+  ["Case structure hypothesis", "Provisional statement about the logic by which a case “works”; checked against further material and refuted if necessary."],
+  ["Coding paradigm", "Grounded theory (Strauss & Corbin): grid for axial coding – causal conditions, phenomenon, context, intervening conditions, action strategies, consequences."],
+  ["Interpretation group", "Several people interpret material together. Different perspectives produce more readings and curb one-sided interpretations."],
+  ["Decontextualisation", "Deliberately reading a passage without knowledge of the rest of the case, to find new readings instead of confirming assumptions."]
 ];

@@ -25,7 +25,7 @@ const UI = {
   },
   det: { ivFor: "Obvious interview types", lgFor: "Obvious logic", after: "after", wissen: "What kind of knowledge?", ablauf: "Procedure", achten: "Watch out for",
     ausw: "What this means for the analysis", next: "Next step", nextSt: "Choose the degree of structure. For this type:", beispiel: "Example question",
-    seg: "Segments in jellyqda", wann: "When it makes sense", risiko: "Watch out for", tools: "Matching jellyqda tools", steps: "Steps", injq: "In jellyqda" },
+    seg: "Segments in jellyqda", wann: "When it makes sense", risiko: "Watch out for", tools: "Matching jellyqda tools", steps: "Steps", grenzen: "Limits", injq: "In jellyqda" },
   plan: {
     notAll: "Please complete all steps first.", title: "Your roadmap", stimmig: "coherent",
     verdict: ["Something grinds here: look at the red parts of the thread and consider whether another combination fits better.", "Coherent overall – justify your choice at the yellow points in your methods section.", "Interview type, openness, logic and method mesh well."],

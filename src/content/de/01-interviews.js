@@ -75,7 +75,7 @@ const IV = {
     ablauf: [["Erzählaufforderung", "eine einzige, gut vorbereitete Eingangsfrage"], ["Haupterzählung", "nicht unterbrechen, nur aktiv zuhören"], ["Immanente Nachfragen", "an Lücken der Erzählung anknüpfen"], ["Exmanente Nachfragen", "eigene Themen, Warum-Fragen"], ["Bilanzierung", "Eigentheorien der Erzählenden"]],
     achten: ["Erzählaufforderung im Pretest prüfen – sie entscheidet über das ganze Interview.", "Pausen aushalten, nicht unterbrechen, keine Bewertungen.", "Viel Zeit einplanen; genau transkribieren (Pausen, Abbrüche, Betonungen), weil die Analyse an der Form ansetzt.", "Interpretation möglichst in einer Gruppe (Interpretationswerkstatt)."],
     auswertung: "Narrationsanalyse: Textsorten unterscheiden (Erzählung, Beschreibung, Argumentation), Sequenz für Sequenz interpretieren, dann kontrastiv vergleichen. jellyqda hilft beim Markieren der Sequenzen und mit Memos – die eigentliche Interpretation passiert im Kopf und in der Gruppe.",
-    good: ["narration", "gt", "doku"], ok: ["thema"]
+    good: ["narration", "rosenthal", "gt", "doku"], ok: ["ohe", "thema"]
   },
   episodisch: {
     em: "🧩", name: "Episodisches Interview", by: "Flick",
@@ -128,7 +128,7 @@ const IV = {
     stNote: { offen: "Passt für Gruppendiskussionen: die Selbstläufigkeit ist das Ziel.", halboffen: "Passt für Fokusgruppen mit Moderationsleitfaden.", strukturiert: "Reihum feste Fragen = mehrere Einzelinterviews, die Gruppe geht verloren." },
     lg: { de: 1, in: 2, mix: 2, ab: 2 },
     lgNote: "Kollektive Orientierungen werden rekonstruktiv ausgewertet (dokumentarische Methode); Fokusgruppen meist inhaltsanalytisch.",
-    ablauf: [["Grundreiz", "offene Eingangsfrage oder Stimulus"], ["Selbstläufige Diskussion", "Moderation hält sich zurück"], ["Immanente Nachfragen", ""], ["Exmanente Nachfragen", "fehlende Themen"]],
+    ablauf: [["Grundreiz", "offene Eingangsfrage oder Stimulus"], ["Selbstläufige Diskussion", "Moderation hält sich zurück"], ["Immanente Nachfragen", "an Themen anknüpfen, die die Gruppe selbst aufgebracht hat"], ["Exmanente Nachfragen", "fehlende Themen"]],
     achten: ["Klar entscheiden: Ist die Gruppe oder die einzelne Person die Analyseeinheit?", "Transkript mit eindeutigen Sprecherkürzeln (Am, Bf …) – in jellyqda werden daraus Segmente.", "Zurückhaltend moderieren, Vielredende freundlich bremsen."],
     auswertung: "Rekonstruktiv mit der dokumentarischen Methode (formulierende und reflektierende Interpretation) oder inhaltsanalytisch nach Kuckartz bei Fokusgruppen.",
     good: ["doku", "kuckartz_s", "thema"], ok: ["mayring_z", "mayring_s"]
